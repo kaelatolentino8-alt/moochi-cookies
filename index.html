@@ -1,132 +1,635 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Moochi cookies</title>
+<meta name="claude:search" content="A cute, pastel bakery website for Moochi, a small cookie and sweet-things bakery in Brno. Visitors fill a cookie box by tapping flavours, close the lid, choose next-day delivery in Brno or a pickup time, and copy the order email. Also has the story, the collection (cookies, dessert cups, cookie cakes), custom orders and a contact section that writes a ready-to-send message. Like a kawaii cookie shop landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: soft pastel one-pager. Sticky nav, hero with floating cookies, a big cookie-box builder, then story, collection and custom orders. */
+:root{
+  --bg:#fff4ee; --surface:#ffffff; --ink:#5a3a33; --ink-soft:#8d6a62;
+  --pink:#ff7fa3; --pink-soft:#ffd6e2; --butter:#ffe2a0; --mint:#c6ebd9; --box:#f2b987; --box-dark:#d89a64;
+  --line:#f1d9cf; --shadow:rgba(120,70,50,.16);
+  --font-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1d1b; --surface:#3a2926; --ink:#ffeee6; --ink-soft:#d9b8ad;
+    --pink:#ff8fb0; --pink-soft:#5c3140; --butter:#6b5530; --mint:#2f4a3e; --box:#c98f5c; --box-dark:#a8723f;
+    --line:#533b36; --shadow:rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1d1b; --surface:#3a2926; --ink:#ffeee6; --ink-soft:#d9b8ad;
+  --pink:#ff8fb0; --pink-soft:#5c3140; --butter:#6b5530; --mint:#2f4a3e; --box:#c98f5c; --box-dark:#a8723f;
+  --line:#533b36; --shadow:rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:12px}
+.eyebrow{font-family:var(--font-display);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:.8rem 1.5rem;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;text-decoration:none;box-shadow:0 5px 0 rgba(160,50,90,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(160,50,90,.35)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(160,50,90,.35)}
+.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOOCHI — Cookies & Sweet Things</title>
-  <meta name="description" content="Freshly baked cookies, little cakes and sweet things made with love.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:.8rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.7rem;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo span{color:var(--pink)}
+.nav a.link{text-decoration:none;font-weight:700;font-size:.95rem;padding:.3rem .7rem;border-radius:999px}
+.nav a.link:hover{background:var(--pink-soft)}
+.cart{background:var(--butter);border-radius:999px;padding:.4rem 1rem;font-family:var(--font-display);font-weight:600;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.cart.pop{animation:pop .4s}
+.theme{background:var(--surface);border:2px solid var(--line);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.05rem;line-height:1}
 
-  <header class="navbar">
-    <a class="logo" href="index.html">moochi<span>♡</span></a>
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-block:2.5rem 3rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-block:.6rem 1rem}
+.hero h1 em{font-style:normal;color:var(--pink);display:inline-block;transform:rotate(-3deg)}
+.hero p.lead{font-size:1.15rem;color:var(--ink-soft);max-width:30ch;margin-bottom:1.6rem}
+.hero-art{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+.hero-art .blob{position:absolute;inset:6%;background:var(--pink-soft);border-radius:58% 42% 55% 45%/48% 55% 45% 52%;animation:morph 9s ease-in-out infinite}
+.hero-art .ck{position:absolute;width:42%;filter:drop-shadow(0 8px 0 var(--shadow));animation:float 5s ease-in-out infinite}
+.hero-art .ck:nth-child(2){left:4%;top:8%}
+.hero-art .ck:nth-child(3){right:2%;top:2%;width:34%;animation-delay:-1.5s}
+.hero-art .ck:nth-child(4){left:26%;bottom:2%;width:48%;animation-delay:-3s}
+.tag{position:absolute;right:4%;bottom:14%;background:var(--surface);border-radius:999px;padding:.35rem .9rem;font-family:var(--font-display);font-weight:600;font-size:.9rem;transform:rotate(6deg);box-shadow:0 4px 0 var(--line)}
 
-    <nav>
-      <a href="#shop">Shop</a>
-      <a href="#about">Our Story</a>
-      <a href="#custom">Custom Orders</a>
-    </nav>
+/* marquee */
+.ribbon{background:var(--pink);color:#fff;font-family:var(--font-display);font-weight:600;white-space:nowrap;overflow:hidden;border-radius:999px;padding:.55rem 0;transform:rotate(-1deg)}
+.ribbon div{display:inline-block;animation:slide 26s linear infinite;padding-left:100%}
 
-    <a class="cart-link" href="#shop">Cart (0)</a>
-  </header>
+/* builder */
+section{padding-block:4rem}
+.head{text-align:center;margin-bottom:2rem}
+.head h2{font-size:clamp(2rem,5vw,3rem);margin-block:.4rem}
+.head p{color:var(--ink-soft)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.panel{background:var(--surface);border-radius:32px;padding:1.5rem;box-shadow:0 8px 0 var(--line)}
+.panel h3{font-size:1.3rem;margin-bottom:.2rem}
+.panel .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:1rem}
+.sizes{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.size{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:.35rem 1rem;font-family:var(--font-display);font-weight:600}
+.size[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:0;padding:0;list-style:none}
+.flavor{width:100%;display:flex;align-items:center;gap:.7rem;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:.6rem .8rem;transition:transform .15s,border-color .15s}
+.flavor:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pink)}
+.flavor:active{transform:scale(.96)}
+.flavor svg{width:46px;height:46px;flex:none}
+.flavor b{display:block;font-family:var(--font-display);font-weight:600;line-height:1.15;font-size:.98rem}
+.flavor small{color:var(--ink-soft);font-size:.78rem;line-height:1.2;display:block}
+.flavor .n{margin-left:auto;background:var(--pink);color:#fff;border-radius:999px;min-width:1.6rem;height:1.6rem;display:grid;place-items:center;font-family:var(--font-display);font-size:.85rem;font-weight:600}
+.flavor .n[hidden]{display:none}
 
-  <main>
-<section class="hero hero-editorial">
-  <div class="hero-copy">
-    <p class="eyebrow">FRESHLY BAKED IN BRNO</p>
-    <h1>A little cookie<br>goes a long way.</h1>
-    <p class="hero-description">
-      Small batches, golden edges, gooey centres.
-      Discover your next favourite sweet treat.
-    </p>
-    <a class="button" href="#shop">SHOP THE COOKIES ↗</a>
-    <p class="hero-note">MADE WITH LOVE, ALWAYS ♡</p>
+.boxwrap{position:sticky;top:5rem}
+.box{position:relative;background:var(--box);border-radius:28px;padding:1.1rem;box-shadow:0 10px 0 var(--box-dark),0 22px 30px var(--shadow)}
+.box::after{content:"";position:absolute;inset:.55rem;border-radius:20px;border:3px dashed rgba(255,255,255,.4);pointer-events:none}
+.slots{position:relative;z-index:1;display:grid;gap:.6rem;background:#8a5a37;border-radius:20px;padding:.7rem;box-shadow:inset 0 5px 0 rgba(0,0,0,.2)}
+.slots.c2{grid-template-columns:repeat(2,1fr);max-width:62%;margin:0 auto}
+.slots.c3{grid-template-columns:repeat(3,1fr)}
+.slot{aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.18);border:0;padding:0;display:grid;place-items:center;position:relative}
+.slot.empty::after{content:"+";color:rgba(255,255,255,.45);font-family:var(--font-display);font-size:1.6rem}
+.slot svg{width:100%;height:100%;animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+.slot:not(.empty):hover svg{transform:scale(.9) rotate(-6deg);transition:transform .15s}
+.slot:not(.empty):hover::before{content:"×";position:absolute;top:-2px;right:-2px;z-index:2;background:#fff;color:var(--pink);width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;font-weight:700;line-height:1}
+.lid{position:absolute;inset:0;z-index:3;border-radius:28px;background:var(--box);display:grid;place-items:center;
+  transform:translateY(-130%) rotate(-4deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .2s;pointer-events:none;box-shadow:0 10px 0 var(--box-dark)}
+.box.closed .lid{transform:none;opacity:1;pointer-events:auto}
+.lid::before,.lid::after{content:"";position:absolute;background:var(--pink)}
+.lid::before{left:0;right:0;top:50%;height:2.4rem;transform:translateY(-50%)}
+.lid::after{top:0;bottom:0;left:50%;width:2.4rem;transform:translateX(-50%)}
+.lid .bow{position:relative;z-index:2;font-size:3.4rem;line-height:1;animation:float 3s ease-in-out infinite}
+.lid .label{position:absolute;z-index:2;bottom:1.2rem;left:50%;transform:translateX(-50%) rotate(-3deg);background:#fff;color:#5a3a33;border-radius:999px;padding:.2rem .9rem;font-family:var(--font-display);font-weight:700}
+.meter{display:flex;align-items:center;gap:.8rem;margin-top:1.6rem}
+.bar{flex:1;height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:999px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.count{font-family:var(--font-display);font-weight:600;min-width:3.2rem;text-align:right}
+.msg{min-height:3.4rem;margin-top:.8rem;color:var(--ink-soft);font-size:.98rem}
+.msg b{color:var(--ink)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem}
+.order{margin-top:1rem;background:var(--mint);border-radius:22px;padding:1rem 1.1rem}
+.order p{font-size:.95rem;margin-bottom:.6rem}
+.mail{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.mail code{background:var(--surface);border-radius:12px;padding:.3rem .7rem;font-weight:700;user-select:all}
+.mail button{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:.25rem .9rem;font-weight:700}
+
+/* about */
+.about{background:var(--butter);border-radius:48px;padding:3rem 1.5rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center}
+.about .art{max-width:300px;margin:0 auto;width:100%}
+.about h2{font-size:clamp(2rem,5vw,3rem);margin-block:.5rem 1rem}
+.about p{max-width:46ch}
+.facts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.facts span{background:var(--surface);border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
+
+/* collection */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--surface);border-radius:32px;padding:1.4rem;box-shadow:0 8px 0 var(--line);display:flex;flex-direction:column;gap:.8rem;transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card .pic{border-radius:24px;aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.card .pic svg{width:56%;max-height:88%}
+.card .badge{position:absolute;top:.7rem;left:.7rem;background:var(--surface);border-radius:999px;padding:.15rem .7rem;font-family:var(--font-display);font-weight:600;font-size:.8rem}
+.card small{color:var(--pink);font-family:var(--font-display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+.card h3{font-size:1.5rem}
+.card p{color:var(--ink-soft);font-size:.98rem}
+.card a{margin-top:auto;font-family:var(--font-display);font-weight:600;color:var(--pink);text-decoration:none}
+
+/* custom */
+.custom{background:var(--pink);color:#fff;border-radius:48px;padding:3.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.custom h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-block:.5rem 1rem}
+.custom .eyebrow{color:#fff;opacity:.85}
+.custom p{max-width:36ch;margin:0 auto 1.6rem;font-size:1.1rem}
+.custom .btn{background:#fff;color:var(--pink);box-shadow:0 5px 0 rgba(120,20,60,.3)}
+.custom .mail{justify-content:center;margin-top:1.2rem;color:#fff}
+.custom .mail code{color:#5a3a33}
+.custom .deco{position:absolute;width:90px;opacity:.9;animation:float 6s ease-in-out infinite}
+.custom .d1{left:4%;top:12%}.custom .d2{right:5%;bottom:10%;animation-delay:-2s}
+
+/* order */
+.order h3{font-size:1.3rem}
+.order .sub{color:var(--ink-soft);font-size:.95rem}
+.order .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.order .two>*{min-width:0}
+.order .field input,.order .field select{background:var(--surface)}
+.eta{font-size:.95rem;margin-bottom:.8rem}
+.total{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;background:var(--surface);border-radius:18px;padding:.7rem 1rem;font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums}
+.total span{font-size:.9rem;font-weight:500;color:var(--ink-soft)}
+.total b{font-size:1.3rem;white-space:nowrap}
+.err{color:#b3123f;background:#ffe3ea;border-radius:14px;padding:.5rem .8rem;font-weight:700;font-size:.92rem;margin:.6rem 0}
+.fine{font-size:.82rem!important;color:var(--ink-soft);margin:.8rem 0 0!important}
+.fine code{font-weight:700}
+@media (max-width:420px){.order .two{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
+.field{display:grid;gap:.3rem;margin-bottom:.9rem}
+.field label{font-family:var(--font-display);font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:.65rem .9rem;width:100%;min-width:0}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pink)}
+.out{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px dashed var(--line);border-radius:18px;padding:.9rem 1rem;margin:0 0 1rem;font:inherit;font-size:.95rem;min-height:7rem}
+.where{margin-top:.9rem;color:var(--ink-soft);font-size:.95rem}
+.preview .mail span{font-weight:700}
+
+footer{text-align:center;padding-block:3rem 3.5rem;color:var(--ink-soft)}
+footer .logo{display:inline-block;margin:0 0 .3rem}
+
+.heart{position:fixed;z-index:50;pointer-events:none;font-size:1.4rem;animation:rise 1.4s ease-out forwards}
+
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/48% 55% 45% 52%}50%{border-radius:42% 58% 45% 55%/55% 45% 55% 45%}}
+@keyframes slide{to{transform:translateX(-100%)}}
+@keyframes drop{0%{transform:translateY(-140%) scale(.6) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes pop{50%{transform:scale(1.2) rotate(-4deg)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-140px) scale(1.3) translateX(var(--dx));opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  .hero,.builder,.about,.contact{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .boxwrap{position:static;order:-1}
+  .hero-art{max-width:320px}
+  .nav a.link{display:none}
+}
+@media (max-width:420px){.tray{grid-template-columns:1fr}}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">moochi<span>♡</span></a>
+    <a class="link" href="#shop">Shop</a>
+    <a class="link" href="#about">Our story</a>
+    <a class="link" href="#custom">Custom orders</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="cart" id="cart" href="#shop" aria-label="Cookies in your box">🍪 Box (<span id="cartN">0</span>)</a>
+    <button class="theme" id="theme" aria-label="Switch light and dark theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Freshly baked in Brno</span>
+      <h1>A little cookie goes a <em>long</em> way.</h1>
+      <p class="lead">Small batches, golden edges, gooey centres. Pick your favourites and pack your own box.</p>
+      <a class="btn" href="#shop">Fill a box ↓</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="ck" data-f="classic"></div>
+      <div class="ck" data-f="strawberry"></div>
+      <div class="ck" data-f="matcha"></div>
+      <div class="tag">baked with love ♡</div>
+    </div>
   </div>
 
-  <div class="hero-photo">
-    <img
-      src="https://images.unsplash.com/photo-1639678114429-a915fdb55000?auto=format&fit=crop&fm=jpg&q=85&w=1400"
-      alt="Freshly baked chocolate chip cookies"
-    >
-    <span class="photo-sticker">BAKED<br>WITH LOVE ♡</span>
-  </div>
-</section>
+  <div class="wrap"><div class="ribbon" aria-hidden="true"><div>♡ small batches ♡ golden edges ♡ gooey centres ♡ made with love, always ♡ small batches ♡ golden edges ♡ gooey centres ♡ made with love, always ♡ small batches ♡ golden edges ♡ gooey centres ♡</div></div></div>
 
-
-    <section class="intro" id="about">
-      <p class="eyebrow">WELCOME TO MOOCHI</p>
-      <h2>Little treats, big feelings.</h2>
-      <p>Thoughtfully baked cookies and desserts for everyday
-        moments, celebrations and everything in between.</p>
-    </section>
-
-    <section class="shop-section" id="shop">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE GOOD STUFF</p>
-          <h2>Our sweet collection</h2>
-        </div>
-        <span>Made to make you smile ♡</span>
+  <section id="shop">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Build your own</span>
+        <h2>Pack a cookie box</h2>
+        <p>Tap a flavour to drop it in. Tap a cookie in the box to take it out.</p>
       </div>
-
-
-<div class="product-grid">
-
-  <article class="product-card">
-    <div class="product-image">
-      <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85"
-        alt="Chocolate chip cookies">
-      <span class="product-tag">BESTSELLER</span>
+      <div class="builder">
+        <div class="panel">
+          <h3>1. Pick your box</h3>
+          <div class="sizes" id="sizes" role="group" aria-label="Box size"></div>
+          <h3>2. Choose flavours</h3>
+          <p class="sub">Repeat a favourite as often as you like.</p>
+          <ul class="tray" id="tray"></ul>
+        </div>
+        <div class="boxwrap">
+          <div class="box" id="box">
+            <div class="slots c3" id="slots"></div>
+            <div class="lid" aria-hidden="true"><span class="bow">🎀</span><span class="label">moochi♡</span></div>
+          </div>
+          <div class="meter"><div class="bar"><i id="fill"></i></div><div class="count" id="count">0 / 6</div></div>
+          <div class="msg" id="msg" aria-live="polite"></div>
+          <div class="actions">
+            <button class="btn" id="close" disabled>Close the box</button>
+            <button class="btn ghost" id="clear">Empty box</button>
+          </div>
+          <div class="order" id="order" hidden>
+            <h3>3. Delivery or pickup</h3>
+            <p class="sub" style="margin-bottom:.7rem">Your box is wrapped! Choose how you want it.</p>
+            <div class="sizes" role="group" aria-label="Delivery or pickup">
+              <button type="button" class="size" id="mDeliver" aria-pressed="true">Delivery in Brno</button>
+              <button type="button" class="size" id="mPickup" aria-pressed="false">Pick up</button>
+            </div>
+            <div id="deliverBox">
+              <p class="eta">🚚 Next-day delivery in Brno. Estimated delivery: <b id="eta"></b></p>
+              <div class="field"><label for="oAddr">Delivery address in Brno</label><input id="oAddr" type="text" autocomplete="street-address" placeholder="Street, number, postcode"></div>
+            </div>
+            <div id="pickupBox" hidden>
+              <div class="two">
+                <div class="field"><label for="oDay">Pickup day</label><select id="oDay"></select></div>
+                <div class="field"><label for="oTime">Pickup time</label><select id="oTime"></select></div>
+              </div>
+              <p class="eta">📍 Pickup in Brno. We send the exact spot when we confirm your order.</p>
+            </div>
+            <div class="two">
+              <div class="field"><label for="oName">Your name</label><input id="oName" type="text" autocomplete="name"></div>
+              <div class="field"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="field"><label for="oNote">Note (optional)</label><input id="oNote" type="text" placeholder="Allergies, a gift message, door code"></div>
+            <div class="total"><span id="oLines"></span><b id="oTotal"></b></div>
+            <pre id="oOut" class="out" tabindex="0" style="margin-top:.8rem"></pre>
+            <p class="err" id="oErr" role="alert" hidden></p>
+            <div class="actions">
+              <button class="btn" id="oCopy" type="button">Copy my order</button>
+              <a class="btn ghost" id="oMail" href="mailto:hello@moochi.cz">Open email app</a>
+            </div>
+            <p class="fine">Send the order to <code>hello@moochi.cz</code>. We confirm by email or phone and agree on payment then. No payment is taken on this page.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="product-info">
-      <p class="product-type">THE EVERYDAY FAVOURITES</p>
-      <h3>Classic Cookies</h3>
-      <p>Golden edges, soft centres and plenty of chocolate.</p>
-      <a href="mailto:hello@moochi.cz">DISCOVER THE COLLECTION ↗</a>
-    </div>
-  </article>
+  </section>
 
-  <article class="product-card">
-    <div class="product-image">
-      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85"
-        alt="Beautiful individual desserts">
-      <span class="product-tag">SOMETHING SWEET</span>
-    </div>
-    <div class="product-info">
-      <p class="product-type">A LITTLE INDULGENCE</p>
-      <h3>Dessert Cups</h3>
-      <p>Dreamy layers, creamy fillings and sweet little moments.</p>
-      <a href="mailto:hello@moochi.cz">DISCOVER THE COLLECTION ↗</a>
-    </div>
-  </article>
-
-  <article class="product-card">
-    <div class="product-image">
-      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
-        alt="Decorated celebration cake">
-      <span class="product-tag">MADE FOR YOU</span>
-    </div>
-    <div class="product-info">
-      <p class="product-type">PERSONALIZED TREATS</p>
-      <h3>Cookie Cakes</h3>
-      <p>Little celebration cakes with your own personal touch.</p>
-      <a href="#custom">MAKE IT PERSONAL ↗</a>
-    </div>
-  </article>
-
-</div>
-
+  <div class="wrap">
+    <section id="about" class="about" style="padding-block:3rem">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 240 240" width="100%">
+          <circle cx="120" cy="120" r="104" fill="var(--surface)"/>
+          <g transform="translate(120 128)">
+            <rect x="-62" y="-6" width="124" height="70" rx="14" fill="var(--box)"/>
+            <rect x="-70" y="-30" width="140" height="34" rx="12" fill="var(--box-dark)"/>
+            <rect x="-12" y="-30" width="24" height="94" fill="var(--pink)"/>
+            <path d="M0 -30 C-30 -62 -52 -40 -22 -30 Z M0 -30 C30 -62 52 -40 22 -30 Z" fill="var(--pink)"/>
+            <circle cx="0" cy="-32" r="8" fill="var(--pink)"/>
+          </g>
+          <text x="120" y="46" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" fill="var(--ink)">hello!</text>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Welcome to Moochi</span>
+        <h2>Little treats, big feelings.</h2>
+        <p>Moochi started with a simple idea: a cookie should feel like a little hug. We bake in Brno, in small batches, so the edges stay golden and the centres stay gooey.</p>
+        <p style="margin-top:.8rem">Thoughtfully baked cookies and desserts for everyday moments, celebrations and everything in between. Every batch is small, so every cookie gets attention.</p>
+        <div class="facts"><span>Baked in Brno</span><span>Small batches</span><span>Made to order</span></div>
+      </div>
     </section>
+  </div>
 
-    <section class="custom-section" id="custom">
-      <p class="eyebrow">A SWEET IDEA?</p>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">The good stuff</span>
+        <h2>Our sweet collection</h2>
+        <p>Made to make you smile ♡</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic" style="background:var(--butter)"><span class="badge">Bestseller</span><div id="cardCookie" style="width:56%"></div></div>
+          <small>The everyday favourites</small>
+          <h3>Classic cookies</h3>
+          <p>Golden edges, soft centres and plenty of chocolate.</p>
+          <a href="#shop">Pack a box ↑</a>
+        </article>
+        <article class="card">
+          <div class="pic" style="background:var(--pink-soft)"><span class="badge">Something sweet</span>
+            <svg viewBox="0 0 100 110" aria-hidden="true">
+              <path d="M18 40 L28 98 Q50 108 72 98 L82 40 Z" fill="#fff" stroke="var(--ink)" stroke-opacity=".15" stroke-width="2"/>
+              <path d="M22 62 H78 L74 80 H26Z" fill="#c98b6a"/>
+              <path d="M24 46 H76 L77 62 H23Z" fill="#ffb6cb"/>
+              <path d="M20 40 Q30 14 50 18 Q72 14 80 40 Z" fill="#fff5ee"/>
+              <circle cx="50" cy="14" r="7" fill="#ff5f8a"/><path d="M50 8 Q56 0 62 4" stroke="#6bbf8a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="42" cy="68" r="2.6" fill="#5a3a33"/><circle cx="58" cy="68" r="2.6" fill="#5a3a33"/>
+              <path d="M45 74 Q50 79 55 74" stroke="#5a3a33" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg></div>
+          <small>A little indulgence</small>
+          <h3>Dessert cups</h3>
+          <p>Dreamy layers, creamy fillings and sweet little moments.</p>
+          <a href="#custom">Ask about flavours ↓</a>
+        </article>
+        <article class="card">
+          <div class="pic" style="background:var(--mint)"><span class="badge">Made for you</span>
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="60" cy="98" rx="48" ry="8" fill="#000" opacity=".08"/>
+              <rect x="14" y="48" width="92" height="46" rx="14" fill="#e6b27a"/>
+              <path d="M14 62 Q22 74 30 62 T46 62 T62 62 T78 62 T94 62 T106 62 V50 Q106 40 96 40 H24 Q14 40 14 50Z" fill="#ffd6e2"/>
+              <rect x="56" y="24" width="8" height="18" rx="3" fill="#ffd96b"/><path d="M60 14 Q66 20 60 24 Q54 20 60 14Z" fill="#ff9a5c"/>
+              <circle cx="40" cy="80" r="3" fill="#5a3a33"/><circle cx="80" cy="80" r="3" fill="#5a3a33"/>
+              <path d="M54 83 Q60 89 66 83" stroke="#5a3a33" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="30" cy="86" r="5" fill="#ff9fba" opacity=".7"/><circle cx="90" cy="86" r="5" fill="#ff9fba" opacity=".7"/>
+            </svg></div>
+          <small>Personalized treats</small>
+          <h3>Cookie cakes</h3>
+          <p>Little celebration cakes with your own personal touch.</p>
+          <a href="#custom">Make it personal ↓</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="custom" class="custom" style="padding-block:3.5rem">
+      <div class="deco d1" data-f="birthday"></div>
+      <div class="deco d2" data-f="double"></div>
+      <span class="eyebrow">A sweet idea?</span>
       <h2>Make it personal.</h2>
       <p>Custom cookie cakes and thoughtful treats for your special moments.</p>
-      <a class="button" href="mailto:hello@moochi.cz">Let's create something sweet ↗</a>
+      <a class="btn" href="#custom" id="copyBig">Let's create something sweet ♡</a>
+      <div class="mail"><code>hello@moochi.cz</code><button type="button" data-copy="hello@moochi.cz">Copy</button></div>
     </section>
-  </main>
+  </div>
+</main>
 
-  <footer>
-    <a class="logo footer-logo" href="#">moochi<span>♡</span></a>
-    <p>Cookies, little cakes & sweet things.</p>
-    <p>© 2026 MOOCHI. Made with love.</p>
-  </footer>
+<div class="wrap">
+  <section id="contact">
+    <div class="head">
+      <span class="eyebrow">Say hello</span>
+      <h2>Contact us</h2>
+      <p>Questions, orders or a sweet idea? Write your message here, then copy it into an email.</p>
+    </div>
+    <div class="contact">
+      <div class="panel">
+        <h3>Write your message</h3>
+        <p class="sub">We will reply as soon as the oven is off ♡</p>
+        <div class="field"><label for="cName">Your name</label><input id="cName" type="text" autocomplete="name" placeholder="Mochi Fan"></div>
+        <div class="field"><label for="cTopic">What is it about?</label>
+          <select id="cTopic"><option>Cookie box order</option><option>Custom cookie cake</option><option>Dessert cups</option><option>Something else</option></select></div>
+        <div class="field"><label for="cMsg">Your message</label><textarea id="cMsg" rows="4" placeholder="Date, number of people, flavours, anything we should know"></textarea></div>
+      </div>
+      <div class="panel preview">
+        <h3>Ready to send</h3>
+        <p class="sub">Copy this and email it to us.</p>
+        <pre id="cOut" class="out" tabindex="0"></pre>
+        <div class="actions">
+          <button class="btn" id="cCopy" type="button">Copy message</button>
+          <a class="btn ghost" id="cMail" href="mailto:hello@moochi.cz">Open email app</a>
+        </div>
+        <div class="mail" style="margin-top:1rem"><span>Send to</span><code>hello@moochi.cz</code><button type="button" data-copy="hello@moochi.cz">Copy</button></div>
+        <p class="where">📍 Baking in Brno, Czechia</p>
+      </div>
+    </div>
+  </section>
+</div>
 
-<script src="script.js" defer></script>
-</body>
-</html>
+<footer>
+  <a class="logo" href="#top">moochi<span>♡</span></a>
+  <p>Cookies, little cakes &amp; sweet things.</p>
+  <p style="font-size:.85rem;margin-top:.6rem">© 2026 MOOCHI. Made with love.</p>
+</footer>
+
+<script>
+(function(){
+  var FLAVORS=[
+    {id:'classic',name:'Classic choc chip',note:'Gooey and golden',base:'#e8b46f',edge:'#c98f4c',chip:'#5a3a33'},
+    {id:'double',name:'Double chocolate',note:'Extra fudgy',base:'#8a5a4a',edge:'#6b4236',chip:'#f4dcc4'},
+    {id:'strawberry',name:'Strawberry cream',note:'Pink and fruity',base:'#ffb3c7',edge:'#f08aa6',chip:'#fff4f7'},
+    {id:'matcha',name:'Matcha white choc',note:'Earthy and sweet',base:'#b9d8a0',edge:'#8fbb74',chip:'#fffbe9'},
+    {id:'oat',name:'Oat and raisin',note:'Cosy and chewy',base:'#dcb98a',edge:'#b8925f',chip:'#7a4a5c'},
+    {id:'birthday',name:'Birthday sprinkle',note:'A party in a bite',base:'#ffe6a8',edge:'#f0c866',chip:'#ff6f9c'}
+  ];
+  var byId={};FLAVORS.forEach(function(f){byId[f.id]=f});
+  var SPRINK=['#ff6f9c','#6cc7a4','#6aa8ff','#ffb23f'];
+
+  function cookie(f,seed){
+    var s=(seed||3)*9301,pts=[[34,32],[58,28],[70,48],[28,56],[72,68],[44,74],[60,76],[24,40]],ch='';
+    pts.forEach(function(p,i){
+      s=(s*233+i*17)%233280;var r=s/233280;
+      var x=p[0]+(r-.5)*5,y=p[1]+(r-.5)*5;
+      if(f.id==='birthday'){ch+='<rect x="'+x+'" y="'+y+'" width="8" height="3" rx="1.5" fill="'+SPRINK[i%4]+'" transform="rotate('+(r*160)+' '+x+' '+y+')"/>';}
+      else{ch+='<ellipse cx="'+x+'" cy="'+y+'" rx="5.6" ry="4.4" fill="'+f.chip+'" transform="rotate('+(r*90)+' '+x+' '+y+')"/>';}
+    });
+    var face=f.id==='double'?'#f4dcc4':'#5a3a33';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="34" ry="4" fill="#000" opacity=".08"/>'+
+      '<path d="M50 6 C66 4 74 10 84 18 C94 28 96 40 94 54 C94 72 84 86 68 92 C54 97 40 96 28 90 C14 82 6 68 6 52 C6 34 16 18 32 10 C38 7 44 6 50 6Z" fill="'+f.base+'" stroke="'+f.edge+'" stroke-width="4" stroke-linejoin="round"/>'+
+      ch+
+      '<circle cx="38" cy="52" r="3.6" fill="'+face+'"/><circle cx="62" cy="52" r="3.6" fill="'+face+'"/>'+
+      '<ellipse cx="30" cy="62" rx="5" ry="3" fill="#ff7fa3" opacity=".55"/><ellipse cx="70" cy="62" rx="5" ry="3" fill="#ff7fa3" opacity=".55"/>'+
+      '<path d="M43 61 Q50 69 57 61" stroke="'+face+'" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  }
+
+  /* decorative cookies */
+  document.querySelectorAll('[data-f]').forEach(function(el,i){el.innerHTML=cookie(byId[el.dataset.f],i+2)});
+  document.getElementById('cardCookie').innerHTML=cookie(byId.classic,5);
+
+  /* state */
+  var size=6,box=[],closed=false;
+  var $=function(id){return document.getElementById(id)};
+  var sizesEl=$('sizes'),trayEl=$('tray'),slotsEl=$('slots'),boxEl=$('box');
+
+  [4,6,9].forEach(function(n){
+    var b=document.createElement('button');b.className='size';b.type='button';b.textContent=n+' cookies';b.dataset.n=n;
+    b.addEventListener('click',function(){size=n;if(box.length>size)box=box.slice(0,size);closed=false;render()});
+    sizesEl.appendChild(b);
+  });
+
+  FLAVORS.forEach(function(f,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='flavor';b.dataset.id=f.id;
+    b.innerHTML=cookie(f,i+1)+'<span><b>'+f.name+'</b><small>'+f.note+'</small></span><span class="n" hidden>0</span>';
+    b.addEventListener('click',function(e){add(f.id,e)});
+    li.appendChild(b);trayEl.appendChild(li);
+  });
+
+  function hearts(x,y,n){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    for(var i=0;i<n;i++){
+      var h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✦'][i%3];
+      h.style.left=x+'px';h.style.top=y+'px';h.style.color=i%2?'#ff7fa3':'#ffb23f';h.style.setProperty('--dx',((Math.random()-.5)*120)+'px');
+      document.body.appendChild(h);setTimeout(function(el){el.remove()},1500,h);
+    }
+  }
+
+  function add(id,e){
+    if(closed)return;
+    if(box.length>=size){say('Your box is full. Tap a cookie inside to swap it, or close the lid.');return}
+    box.push(id);render(box.length-1);
+    if(e)hearts(e.clientX||0,e.clientY||0,box.length===size?7:2);
+    $('cart').classList.remove('pop');void $('cart').offsetWidth;$('cart').classList.add('pop');
+  }
+  function remove(i){if(closed)return;box.splice(i,1);render()}
+  function say(t){$('msg').innerHTML=t}
+
+  function summary(){
+    var c={};box.forEach(function(id){c[id]=(c[id]||0)+1});
+    return {c:c,text:FLAVORS.filter(function(f){return c[f.id]}).map(function(f){return c[f.id]+' × '+f.name}).join(', ')};
+  }
+
+  function render(newIdx){
+    sizesEl.querySelectorAll('.size').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===size))});
+    slotsEl.className='slots '+(size===4?'c2':'c3');
+    slotsEl.innerHTML='';
+    for(var i=0;i<size;i++){
+      var s=document.createElement('button');s.type='button';
+      if(box[i]){
+        s.className='slot';s.innerHTML=cookie(byId[box[i]],i+1);s.setAttribute('aria-label','Remove '+byId[box[i]].name);
+        if(i!==newIdx)s.firstChild.style.animation='none';
+        (function(k){s.addEventListener('click',function(){remove(k)})})(i);
+      }else{s.className='slot empty';s.disabled=true;s.setAttribute('aria-label','Empty spot')}
+      slotsEl.appendChild(s);
+    }
+    var sm=summary();
+    trayEl.querySelectorAll('.flavor').forEach(function(b){
+      var n=sm.c[b.dataset.id]||0,t=b.querySelector('.n');t.textContent=n;t.hidden=!n;
+    });
+    var pct=Math.round(box.length/size*100);
+    $('fill').style.width=pct+'%';$('count').textContent=box.length+' / '+size;
+    $('cartN').textContent=box.length;
+    $('close').disabled=box.length<size;
+    boxEl.classList.toggle('closed',closed);
+    $('order').hidden=!closed;
+    if(closed)updateOrder();
+    $('close').textContent=closed?'Open the box':'Close the box';
+    $('close').disabled=closed?false:box.length<size;
+    if(closed){say('<b>'+sm.text+'</b>')}
+    else if(!box.length){say('Your box is empty. Tap a flavour to start.')}
+    else if(box.length<size){say('<b>'+(size-box.length)+' more to go.</b> '+sm.text)}
+    else{say('<b>Box full!</b> '+sm.text)}
+  }
+
+  $('close').addEventListener('click',function(e){
+    closed=!closed;render();
+    if(closed){var r=boxEl.getBoundingClientRect();hearts(r.left+r.width/2,r.top+r.height/2,12)}
+  });
+  $('clear').addEventListener('click',function(){box=[];closed=false;render()});
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.copy,old=b.textContent;
+      function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
+      function fallback(){var c=b.parentNode.querySelector('code');var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(function(){b.textContent=old},1600)}
+      try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
+    });
+  });
+  $('copyBig').addEventListener('click',function(e){e.preventDefault();var b=document.querySelector('#custom [data-copy]');b.click()});
+
+  /* delivery and pickup */
+  /* Example prices in Kc. Change these to your real prices. */
+  var PRICE={4:260,6:380,9:540},DELIVERY_FEE=60,mode='deliver';
+  var PICK_FROM=10,PICK_TO=18; /* pickup hours, change to match yours */
+  function dayLabel(n){var d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+  $('eta').textContent=dayLabel(1);
+  [1,2,3].forEach(function(n){var o=document.createElement('option');o.value=dayLabel(n);o.textContent=(n===1?'Tomorrow, ':'')+dayLabel(n);$('oDay').appendChild(o)});
+  for(var h=PICK_FROM;h<=PICK_TO;h++){[0,30].forEach(function(m){if(h===PICK_TO&&m)return;var t=(h<10?'0':'')+h+':'+(m?'30':'00');var o=document.createElement('option');o.value=o.textContent=t;$('oTime').appendChild(o)})}
+  function setMode(m){
+    mode=m;
+    $('mDeliver').setAttribute('aria-pressed',String(m==='deliver'));$('mPickup').setAttribute('aria-pressed',String(m==='pickup'));
+    $('deliverBox').hidden=m!=='deliver';$('pickupBox').hidden=m!=='pickup';
+    updateOrder();
+  }
+  $('mDeliver').addEventListener('click',function(){setMode('deliver')});
+  $('mPickup').addEventListener('click',function(){setMode('pickup')});
+  function orderText(){
+    var fee=mode==='deliver'?DELIVERY_FEE:0,total=PRICE[size]+fee;
+    var v=function(id,ph){return $(id).value.trim()||ph};
+    var t='Hi Moochi! I would like to order a '+size+'-cookie box:\n'+summary().text+'\n\n';
+    t+=mode==='deliver'?'Next-day delivery in Brno, estimated '+dayLabel(1)+'\nAddress: '+v('oAddr','[address]'):'Pickup in Brno: '+$('oDay').value+' at '+$('oTime').value;
+    t+='\n\nName: '+v('oName','[name]')+'\nPhone: '+v('oPhone','[phone]');
+    if($('oNote').value.trim())t+='\nNote: '+$('oNote').value.trim();
+    t+='\n\nTotal: '+PRICE[size]+' Kc'+(fee?' + '+fee+' Kc delivery':'')+' = '+total+' Kc';
+    return t;
+  }
+  function updateOrder(){
+    var fee=mode==='deliver'?DELIVERY_FEE:0;
+    $('oLines').textContent=size+'-cookie box'+(fee?' + delivery':', pickup is free');
+    $('oTotal').textContent=(PRICE[size]+fee)+' Kč';
+    $('oOut').textContent=orderText();
+    $('oMail').href='mailto:hello@moochi.cz?subject='+encodeURIComponent('Moochi order, '+size+'-cookie box')+'&body='+encodeURIComponent(orderText());
+  }
+  function valid(){
+    var miss=[];
+    if(!$('oName').value.trim())miss.push('your name');
+    if(!$('oPhone').value.trim())miss.push('your phone');
+    if(mode==='deliver'&&!$('oAddr').value.trim())miss.push('the delivery address');
+    var e=$('oErr');
+    if(miss.length){e.textContent='Please add '+miss.join(', ')+'.';e.hidden=false;return false}
+    e.hidden=true;return true;
+  }
+  ['oAddr','oDay','oTime','oName','oPhone','oNote'].forEach(function(id){$(id).addEventListener('input',updateOrder)});
+  $('oMail').addEventListener('click',function(e){if(!valid())e.preventDefault()});
+  $('oCopy').addEventListener('click',function(){
+    if(!valid())return;
+    var b=$('oCopy'),old=b.textContent;updateOrder();
+    function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
+    function fb(){var r=document.createRange();r.selectNodeContents($('oOut'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy';setTimeout(function(){b.textContent=old},2200)}
+    try{navigator.clipboard.writeText($('oOut').textContent).then(ok,fb)}catch(e){fb()}
+  });
+
+  /* contact message */
+  var cName=$('cName'),cTopic=$('cTopic'),cMsg=$('cMsg'),cOut=$('cOut');
+  function compose(){
+    var name=cName.value.trim()||'[your name]',msg=cMsg.value.trim()||'[tell us what you have in mind]';
+    var body='Hi Moochi!\n\n'+msg+'\n\nTopic: '+cTopic.value+'\nThank you,\n'+name;
+    if(box.length){body='Hi Moochi!\n\n'+msg+'\n\nMy cookie box ('+size+'): '+summary().text+'\n\nTopic: '+cTopic.value+'\nThank you,\n'+name}
+    cOut.textContent=body;
+    $('cMail').href='mailto:hello@moochi.cz?subject='+encodeURIComponent(cTopic.value)+'&body='+encodeURIComponent(body);
+  }
+  [cName,cTopic,cMsg].forEach(function(el){el.addEventListener('input',compose)});
+  $('cCopy').addEventListener('click',function(){
+    var b=$('cCopy'),old=b.textContent;compose();
+    function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
+    function fb(){var r=document.createRange();r.selectNodeContents(cOut);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy';setTimeout(function(){b.textContent=old},2200)}
+    try{navigator.clipboard.writeText(cOut.textContent).then(ok,fb)}catch(e){fb()}
+  });
+
+  /* theme toggle */
+  var root=document.documentElement,tb=$('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function paint(){tb.textContent=isDark()?'☀':'☾'}
+  tb.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');paint()});
+  paint();
+
+  /* a sample box so the first view shows what it does */
+  box=['classic','strawberry','matcha'];
+  render();compose();
+})();
+</script>
+
+</body></html>
