@@ -317,4 +317,73 @@ footer p {
     display: block;
     margin-top: 10px;
   }
+
+/* MOOCHI EDITORIAL REDESIGN */
+
+.hero-editorial {
+  min-height: 620px;
+  padding-top: 65px;
+  padding-bottom: 65px;
+  gap: 65px;
 }
+
+.hero-editorial .hero-copy {
+  max-width: 500px;
+}
+
+.hero-editorial h1 {
+  font-size: clamp(48px, 5.5vw, 72px);
+  letter-spacing: -1.5px;
+}
+
+.hero-photo {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background: #e9d8c4;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-sticker {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #edc76c;
+  color: #70452f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 800;
+  transform: rotate(9deg);
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9a8171;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .hero-editorial {
+    gap: 35px;
+  }
+
+  .hero-photo {
+    height: 350px;
+  }
+}
+
