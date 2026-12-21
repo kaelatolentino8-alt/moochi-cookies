@@ -406,7 +406,7 @@
   /* PRODUCT COLLECTION */
 
   const grid = document.querySelector(".product-grid");
-  const shop = document.querySelector(".shop-section");
+  const shop = document.querySelector("#shop, .shop-section");
 
   if (!grid || !shop) return;
 
