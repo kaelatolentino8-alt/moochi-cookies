@@ -1,635 +1,80 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Moochi cookies</title>
-<meta name="claude:search" content="A cute, pastel bakery website for Moochi, a small cookie and sweet-things bakery in Brno. Visitors fill a cookie box by tapping flavours, close the lid, choose next-day delivery in Brno or a pickup time, and copy the order email. Also has the story, the collection (cookies, dessert cups, cookie cakes), custom orders and a contact section that writes a ready-to-send message. Like a kawaii cookie shop landing page.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4ee">
+<title>MOOCHI ♡ Cookies & Sweet Things in Brno</title>
+<meta name="description" content="Small-batch cookies, brownies, blondies and personalized cookie cakes, freshly made in Brno.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: soft pastel one-pager. Sticky nav, hero with floating cookies, a big cookie-box builder, then story, collection and custom orders. */
-:root{
-  --bg:#fff4ee; --surface:#ffffff; --ink:#5a3a33; --ink-soft:#8d6a62;
-  --pink:#ff7fa3; --pink-soft:#ffd6e2; --butter:#ffe2a0; --mint:#c6ebd9; --box:#f2b987; --box-dark:#d89a64;
-  --line:#f1d9cf; --shadow:rgba(120,70,50,.16);
-  --font-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
-  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#2a1d1b; --surface:#3a2926; --ink:#ffeee6; --ink-soft:#d9b8ad;
-    --pink:#ff8fb0; --pink-soft:#5c3140; --butter:#6b5530; --mint:#2f4a3e; --box:#c98f5c; --box-dark:#a8723f;
-    --line:#533b36; --shadow:rgba(0,0,0,.35); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#2a1d1b; --surface:#3a2926; --ink:#ffeee6; --ink-soft:#d9b8ad;
-  --pink:#ff8fb0; --pink-soft:#5c3140; --butter:#6b5530; --mint:#2f4a3e; --box:#c98f5c; --box-dark:#a8723f;
-  --line:#533b36; --shadow:rgba(0,0,0,.35); color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;overflow-x:hidden}
-h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:12px}
-.eyebrow{font-family:var(--font-display);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:.8rem 1.5rem;
-  font-family:var(--font-display);font-weight:600;font-size:1rem;text-decoration:none;box-shadow:0 5px 0 rgba(160,50,90,.35);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(160,50,90,.35)}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(160,50,90,.35)}
-.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+:root{--bg:#fff7f2;--paper:#fff;--ink:#543a34;--muted:#94766d;--pink:#ed7898;--pink2:#ffe0e8;--butter:#ffebba;--mint:#dcefe3;--line:#f0ddd5;--brown:#b98258;--shadow:0 12px 35px #76503a12;--display:'Fredoka',sans-serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.eyebrow{font:600 .78rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;font-weight:600}h1{font-size:clamp(3rem,7vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.3rem)}h3{font-size:1.45rem}p{margin:0}.btn{border:0;border-radius:999px;background:var(--pink);color:#fff;padding:12px 21px;font:600 1rem var(--display);box-shadow:0 4px 0 #c85e7d;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c85e7d}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 0 var(--line)}.btn.small{padding:8px 15px;font-size:.92rem}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.nav{position:sticky;top:0;z-index:20;background:#fff7f2ed;backdrop-filter:blur(12px);border-bottom:1px solid #f0ddd580}.navin{height:88px;display:flex;align-items:center;gap:25px}.logo{font:700 clamp(2.55rem,4vw,3rem) var(--display);margin-right:auto;letter-spacing:-.055em;line-height:1;white-space:nowrap}.logo span{color:var(--pink)}.navlinks{display:flex;gap:23px;font-weight:600;font-size:.94rem}.navlinks a:hover{color:var(--pink)}.cartbtn{border:0;border-radius:999px;background:var(--butter);padding:10px 16px;font:600 1rem var(--display);color:var(--ink)}.hero{padding:64px 0 46px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.hero p{max-width:480px;color:var(--muted);font-size:1.13rem;margin:20px 0 25px}.hero h1 em{font-style:normal;color:var(--pink)}.heroart{min-height:360px;position:relative;display:grid;place-items:center}.heroBlob{width:min(340px,85%);aspect-ratio:1;border-radius:47% 53% 58% 42%;background:var(--pink2);position:absolute;transform:rotate(-8deg)}.cookieArt{position:relative;width:210px;height:210px;border-radius:48% 52% 47% 53%;background:radial-gradient(circle at 30% 28%,#f7d49c 0 5px,transparent 6px),radial-gradient(circle at 66% 24%,#704a37 0 6px,transparent 7px),radial-gradient(circle at 74% 60%,#704a37 0 6px,transparent 7px),radial-gradient(circle at 38% 70%,#704a37 0 6px,transparent 7px),radial-gradient(circle at 50% 45%,#704a37 0 6px,transparent 7px),radial-gradient(circle at 20% 58%,#704a37 0 5px,transparent 6px),#dca76e;border:9px solid #c78d57;box-shadow:0 18px 30px #6c442a24;transform:rotate(-12deg)}.cookieArt:after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;color:#fff8;font:600 4rem var(--display)}.sticker{position:absolute;background:#fff;border-radius:20px;padding:12px 18px;box-shadow:var(--shadow);font:600 1rem var(--display);transform:rotate(7deg);right:2%;bottom:18%}.ribbon{overflow:hidden;white-space:nowrap;background:var(--pink);color:white;border-radius:999px;padding:10px 0;transform:none}.ribbontrack{display:inline-block;padding-left:100%;animation:marquee 44s linear infinite;font:600 .95rem var(--display);letter-spacing:.04em}.ribbon:hover .ribbontrack{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-100%)}}section{padding:74px 0}.sectionhead{text-align:center;margin:0 auto 34px;max-width:650px}.sectionhead p{color:var(--muted);margin-top:10px}.tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 28px}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;color:var(--ink);font-weight:600}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.productvisual{height:190px;border-radius:19px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--butter)}.productvisual.pink{background:var(--pink2)}.productvisual.mint{background:var(--mint)}.productvisual.cream{background:#f4e3d2}.treat{width:128px;height:112px;position:relative;filter:drop-shadow(0 10px 8px #573a3020)}.treat.cookie{border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 26% 25%,#6a4432 0 5px,transparent 6px),radial-gradient(circle at 68% 32%,#6a4432 0 6px,transparent 7px),radial-gradient(circle at 52% 68%,#6a4432 0 6px,transparent 7px),radial-gradient(circle at 78% 72%,#6a4432 0 5px,transparent 6px),radial-gradient(circle at 24% 72%,#6a4432 0 5px,transparent 6px),#dca66c;border:7px solid #c68c55}.treat.almond{background:radial-gradient(ellipse at 30% 30%,#f8e6c6 0 6px,transparent 7px),radial-gradient(ellipse at 60% 65%,#f8e6c6 0 6px,transparent 7px),#dca66c;border-color:#c68c55}.treat.toffee{background:radial-gradient(circle at 25% 35%,#78503a 0 8px,transparent 9px),radial-gradient(circle at 68% 58%,#78503a 0 8px,transparent 9px),radial-gradient(circle at 48% 24%,#f2d6a5 0 5px,transparent 6px),#d9a36c;border-color:#bd8351}.treat.brownie{height:95px;border-radius:13px;background:linear-gradient(145deg,#5b342b,#8a5541 55%,#47271f);border:5px solid #704535}.treat.blondie{height:95px;border-radius:13px;background:linear-gradient(145deg,#f3d9a0,#c89555);border:5px solid #bd8a50}.treat.cake{height:94px;border-radius:50% 50% 18px 18px;background:linear-gradient(#fff0f4 0 27%,#e7b77d 28% 100%);border:5px solid #c9915e}.ribbonmini{position:absolute;top:13px;left:13px;background:#fff;border-radius:999px;padding:4px 9px;font:600 .72rem var(--display)}.productmeta{padding:15px 5px 5px;display:flex;flex-direction:column;flex:1}.productmeta .kind{font:600 .73rem var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--pink)}.productmeta h3{margin:5px 0}.productmeta p{color:var(--muted);font-size:.92rem;min-height:44px}.productfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.price{font:600 1.1rem var(--display)}.subnote{font-size:.78rem;color:var(--muted)}.builder{display:grid;grid-template-columns:1fr .9fr;gap:25px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:25px;box-shadow:var(--shadow)}.panel p.muted{color:var(--muted);font-size:.93rem;margin:7px 0 18px}.sizes{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 20px}.sizebtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;font:600 .94rem var(--display)}.sizebtn.active{background:var(--pink);border-color:var(--pink);color:white}.flavourlist{display:grid;gap:10px}.flavour{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);border-radius:17px;padding:10px 12px}.flavour .swatch{width:43px;height:43px;border-radius:50%;background:#dca66c;border:4px solid #c68c55;flex:none}.flavour:nth-child(2) .swatch{background:#dfb478;border-color:#c68c55}.flavour:nth-child(3) .swatch{background:#c78d58;border-color:#a66d43}.flavour strong{display:block;font:600 1rem var(--display)}.flavour small{color:var(--muted)}.flavour button{margin-left:auto;border:0;background:var(--pink2);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:1.2rem;font-weight:700}.boxpreview{background:#e7b98e;border-radius:26px;padding:19px;box-shadow:0 8px 0 #c58f61}.boxslots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#865a3d;border-radius:18px;padding:14px}.slot{aspect-ratio:1;border-radius:50%;background:#ffffff24;display:grid;place-items:center;color:#fff8;font:600 1.2rem var(--display)}.slot .swatch{width:72%;height:72%;border-radius:50%;background:#dca66c;border:4px solid #c68c55}.boxsummary{margin-top:15px;display:flex;justify-content:space-between;gap:12px;font-weight:600}.progress{height:9px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}.boxcontrols{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.boxcontrols .btn{flex:1}.customband{background:var(--butter);border-radius:34px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.customband p{color:#806454;max-width:550px;margin-top:9px}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center;background:var(--mint);border-radius:34px;padding:38px}.aboutshape{min-height:220px;border-radius:50% 50% 44% 56%;background:radial-gradient(circle at 35% 35%,#704a37 0 7px,transparent 8px),radial-gradient(circle at 66% 60%,#704a37 0 7px,transparent 8px),radial-gradient(circle at 56% 24%,#704a37 0 6px,transparent 7px),#dca66c;border:10px solid #c68c55;width:200px;height:200px;margin:auto;box-shadow:var(--shadow)}.about p{color:#6e6657;margin-top:12px;max-width:570px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.chips span{background:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:600}.cartdrawer{position:fixed;inset:0;z-index:40;display:none}.cartdrawer.open{display:block}.scrim{position:absolute;inset:0;background:#3b2724a6}.drawer{position:absolute;right:0;top:0;height:100%;width:min(470px,100%);background:var(--bg);padding:25px;overflow:auto;box-shadow:-15px 0 40px #2c1a1a22}.drawerhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.closex{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;font-size:1.2rem}.cartitems{display:grid;gap:12px}.cartline{display:grid;grid-template-columns:1fr auto;gap:10px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px}.cartline strong{font:600 1rem var(--display)}.cartline small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:28px;height:28px}.lineprice{font-weight:700;white-space:nowrap}.carttotal{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:18px;font:600 1.3rem var(--display)}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.checkout{margin-top:22px}.field{display:grid;gap:5px;margin:12px 0}.field label{font:600 .9rem var(--display)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.checkoutgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:.82rem;color:var(--muted);margin-top:12px}.statusnote{background:#fff;border:1px dashed var(--pink);border-radius:15px;padding:12px;font-size:.88rem;margin-top:15px}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:var(--ink);color:white;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;padding:48px 0 60px;color:var(--muted)}footer .logo{display:block;color:var(--ink)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.hero p{margin-left:auto;margin-right:auto}.heroart{min-height:280px}.cookieArt{width:175px;height:175px}.grid{grid-template-columns:repeat(2,1fr)}.builder,.about{grid-template-columns:1fr}.customband{grid-template-columns:1fr;text-align:center}.customband p{margin-inline:auto}.navlinks{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 26px,1120px)}.navin{height:76px;gap:10px}.logo{font-size:2.25rem}.cartbtn{font-size:.9rem;padding:9px 12px}.hero{padding-top:38px}.grid{grid-template-columns:1fr 1fr;gap:11px}.product{padding:9px;border-radius:20px}.productvisual{height:135px}.treat{transform:scale(.78)}.productmeta{padding:12px 3px 4px}.productmeta h3{font-size:1.1rem}.productmeta p{font-size:.82rem;min-height:60px}.productfoot{align-items:flex-start;flex-direction:column}.productfoot .btn{width:100%}.panel{padding:17px}.boxslots{gap:7px;padding:9px}.customband,.about{padding:25px}.checkoutgrid{grid-template-columns:1fr}.drawer{padding:18px}.sticker{right:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:.8rem}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.nav .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.7rem;text-decoration:none;color:var(--ink);margin-right:auto}
-.logo span{color:var(--pink)}
-.nav a.link{text-decoration:none;font-weight:700;font-size:.95rem;padding:.3rem .7rem;border-radius:999px}
-.nav a.link:hover{background:var(--pink-soft)}
-.cart{background:var(--butter);border-radius:999px;padding:.4rem 1rem;font-family:var(--font-display);font-weight:600;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
-.cart.pop{animation:pop .4s}
-.theme{background:var(--surface);border:2px solid var(--line);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.05rem;line-height:1}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-block:2.5rem 3rem}
-.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-block:.6rem 1rem}
-.hero h1 em{font-style:normal;color:var(--pink);display:inline-block;transform:rotate(-3deg)}
-.hero p.lead{font-size:1.15rem;color:var(--ink-soft);max-width:30ch;margin-bottom:1.6rem}
-.hero-art{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
-.hero-art .blob{position:absolute;inset:6%;background:var(--pink-soft);border-radius:58% 42% 55% 45%/48% 55% 45% 52%;animation:morph 9s ease-in-out infinite}
-.hero-art .ck{position:absolute;width:42%;filter:drop-shadow(0 8px 0 var(--shadow));animation:float 5s ease-in-out infinite}
-.hero-art .ck:nth-child(2){left:4%;top:8%}
-.hero-art .ck:nth-child(3){right:2%;top:2%;width:34%;animation-delay:-1.5s}
-.hero-art .ck:nth-child(4){left:26%;bottom:2%;width:48%;animation-delay:-3s}
-.tag{position:absolute;right:4%;bottom:14%;background:var(--surface);border-radius:999px;padding:.35rem .9rem;font-family:var(--font-display);font-weight:600;font-size:.9rem;transform:rotate(6deg);box-shadow:0 4px 0 var(--line)}
-
-/* marquee */
-.ribbon{background:var(--pink);color:#fff;font-family:var(--font-display);font-weight:600;white-space:nowrap;overflow:hidden;border-radius:999px;padding:.55rem 0;transform:rotate(-1deg)}
-.ribbon div{display:inline-block;animation:slide 26s linear infinite;padding-left:100%}
-
-/* builder */
-section{padding-block:4rem}
-.head{text-align:center;margin-bottom:2rem}
-.head h2{font-size:clamp(2rem,5vw,3rem);margin-block:.4rem}
-.head p{color:var(--ink-soft)}
-.builder{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
-.panel{background:var(--surface);border-radius:32px;padding:1.5rem;box-shadow:0 8px 0 var(--line)}
-.panel h3{font-size:1.3rem;margin-bottom:.2rem}
-.panel .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:1rem}
-.sizes{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
-.size{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:.35rem 1rem;font-family:var(--font-display);font-weight:600}
-.size[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
-.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:0;padding:0;list-style:none}
-.flavor{width:100%;display:flex;align-items:center;gap:.7rem;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:.6rem .8rem;transition:transform .15s,border-color .15s}
-.flavor:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pink)}
-.flavor:active{transform:scale(.96)}
-.flavor svg{width:46px;height:46px;flex:none}
-.flavor b{display:block;font-family:var(--font-display);font-weight:600;line-height:1.15;font-size:.98rem}
-.flavor small{color:var(--ink-soft);font-size:.78rem;line-height:1.2;display:block}
-.flavor .n{margin-left:auto;background:var(--pink);color:#fff;border-radius:999px;min-width:1.6rem;height:1.6rem;display:grid;place-items:center;font-family:var(--font-display);font-size:.85rem;font-weight:600}
-.flavor .n[hidden]{display:none}
-
-.boxwrap{position:sticky;top:5rem}
-.box{position:relative;background:var(--box);border-radius:28px;padding:1.1rem;box-shadow:0 10px 0 var(--box-dark),0 22px 30px var(--shadow)}
-.box::after{content:"";position:absolute;inset:.55rem;border-radius:20px;border:3px dashed rgba(255,255,255,.4);pointer-events:none}
-.slots{position:relative;z-index:1;display:grid;gap:.6rem;background:#8a5a37;border-radius:20px;padding:.7rem;box-shadow:inset 0 5px 0 rgba(0,0,0,.2)}
-.slots.c2{grid-template-columns:repeat(2,1fr);max-width:62%;margin:0 auto}
-.slots.c3{grid-template-columns:repeat(3,1fr)}
-.slot{aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.18);border:0;padding:0;display:grid;place-items:center;position:relative}
-.slot.empty::after{content:"+";color:rgba(255,255,255,.45);font-family:var(--font-display);font-size:1.6rem}
-.slot svg{width:100%;height:100%;animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
-.slot:not(.empty):hover svg{transform:scale(.9) rotate(-6deg);transition:transform .15s}
-.slot:not(.empty):hover::before{content:"×";position:absolute;top:-2px;right:-2px;z-index:2;background:#fff;color:var(--pink);width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;font-weight:700;line-height:1}
-.lid{position:absolute;inset:0;z-index:3;border-radius:28px;background:var(--box);display:grid;place-items:center;
-  transform:translateY(-130%) rotate(-4deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .2s;pointer-events:none;box-shadow:0 10px 0 var(--box-dark)}
-.box.closed .lid{transform:none;opacity:1;pointer-events:auto}
-.lid::before,.lid::after{content:"";position:absolute;background:var(--pink)}
-.lid::before{left:0;right:0;top:50%;height:2.4rem;transform:translateY(-50%)}
-.lid::after{top:0;bottom:0;left:50%;width:2.4rem;transform:translateX(-50%)}
-.lid .bow{position:relative;z-index:2;font-size:3.4rem;line-height:1;animation:float 3s ease-in-out infinite}
-.lid .label{position:absolute;z-index:2;bottom:1.2rem;left:50%;transform:translateX(-50%) rotate(-3deg);background:#fff;color:#5a3a33;border-radius:999px;padding:.2rem .9rem;font-family:var(--font-display);font-weight:700}
-.meter{display:flex;align-items:center;gap:.8rem;margin-top:1.6rem}
-.bar{flex:1;height:14px;background:var(--line);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:999px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
-.count{font-family:var(--font-display);font-weight:600;min-width:3.2rem;text-align:right}
-.msg{min-height:3.4rem;margin-top:.8rem;color:var(--ink-soft);font-size:.98rem}
-.msg b{color:var(--ink)}
-.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem}
-.order{margin-top:1rem;background:var(--mint);border-radius:22px;padding:1rem 1.1rem}
-.order p{font-size:.95rem;margin-bottom:.6rem}
-.mail{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.mail code{background:var(--surface);border-radius:12px;padding:.3rem .7rem;font-weight:700;user-select:all}
-.mail button{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:.25rem .9rem;font-weight:700}
-
-/* about */
-.about{background:var(--butter);border-radius:48px;padding:3rem 1.5rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center}
-.about .art{max-width:300px;margin:0 auto;width:100%}
-.about h2{font-size:clamp(2rem,5vw,3rem);margin-block:.5rem 1rem}
-.about p{max-width:46ch}
-.facts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
-.facts span{background:var(--surface);border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
-
-/* collection */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.card{background:var(--surface);border-radius:32px;padding:1.4rem;box-shadow:0 8px 0 var(--line);display:flex;flex-direction:column;gap:.8rem;transition:transform .2s}
-.card:hover{transform:translateY(-6px) rotate(-1deg)}
-.card .pic{border-radius:24px;aspect-ratio:4/3;display:grid;place-items:center;position:relative}
-.card .pic svg{width:56%;max-height:88%}
-.card .badge{position:absolute;top:.7rem;left:.7rem;background:var(--surface);border-radius:999px;padding:.15rem .7rem;font-family:var(--font-display);font-weight:600;font-size:.8rem}
-.card small{color:var(--pink);font-family:var(--font-display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
-.card h3{font-size:1.5rem}
-.card p{color:var(--ink-soft);font-size:.98rem}
-.card a{margin-top:auto;font-family:var(--font-display);font-weight:600;color:var(--pink);text-decoration:none}
-
-/* custom */
-.custom{background:var(--pink);color:#fff;border-radius:48px;padding:3.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
-.custom h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-block:.5rem 1rem}
-.custom .eyebrow{color:#fff;opacity:.85}
-.custom p{max-width:36ch;margin:0 auto 1.6rem;font-size:1.1rem}
-.custom .btn{background:#fff;color:var(--pink);box-shadow:0 5px 0 rgba(120,20,60,.3)}
-.custom .mail{justify-content:center;margin-top:1.2rem;color:#fff}
-.custom .mail code{color:#5a3a33}
-.custom .deco{position:absolute;width:90px;opacity:.9;animation:float 6s ease-in-out infinite}
-.custom .d1{left:4%;top:12%}.custom .d2{right:5%;bottom:10%;animation-delay:-2s}
-
-/* order */
-.order h3{font-size:1.3rem}
-.order .sub{color:var(--ink-soft);font-size:.95rem}
-.order .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.order .two>*{min-width:0}
-.order .field input,.order .field select{background:var(--surface)}
-.eta{font-size:.95rem;margin-bottom:.8rem}
-.total{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;background:var(--surface);border-radius:18px;padding:.7rem 1rem;font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums}
-.total span{font-size:.9rem;font-weight:500;color:var(--ink-soft)}
-.total b{font-size:1.3rem;white-space:nowrap}
-.err{color:#b3123f;background:#ffe3ea;border-radius:14px;padding:.5rem .8rem;font-weight:700;font-size:.92rem;margin:.6rem 0}
-.fine{font-size:.82rem!important;color:var(--ink-soft);margin:.8rem 0 0!important}
-.fine code{font-weight:700}
-@media (max-width:420px){.order .two{grid-template-columns:1fr}}
-
-/* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
-.field{display:grid;gap:.3rem;margin-bottom:.9rem}
-.field label{font-family:var(--font-display);font-weight:600;font-size:.95rem}
-.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:.65rem .9rem;width:100%;min-width:0}
-.field textarea{resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pink)}
-.out{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px dashed var(--line);border-radius:18px;padding:.9rem 1rem;margin:0 0 1rem;font:inherit;font-size:.95rem;min-height:7rem}
-.where{margin-top:.9rem;color:var(--ink-soft);font-size:.95rem}
-.preview .mail span{font-weight:700}
-
-footer{text-align:center;padding-block:3rem 3.5rem;color:var(--ink-soft)}
-footer .logo{display:inline-block;margin:0 0 .3rem}
-
-.heart{position:fixed;z-index:50;pointer-events:none;font-size:1.4rem;animation:rise 1.4s ease-out forwards}
-
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/48% 55% 45% 52%}50%{border-radius:42% 58% 45% 55%/55% 45% 55% 45%}}
-@keyframes slide{to{transform:translateX(-100%)}}
-@keyframes drop{0%{transform:translateY(-140%) scale(.6) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:none}}
-@keyframes pop{50%{transform:scale(1.2) rotate(-4deg)}}
-@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-140px) scale(1.3) translateX(var(--dx));opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-@media (max-width:860px){
-  .hero,.builder,.about,.contact{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  .boxwrap{position:static;order:-1}
-  .hero-art{max-width:320px}
-  .nav a.link{display:none}
-}
-@media (max-width:420px){.tray{grid-template-columns:1fr}}
+/* Product selection and cake customizer */
+.product{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;cursor:pointer}.product:hover{transform:translateY(-4px);box-shadow:0 18px 38px #76503a1c}.product.just-added{animation:pickPulse .48s ease;border-color:var(--pink);box-shadow:0 0 0 4px #ed789833,0 16px 35px #76503a18}.product.coming-soon{opacity:.82;cursor:default}.product.coming-soon:hover{transform:none}.coming-label{background:#fff;border:1px solid var(--line);color:var(--muted)}.product .picked-note{font-size:.78rem;color:#b34f70;font-weight:700;min-height:0;margin-top:8px}.pick-summary{margin-top:24px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.pick-summary h3{margin-bottom:8px}.pick-summary p{color:var(--muted);font-size:.9rem}.pick-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--pink2);padding:7px 12px;font-size:.86rem;font-weight:600}.pick-chip button{border:0;background:#fff8;border-radius:50%;width:21px;height:21px;color:var(--ink)}.boxpicked{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff70;color:#fff}.boxpicked strong{display:block;font:600 .92rem var(--display);margin-bottom:7px}.boxpicked ul{margin:0;padding-left:18px;font-size:.84rem;color:#fff}.cake-customizer{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}.cake-customizer .intro{color:var(--muted);margin:7px 0 20px}.custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.custom-field{display:flex;flex-direction:column;gap:6px}.custom-field.full{grid-column:1/-1}.custom-field label{font-weight:700;font-size:.9rem}.custom-field select,.custom-field input,.custom-field textarea{width:100%;border:1px solid var(--line);background:#fffaf7;border-radius:13px;padding:11px 12px;color:var(--ink)}.addon-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}.addon{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:11px 13px}.addon label{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600}.addon input{accent-color:var(--pink);width:17px;height:17px}.addon small{color:var(--muted);white-space:nowrap}.cake-total{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}.cake-total strong{font:600 1.3rem var(--display)}.hint{font-size:.8rem;color:var(--muted);margin-top:7px}.soon-grid{margin-top:28px}.soon-grid h3{margin-bottom:14px}.soon-card{background:#fff;border:1px dashed #e6cfc4;border-radius:20px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted)}.soon-card strong{color:var(--ink);font-family:var(--display)}
+@keyframes pickPulse{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media(max-width:650px){.custom-grid,.addon-list{grid-template-columns:1fr}.custom-field.full{grid-column:auto}.cake-customizer{padding:18px}}
 </style>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top">moochi<span>♡</span></a>
-    <a class="link" href="#shop">Shop</a>
-    <a class="link" href="#about">Our story</a>
-    <a class="link" href="#custom">Custom orders</a>
-    <a class="link" href="#contact">Contact</a>
-    <a class="cart" id="cart" href="#shop" aria-label="Cookies in your box">🍪 Box (<span id="cartN">0</span>)</a>
-    <button class="theme" id="theme" aria-label="Switch light and dark theme">☾</button>
-  </div>
-</header>
-
-<main id="top">
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Freshly baked in Brno</span>
-      <h1>A little cookie goes a <em>long</em> way.</h1>
-      <p class="lead">Small batches, golden edges, gooey centres. Pick your favourites and pack your own box.</p>
-      <a class="btn" href="#shop">Fill a box ↓</a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="blob"></div>
-      <div class="ck" data-f="classic"></div>
-      <div class="ck" data-f="strawberry"></div>
-      <div class="ck" data-f="matcha"></div>
-      <div class="tag">baked with love ♡</div>
-    </div>
-  </div>
-
-  <div class="wrap"><div class="ribbon" aria-hidden="true"><div>♡ small batches ♡ golden edges ♡ gooey centres ♡ made with love, always ♡ small batches ♡ golden edges ♡ gooey centres ♡ made with love, always ♡ small batches ♡ golden edges ♡ gooey centres ♡</div></div></div>
-
-  <section id="shop">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Build your own</span>
-        <h2>Pack a cookie box</h2>
-        <p>Tap a flavour to drop it in. Tap a cookie in the box to take it out.</p>
-      </div>
-      <div class="builder">
-        <div class="panel">
-          <h3>1. Pick your box</h3>
-          <div class="sizes" id="sizes" role="group" aria-label="Box size"></div>
-          <h3>2. Choose flavours</h3>
-          <p class="sub">Repeat a favourite as often as you like.</p>
-          <ul class="tray" id="tray"></ul>
-        </div>
-        <div class="boxwrap">
-          <div class="box" id="box">
-            <div class="slots c3" id="slots"></div>
-            <div class="lid" aria-hidden="true"><span class="bow">🎀</span><span class="label">moochi♡</span></div>
-          </div>
-          <div class="meter"><div class="bar"><i id="fill"></i></div><div class="count" id="count">0 / 6</div></div>
-          <div class="msg" id="msg" aria-live="polite"></div>
-          <div class="actions">
-            <button class="btn" id="close" disabled>Close the box</button>
-            <button class="btn ghost" id="clear">Empty box</button>
-          </div>
-          <div class="order" id="order" hidden>
-            <h3>3. Delivery or pickup</h3>
-            <p class="sub" style="margin-bottom:.7rem">Your box is wrapped! Choose how you want it.</p>
-            <div class="sizes" role="group" aria-label="Delivery or pickup">
-              <button type="button" class="size" id="mDeliver" aria-pressed="true">Delivery in Brno</button>
-              <button type="button" class="size" id="mPickup" aria-pressed="false">Pick up</button>
-            </div>
-            <div id="deliverBox">
-              <p class="eta">🚚 Next-day delivery in Brno. Estimated delivery: <b id="eta"></b></p>
-              <div class="field"><label for="oAddr">Delivery address in Brno</label><input id="oAddr" type="text" autocomplete="street-address" placeholder="Street, number, postcode"></div>
-            </div>
-            <div id="pickupBox" hidden>
-              <div class="two">
-                <div class="field"><label for="oDay">Pickup day</label><select id="oDay"></select></div>
-                <div class="field"><label for="oTime">Pickup time</label><select id="oTime"></select></div>
-              </div>
-              <p class="eta">📍 Pickup in Brno. We send the exact spot when we confirm your order.</p>
-            </div>
-            <div class="two">
-              <div class="field"><label for="oName">Your name</label><input id="oName" type="text" autocomplete="name"></div>
-              <div class="field"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel"></div>
-            </div>
-            <div class="field"><label for="oNote">Note (optional)</label><input id="oNote" type="text" placeholder="Allergies, a gift message, door code"></div>
-            <div class="total"><span id="oLines"></span><b id="oTotal"></b></div>
-            <pre id="oOut" class="out" tabindex="0" style="margin-top:.8rem"></pre>
-            <p class="err" id="oErr" role="alert" hidden></p>
-            <div class="actions">
-              <button class="btn" id="oCopy" type="button">Copy my order</button>
-              <a class="btn ghost" id="oMail" href="mailto:hello@moochi.cz">Open email app</a>
-            </div>
-            <p class="fine">Send the order to <code>hello@moochi.cz</code>. We confirm by email or phone and agree on payment then. No payment is taken on this page.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <section id="about" class="about" style="padding-block:3rem">
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 240 240" width="100%">
-          <circle cx="120" cy="120" r="104" fill="var(--surface)"/>
-          <g transform="translate(120 128)">
-            <rect x="-62" y="-6" width="124" height="70" rx="14" fill="var(--box)"/>
-            <rect x="-70" y="-30" width="140" height="34" rx="12" fill="var(--box-dark)"/>
-            <rect x="-12" y="-30" width="24" height="94" fill="var(--pink)"/>
-            <path d="M0 -30 C-30 -62 -52 -40 -22 -30 Z M0 -30 C30 -62 52 -40 22 -30 Z" fill="var(--pink)"/>
-            <circle cx="0" cy="-32" r="8" fill="var(--pink)"/>
-          </g>
-          <text x="120" y="46" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" fill="var(--ink)">hello!</text>
-        </svg>
-      </div>
-      <div>
-        <span class="eyebrow">Welcome to Moochi</span>
-        <h2>Little treats, big feelings.</h2>
-        <p>Moochi started with a simple idea: a cookie should feel like a little hug. We bake in Brno, in small batches, so the edges stay golden and the centres stay gooey.</p>
-        <p style="margin-top:.8rem">Thoughtfully baked cookies and desserts for everyday moments, celebrations and everything in between. Every batch is small, so every cookie gets attention.</p>
-        <div class="facts"><span>Baked in Brno</span><span>Small batches</span><span>Made to order</span></div>
-      </div>
-    </section>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">The good stuff</span>
-        <h2>Our sweet collection</h2>
-        <p>Made to make you smile ♡</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="pic" style="background:var(--butter)"><span class="badge">Bestseller</span><div id="cardCookie" style="width:56%"></div></div>
-          <small>The everyday favourites</small>
-          <h3>Classic cookies</h3>
-          <p>Golden edges, soft centres and plenty of chocolate.</p>
-          <a href="#shop">Pack a box ↑</a>
-        </article>
-        <article class="card">
-          <div class="pic" style="background:var(--pink-soft)"><span class="badge">Something sweet</span>
-            <svg viewBox="0 0 100 110" aria-hidden="true">
-              <path d="M18 40 L28 98 Q50 108 72 98 L82 40 Z" fill="#fff" stroke="var(--ink)" stroke-opacity=".15" stroke-width="2"/>
-              <path d="M22 62 H78 L74 80 H26Z" fill="#c98b6a"/>
-              <path d="M24 46 H76 L77 62 H23Z" fill="#ffb6cb"/>
-              <path d="M20 40 Q30 14 50 18 Q72 14 80 40 Z" fill="#fff5ee"/>
-              <circle cx="50" cy="14" r="7" fill="#ff5f8a"/><path d="M50 8 Q56 0 62 4" stroke="#6bbf8a" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="42" cy="68" r="2.6" fill="#5a3a33"/><circle cx="58" cy="68" r="2.6" fill="#5a3a33"/>
-              <path d="M45 74 Q50 79 55 74" stroke="#5a3a33" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            </svg></div>
-          <small>A little indulgence</small>
-          <h3>Dessert cups</h3>
-          <p>Dreamy layers, creamy fillings and sweet little moments.</p>
-          <a href="#custom">Ask about flavours ↓</a>
-        </article>
-        <article class="card">
-          <div class="pic" style="background:var(--mint)"><span class="badge">Made for you</span>
-            <svg viewBox="0 0 120 110" aria-hidden="true">
-              <ellipse cx="60" cy="98" rx="48" ry="8" fill="#000" opacity=".08"/>
-              <rect x="14" y="48" width="92" height="46" rx="14" fill="#e6b27a"/>
-              <path d="M14 62 Q22 74 30 62 T46 62 T62 62 T78 62 T94 62 T106 62 V50 Q106 40 96 40 H24 Q14 40 14 50Z" fill="#ffd6e2"/>
-              <rect x="56" y="24" width="8" height="18" rx="3" fill="#ffd96b"/><path d="M60 14 Q66 20 60 24 Q54 20 60 14Z" fill="#ff9a5c"/>
-              <circle cx="40" cy="80" r="3" fill="#5a3a33"/><circle cx="80" cy="80" r="3" fill="#5a3a33"/>
-              <path d="M54 83 Q60 89 66 83" stroke="#5a3a33" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="30" cy="86" r="5" fill="#ff9fba" opacity=".7"/><circle cx="90" cy="86" r="5" fill="#ff9fba" opacity=".7"/>
-            </svg></div>
-          <small>Personalized treats</small>
-          <h3>Cookie cakes</h3>
-          <p>Little celebration cakes with your own personal touch.</p>
-          <a href="#custom">Make it personal ↓</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <section id="custom" class="custom" style="padding-block:3.5rem">
-      <div class="deco d1" data-f="birthday"></div>
-      <div class="deco d2" data-f="double"></div>
-      <span class="eyebrow">A sweet idea?</span>
-      <h2>Make it personal.</h2>
-      <p>Custom cookie cakes and thoughtful treats for your special moments.</p>
-      <a class="btn" href="#custom" id="copyBig">Let's create something sweet ♡</a>
-      <div class="mail"><code>hello@moochi.cz</code><button type="button" data-copy="hello@moochi.cz">Copy</button></div>
-    </section>
-  </div>
+</head>
+<body>
+<header class="nav"><div class="wrap navin"><a class="logo" href="#home">moochi<span>♡</span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#boxes">Cookie boxes</a><a href="#story">Our story</a><a href="#custom">Custom cakes</a></nav><button class="cartbtn" id="openCart">🛍 Cart <span id="cartCount">0</span></button></div></header>
+<main id="home">
+<div class="wrap hero"><div><span class="eyebrow">Freshly baked in Brno</span><h1>Big cookies.<br><em>Bigger cravings.</em></h1><p>Small batches, golden edges and gooey centres. Pick your favourites individually, or build a box to share (or keep all to yourself).</p><a class="btn" href="#shop">Explore the treats ↓</a></div><div class="heroart" aria-label="Illustration of a chocolate chip cookie"><div class="heroBlob"></div><div class="cookieArt"></div><div class="sticker">baked with love ♡</div></div></div>
+<div class="wrap"><div class="ribbon"><div class="ribbontrack">♡ Freshly baked in Brno　·　Made for your sweetest moments　·　Orders open Monday, Wednesday, Friday & Sunday　·　MOOCHI ♡　·　Freshly baked in Brno　·　Made for your sweetest moments　·　Orders open Monday, Wednesday, Friday & Sunday　·　</div></div></div>
+<section id="shop"><div class="wrap"><div class="sectionhead"><span class="eyebrow">The sweet collection</span><h2>A little something for every craving</h2><p>Order one treat or a few favourites. Everything can go into the same cart.</p></div><div class="tabs" id="tabs"><button class="tab active" data-filter="all">Everything</button><button class="tab" data-filter="cookies">Cookies</button><button class="tab" data-filter="brownies">Brownies & blondies</button><button class="tab" data-filter="cakes">Cookie cakes</button></div><div class="grid" id="products"></div><div class="pick-summary"><h3>Your individual picks ♡</h3><p>Tap any available treat to add it. Your selected items will show here, and you can adjust quantities in your cart.</p><div class="pick-list" id="individualPicks"><span class="subnote">Nothing picked yet — choose something sweet!</span></div></div><div class="soon-grid"><h3>A little more sweetness is coming…</h3><div class="grid" id="comingSoon"></div></div></div></section>
+<section id="boxes" style="padding-top:10px"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Build your own</span><h2>Your box, your favourites</h2><p>Choose a 4-, 6- or 9-cookie box, then mix the launch flavours however you like.</p></div><div class="builder"><div class="panel"><h3>1. Choose your box size</h3><div class="sizes"><button class="sizebtn active" data-size="4">4 cookies</button><button class="sizebtn" data-size="6">6 cookies</button><button class="sizebtn" data-size="9">9 cookies</button></div><h3>2. Pick your flavours</h3><p class="muted">Tap + to add a cookie. You can repeat flavours.</p><div class="flavourlist" id="flavours"></div></div><div class="panel"><h3>Your cookie box</h3><p class="muted">Your box fills up as you choose.</p><div class="boxpreview"><div class="boxslots" id="slots"></div><div class="boxpicked"><strong>Inside your box</strong><ul id="boxPicked"><li>Your flavours will appear here.</li></ul></div></div><div class="boxsummary"><span id="boxCount">0 / 4 cookies</span><span id="boxPrice">— Kč</span></div><div class="progress"><i id="boxProgress"></i></div><div class="boxcontrols"><button class="btn secondary" id="clearBox">Clear</button><button class="btn" id="addBox" disabled>Add box to cart</button></div><p class="notice">You can add a box and individual treats together in one checkout.</p></div></div></div></section>
+<section id="custom" style="padding-top:28px"><div class="wrap"><div class="customband"><div><span class="eyebrow">Made for your moment</span><h2>Cookie cakes, made personal.</h2><p>Choose a cake size, flavour, icing and little extras. Personalized cakes need 1–2 days’ advance notice. Add-ons are estimated for now and can be adjusted once final costing is complete.</p></div><a class="btn" href="#cakeOptions">Personalise your cake ↓</a></div><div class="cake-customizer" id="cakeOptions"><span class="eyebrow">Your cake, your way</span><h2 style="font-size:2rem">Personalise your cookie cake</h2><p class="intro">Your selections and add-ons will be included in the order details sent to MOOCHI.</p><div class="custom-grid"><div class="custom-field"><label for="cakeSize">Cake size *</label><select id="cakeSize"><option value="4">4″ Cookie Cake — 390 Kč</option><option value="8">8″ Cookie Cake — 890 Kč</option></select></div><div class="custom-field"><label for="cakeFlavour">Cookie cake flavour *</label><select id="cakeFlavour"><option>Classic Chocolate Chip</option><option disabled>Dark Double Chocolate — Coming soon</option><option>Brown Butter Toffee Nuts</option><option>Almond Croissant</option><option disabled>Banana Brûlée — Coming soon</option><option disabled>Blueberry Muffin — Coming soon</option><option disabled>Peanut Butter & Jam — Coming soon</option></select></div><div class="custom-field"><label for="icing">Icing / decoration *</label><select id="icing"><option value="No icing">No icing</option><option value="Basic icing (+40 Kč)">Basic icing (+40 Kč)</option><option value="Custom icing design (+70 Kč)">Custom icing design (+70 Kč)</option></select></div><div class="custom-field"><label for="icingColor">Icing colour / design notes</label><input id="icingColor" maxlength="80" placeholder="e.g. pink and white, simple border"></div><div class="custom-field"><label for="sprinkleStyle">Sprinkles style (if selected)</label><select id="sprinkleStyle"><option value="Not selected">Choose later / not selected</option><option>Birthday</option><option>Valentine’s</option><option>Pastel mix</option></select></div><div class="custom-field"><label for="cakeMessage">Short cake message (max 8 letters)</label><input id="cakeMessage" maxlength="8" placeholder="HBD, LOVE…"></div><div class="custom-field"><label for="extraMessage">Additional dedication (max 20 letters)</label><input id="extraMessage" maxlength="20" placeholder="Optional longer message"></div><div class="custom-field full"><label for="cakeNotes">Other personalisation notes</label><textarea id="cakeNotes" rows="2" placeholder="Theme, colours or inspiration you have in mind"></textarea></div></div><h3 style="margin-top:22px">Add-ons</h3><p class="hint">Optional extras. Prices below are provisional estimates in CZK and will be confirmed before payment.</p><div class="addon-list"><div class="addon"><label><input type="checkbox" data-addon="sprinkles" value="15"> Sprinkles</label><small>+15 Kč</small></div><div class="addon"><label><input type="checkbox" data-addon="candle" value="15"> Candle</label><small>+15 Kč</small></div><div class="addon"><label><input type="checkbox" data-addon="packaging" value="20"> Individual packaging</label><small>+20 Kč</small></div><div class="addon"><label><input type="checkbox" data-addon="ribbon" value="25"> Gift ribbon</label><small>+25 Kč</small></div><div class="addon"><label><input type="checkbox" data-addon="extraDedication" value="30"> Extra dedication</label><small>+30 Kč + 5 Kč/letter over 10</small></div></div><div class="cake-total"><span>Estimated cake total</span><strong id="cakeTotal">390 Kč</strong></div><p class="hint">Extra dedication is a provisional +30 Kč; lettering beyond 10 characters adds a provisional 5 Kč per extra letter. Your cake needs at least 1–2 days’ notice. Please choose a date in the checkout calendar.</p><button class="btn" id="addCake" style="margin-top:16px">Add personalised cake to cart ♡</button></div></div></section>
+<section id="story"><div class="wrap about"><div class="aboutshape"></div><div><span class="eyebrow">A warm hello from MOOCHI</span><h2>Big treats, made with care.</h2><p>MOOCHI is a small Brno-based cookie and dessert project built around generous bakes, thoughtful details and sweet moments worth sharing. From a simple chocolate chip cookie to a personalized celebration cake, every treat is made in small batches.</p><div class="chips"><span>♡ Baked in Brno</span><span>♡ Small batches</span><span>♡ Made with care</span></div></div></div></section>
 </main>
-
-<div class="wrap">
-  <section id="contact">
-    <div class="head">
-      <span class="eyebrow">Say hello</span>
-      <h2>Contact us</h2>
-      <p>Questions, orders or a sweet idea? Write your message here, then copy it into an email.</p>
-    </div>
-    <div class="contact">
-      <div class="panel">
-        <h3>Write your message</h3>
-        <p class="sub">We will reply as soon as the oven is off ♡</p>
-        <div class="field"><label for="cName">Your name</label><input id="cName" type="text" autocomplete="name" placeholder="Mochi Fan"></div>
-        <div class="field"><label for="cTopic">What is it about?</label>
-          <select id="cTopic"><option>Cookie box order</option><option>Custom cookie cake</option><option>Dessert cups</option><option>Something else</option></select></div>
-        <div class="field"><label for="cMsg">Your message</label><textarea id="cMsg" rows="4" placeholder="Date, number of people, flavours, anything we should know"></textarea></div>
-      </div>
-      <div class="panel preview">
-        <h3>Ready to send</h3>
-        <p class="sub">Copy this and email it to us.</p>
-        <pre id="cOut" class="out" tabindex="0"></pre>
-        <div class="actions">
-          <button class="btn" id="cCopy" type="button">Copy message</button>
-          <a class="btn ghost" id="cMail" href="mailto:hello@moochi.cz">Open email app</a>
-        </div>
-        <div class="mail" style="margin-top:1rem"><span>Send to</span><code>hello@moochi.cz</code><button type="button" data-copy="hello@moochi.cz">Copy</button></div>
-        <p class="where">📍 Baking in Brno, Czechia</p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<footer>
-  <a class="logo" href="#top">moochi<span>♡</span></a>
-  <p>Cookies, little cakes &amp; sweet things.</p>
-  <p style="font-size:.85rem;margin-top:.6rem">© 2026 MOOCHI. Made with love.</p>
-</footer>
-
+<footer><a class="logo" href="#home">moochi<span>♡</span></a><p>Cookies, brownies, blondies & little celebrations.</p><p style="font-size:.85rem;margin-top:8px">© 2026 MOOCHI · Brno, Czechia</p></footer>
+<div class="cartdrawer" id="cartDrawer" aria-hidden="true"><div class="scrim" id="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="drawerhead"><div><span class="eyebrow">Your treats</span><h2 style="font-size:2rem">Shopping cart</h2></div><button class="closex" id="closeCart" aria-label="Close cart">×</button></div><div id="cartItems" class="cartitems"></div><div class="carttotal"><span>Estimated total</span><strong id="cartTotal">0 Kč</strong></div><div class="checkout"><h3>Delivery or pickup details</h3><div class="field"><label for="customerName">Full name *</label><input id="customerName" autocomplete="name" placeholder="Your name"></div><div class="checkoutgrid"><div class="field"><label for="customerEmail">Email *</label><input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="customerPhone">Phone *</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …"></div></div><div class="field"><label for="fulfilment">How would you like your order? *</label><select id="fulfilment"><option value="pickup">Pickup in Brno</option><option value="delivery">Delivery in Brno</option></select></div><div class="field" id="addressField" hidden><label for="address">Delivery address *</label><input id="address" autocomplete="street-address" placeholder="Street, number, postcode"></div><div class="checkoutgrid"><div class="field"><label for="orderDate">Preferred date *</label><input id="orderDate" type="date"></div><div class="field"><label for="orderTime">Preferred time</label><select id="orderTime"><option value="">We will confirm</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:00</option></select></div></div><div class="field"><label for="orderNotes">Order notes (optional)</label><textarea id="orderNotes" placeholder="Allergies, gift note or anything we should know"></textarea></div><div class="statusnote">You will see your estimated total before sending. MOOCHI will review availability and confirm the order and final price before sending bank-transfer details. No payment is taken here.</div><button class="btn" style="width:100%;margin-top:15px" id="sendOrder" disabled>Send My Order</button><p class="notice">Storefront preview: order submission will be enabled once the secure order database and admin dashboard are connected. This page does not send or store orders yet.</p></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-  var FLAVORS=[
-    {id:'classic',name:'Classic choc chip',note:'Gooey and golden',base:'#e8b46f',edge:'#c98f4c',chip:'#5a3a33'},
-    {id:'double',name:'Double chocolate',note:'Extra fudgy',base:'#8a5a4a',edge:'#6b4236',chip:'#f4dcc4'},
-    {id:'strawberry',name:'Strawberry cream',note:'Pink and fruity',base:'#ffb3c7',edge:'#f08aa6',chip:'#fff4f7'},
-    {id:'matcha',name:'Matcha white choc',note:'Earthy and sweet',base:'#b9d8a0',edge:'#8fbb74',chip:'#fffbe9'},
-    {id:'oat',name:'Oat and raisin',note:'Cosy and chewy',base:'#dcb98a',edge:'#b8925f',chip:'#7a4a5c'},
-    {id:'birthday',name:'Birthday sprinkle',note:'A party in a bite',base:'#ffe6a8',edge:'#f0c866',chip:'#ff6f9c'}
-  ];
-  var byId={};FLAVORS.forEach(function(f){byId[f.id]=f});
-  var SPRINK=['#ff6f9c','#6cc7a4','#6aa8ff','#ffb23f'];
+const products=[
+{id:'classic',name:'Classic Chocolate Chip',category:'cookies',kind:'Signature cookie',desc:'Golden edges, a soft centre and generous chocolate chips.',price:75,visual:'cookie',tone:'cream'},
+{id:'darkdouble',name:'Dark Double Chocolate',category:'cookies',kind:'Signature cookie',desc:'A deeply chocolatey cookie for serious cocoa cravings.',price:85,visual:'cookie',tone:'pink',soon:true},
+{id:'blueberry',name:'Blueberry Muffin',category:'cookies',kind:'Signature cookie',desc:'A soft, bakery-inspired cookie with blueberry sweetness.',price:85,visual:'cookie',tone:'mint',soon:true},
+{id:'pbj',name:'Peanut Butter & Jam',category:'cookies',kind:'Signature cookie',desc:'A sweet-and-salty favourite with a fruity centre.',price:85,visual:'cookie',tone:'butter',soon:true},
+{id:'toffee',name:'Brown Butter Toffee Nuts',category:'cookies',kind:'Signature cookie',desc:'Nutty brown-butter notes with sweet toffee crunch.',price:90,visual:'toffee',tone:'mint'},
+{id:'almond',name:'Almond Croissant',category:'cookies',kind:'Signature cookie',desc:'Buttery almond flavour with a croissant-inspired finish.',price:85,visual:'almond',tone:'pink'},
+{id:'banana',name:'Banana Brûlée',category:'cookies',kind:'Signature cookie',desc:'Banana sweetness with a brûléed, caramelised finish.',price:85,visual:'cookie',tone:'butter',soon:true},
+{id:'biscoffbrownie',name:'Biscoff Brownie Batter',category:'brownies',kind:'Brownie',desc:'Rich chocolate brownie with a Biscoff-inspired swirl.',price:85,visual:'brownie',tone:'pink'},
+{id:'fudgybrownie',name:'Classic Fudgy Brownie',category:'brownies',kind:'Brownie',desc:'Deep chocolate flavour with a dense, fudgy middle.',price:80,visual:'brownie',tone:'cream'},
+{id:'blondie',name:'Classic Blondie',category:'brownies',kind:'Blondie',desc:'A buttery, golden bake with a soft chewy centre.',price:80,visual:'blondie',tone:'butter'},
+{id:'bentocake',name:'4″ Cookie Cake',category:'cakes',kind:'Cookie cake',desc:'A mini celebration cake. Personalisation and add-ons available below.',price:390,visual:'cake',tone:'pink'},
+{id:'bigcake',name:'8″ Cookie Cake',category:'cakes',kind:'Cookie cake',desc:'A bigger cookie cake for sharing and celebrating.',price:890,visual:'cake',tone:'mint'}
+];
+const launchFlavours=[{id:'classic',name:'Classic Chocolate Chip',note:'Golden, gooey & chocolatey',color:'#dca66c'},{id:'almond',name:'Almond Croissant',note:'Buttery almond goodness',color:'#dfb478'},{id:'toffee',name:'Brown Butter Toffee Nuts',note:'Nutty, buttery & crunchy',color:'#bd8351'}];
+const boxPrices={4:260,6:380,9:540};let size=4,box=[],cart=[];const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('cs-CZ').format(n)+' Kč';
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function visual(p){return '<div class="productvisual '+p.tone+'"><span class="ribbonmini">'+(p.category==='cookies'?'♡ Signature':p.category==='cakes'?'Made to order':'Fresh bake')+'</span><div class="treat '+p.visual+'"></div></div>'}
+function renderProducts(filter='all'){$('products').innerHTML=products.filter(p=>!p.soon&&(filter==='all'||p.category===filter)).map(p=>'<article class="product" data-product-card="'+p.id+'">'+visual(p)+'<div class="productmeta"><span class="kind">'+p.kind+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="productfoot"><div><div class="price">'+money(p.price)+'</div><div class="subnote">Preview price · editable</div></div>'+(p.category==='cakes'?'<button class="btn small" data-customize="'+p.id+'">Personalise +</button>':'<button class="btn small" data-add="'+p.id+'">Add +</button>')+'</div><div class="picked-note" data-picked-note="'+p.id+'"></div></div></article>').join('');$('comingSoon').innerHTML=products.filter(p=>p.soon&&(filter==='all'||p.category===filter)).map(p=>'<div class="soon-card"><div><strong>'+p.name+'</strong><div class="subnote">'+p.kind+'</div></div><span class="coming-label ribbonmini">Coming soon ♡</span></div>').join('')||'<p class="subnote">More treats coming soon ♡</p>';document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addProduct(b.dataset.add)));document.querySelectorAll('[data-customize]').forEach(b=>b.addEventListener('click',()=>{$('cakeSize').value=b.dataset.customize==='bentocake'?'4':'8';cakeEstimate();$('cakeOptions').scrollIntoView({behavior:'smooth',block:'start'});toast('Choose your cake details and add-ons ♡')}))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));renderProducts(b.dataset.filter)});
+function renderFlavours(){$('flavours').innerHTML=launchFlavours.map(f=>'<div class="flavour"><span class="swatch" style="background:'+f.color+'"></span><span><strong>'+f.name+'</strong><small>'+f.note+'</small></span><button type="button" aria-label="Add '+f.name+'" data-flavour="'+f.id+'">+</button></div>').join('');document.querySelectorAll('[data-flavour]').forEach(b=>b.addEventListener('click',()=>{if(box.length>=size){toast('Your box is full ♡');return}box.push(b.dataset.flavour);renderBox()}))}
+function renderBox(){const colors=Object.fromEntries(launchFlavours.map(f=>[f.id,f.color]));$('slots').innerHTML=Array.from({length:size},(_,i)=>box[i]?'<div class="slot"><span class="swatch" style="background:'+colors[box[i]]+'"></span></div>':'<div class="slot">+</div>').join('');$('boxCount').textContent=box.length+' / '+size+' cookies';$('boxPrice').textContent=money(boxPrices[size]);$('boxProgress').style.width=(box.length/size*100)+'%';$('addBox').disabled=box.length!==size;const counts={};box.forEach(id=>counts[id]=(counts[id]||0)+1);$('boxPicked').innerHTML=box.length?launchFlavours.filter(f=>counts[f.id]).map(f=>'<li>'+counts[f.id]+' × '+f.name+'</li>').join(''):'<li>Your flavours will appear here.</li>'}
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{size=Number(b.dataset.size);if(box.length>size)box=box.slice(0,size);document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('active',x===b));renderBox()}));$('clearBox').addEventListener('click',()=>{box=[];renderBox()});$('addBox').addEventListener('click',()=>{if(box.length!==size)return;const counts={};box.forEach(id=>counts[id]=(counts[id]||0)+1);const desc=launchFlavours.filter(f=>counts[f.id]).map(f=>(counts[f.id]+' × '+f.name)).join(', ');cart.push({key:'box-'+Date.now(),id:'box'+size,name:'Build Your Own '+size+'-Cookie Box',detail:desc,price:boxPrices[size],qty:1});box=[];renderBox();renderCart();renderIndividualPicks();toast('Your cookie box was added ♡');openCart()});
+function addProduct(id){const p=products.find(x=>x.id===id&&!x.soon);if(!p)return;const found=cart.find(x=>x.id===id&&!x.detail);if(found)found.qty++;else cart.push({key:id+'-'+Date.now(),id:p.id,name:p.name,detail:'',price:p.price,qty:1});const card=document.querySelector('[data-product-card="'+id+'"]');if(card){card.classList.remove('just-added');void card.offsetWidth;card.classList.add('just-added');const note=card.querySelector('[data-picked-note]');if(note)note.textContent='✓ Added to your picks';setTimeout(()=>card.classList.remove('just-added'),550)}renderCart();renderIndividualPicks();toast(p.name+' added to your picks ♡')}
+function renderIndividualPicks(){const chosen=cart.filter(x=>!String(x.id).startsWith('box'));$('individualPicks').innerHTML=chosen.length?chosen.map(x=>'<span class="pick-chip">'+x.qty+' × '+x.name+' <button type="button" data-pick-remove="'+x.key+'" aria-label="Remove '+x.name+'">×</button></span>').join(''):'<span class="subnote">Nothing picked yet — choose something sweet!</span>';document.querySelectorAll('[data-pick-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.key!==b.dataset.pickRemove);renderCart();renderIndividualPicks()})}
+function renderCart(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0);if(!cart.length){$('cartItems').innerHTML='<div class="empty">Your cart is waiting for something sweet ♡</div>'}else{$('cartItems').innerHTML=cart.map(x=>'<div class="cartline"><div><strong>'+x.name+'</strong>'+(x.detail?'<small>'+x.detail+'</small>':'')+'<div class="qty"><button data-dec="'+x.key+'" aria-label="Decrease quantity">−</button><span>'+x.qty+'</span><button data-inc="'+x.key+'" aria-label="Increase quantity">+</button></div></div><div class="lineprice">'+money(x.price*x.qty)+'<br><button data-remove="'+x.key+'" style="border:0;background:none;color:#b56b7e;font-size:.78rem;padding:6px 0">Remove</button></div></div>').join('')};$('cartTotal').textContent=money(cart.reduce((n,x)=>n+x.price*x.qty,0));$('sendOrder').disabled=true;document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.key!==b.dataset.remove);renderCart()})}
+function changeQty(key,d){const x=cart.find(x=>x.key===key);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y!==x);renderCart()}
+function openCart(){$('cartDrawer').classList.add('open');$('cartDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeCart(){$('cartDrawer').classList.remove('open');$('cartDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}$('openCart').onclick=openCart;$('closeCart').onclick=closeCart;$('scrim').onclick=closeCart;
+$('fulfilment').addEventListener('change',()=>{$('addressField').hidden=$('fulfilment').value!=='delivery'});
+// Only the stated collection days are selectable. Dates are local calendar dates, not UTC timestamps.
+function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const dateInput=$('orderDate');const today=new Date();let min=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);dateInput.min=localISO(min);function allowedDate(d){return [1,3,5,0].includes(d.getDay())}dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(!allowedDate(d)){toast('Please choose Monday, Wednesday, Friday or Sunday.');dateInput.value=''}});
 
-  function cookie(f,seed){
-    var s=(seed||3)*9301,pts=[[34,32],[58,28],[70,48],[28,56],[72,68],[44,74],[60,76],[24,40]],ch='';
-    pts.forEach(function(p,i){
-      s=(s*233+i*17)%233280;var r=s/233280;
-      var x=p[0]+(r-.5)*5,y=p[1]+(r-.5)*5;
-      if(f.id==='birthday'){ch+='<rect x="'+x+'" y="'+y+'" width="8" height="3" rx="1.5" fill="'+SPRINK[i%4]+'" transform="rotate('+(r*160)+' '+x+' '+y+')"/>';}
-      else{ch+='<ellipse cx="'+x+'" cy="'+y+'" rx="5.6" ry="4.4" fill="'+f.chip+'" transform="rotate('+(r*90)+' '+x+' '+y+')"/>';}
-    });
-    var face=f.id==='double'?'#f4dcc4':'#5a3a33';
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="34" ry="4" fill="#000" opacity=".08"/>'+
-      '<path d="M50 6 C66 4 74 10 84 18 C94 28 96 40 94 54 C94 72 84 86 68 92 C54 97 40 96 28 90 C14 82 6 68 6 52 C6 34 16 18 32 10 C38 7 44 6 50 6Z" fill="'+f.base+'" stroke="'+f.edge+'" stroke-width="4" stroke-linejoin="round"/>'+
-      ch+
-      '<circle cx="38" cy="52" r="3.6" fill="'+face+'"/><circle cx="62" cy="52" r="3.6" fill="'+face+'"/>'+
-      '<ellipse cx="30" cy="62" rx="5" ry="3" fill="#ff7fa3" opacity=".55"/><ellipse cx="70" cy="62" rx="5" ry="3" fill="#ff7fa3" opacity=".55"/>'+
-      '<path d="M43 61 Q50 69 57 61" stroke="'+face+'" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
-  }
-
-  /* decorative cookies */
-  document.querySelectorAll('[data-f]').forEach(function(el,i){el.innerHTML=cookie(byId[el.dataset.f],i+2)});
-  document.getElementById('cardCookie').innerHTML=cookie(byId.classic,5);
-
-  /* state */
-  var size=6,box=[],closed=false;
-  var $=function(id){return document.getElementById(id)};
-  var sizesEl=$('sizes'),trayEl=$('tray'),slotsEl=$('slots'),boxEl=$('box');
-
-  [4,6,9].forEach(function(n){
-    var b=document.createElement('button');b.className='size';b.type='button';b.textContent=n+' cookies';b.dataset.n=n;
-    b.addEventListener('click',function(){size=n;if(box.length>size)box=box.slice(0,size);closed=false;render()});
-    sizesEl.appendChild(b);
-  });
-
-  FLAVORS.forEach(function(f,i){
-    var li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.className='flavor';b.dataset.id=f.id;
-    b.innerHTML=cookie(f,i+1)+'<span><b>'+f.name+'</b><small>'+f.note+'</small></span><span class="n" hidden>0</span>';
-    b.addEventListener('click',function(e){add(f.id,e)});
-    li.appendChild(b);trayEl.appendChild(li);
-  });
-
-  function hearts(x,y,n){
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    for(var i=0;i<n;i++){
-      var h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✦'][i%3];
-      h.style.left=x+'px';h.style.top=y+'px';h.style.color=i%2?'#ff7fa3':'#ffb23f';h.style.setProperty('--dx',((Math.random()-.5)*120)+'px');
-      document.body.appendChild(h);setTimeout(function(el){el.remove()},1500,h);
-    }
-  }
-
-  function add(id,e){
-    if(closed)return;
-    if(box.length>=size){say('Your box is full. Tap a cookie inside to swap it, or close the lid.');return}
-    box.push(id);render(box.length-1);
-    if(e)hearts(e.clientX||0,e.clientY||0,box.length===size?7:2);
-    $('cart').classList.remove('pop');void $('cart').offsetWidth;$('cart').classList.add('pop');
-  }
-  function remove(i){if(closed)return;box.splice(i,1);render()}
-  function say(t){$('msg').innerHTML=t}
-
-  function summary(){
-    var c={};box.forEach(function(id){c[id]=(c[id]||0)+1});
-    return {c:c,text:FLAVORS.filter(function(f){return c[f.id]}).map(function(f){return c[f.id]+' × '+f.name}).join(', ')};
-  }
-
-  function render(newIdx){
-    sizesEl.querySelectorAll('.size').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===size))});
-    slotsEl.className='slots '+(size===4?'c2':'c3');
-    slotsEl.innerHTML='';
-    for(var i=0;i<size;i++){
-      var s=document.createElement('button');s.type='button';
-      if(box[i]){
-        s.className='slot';s.innerHTML=cookie(byId[box[i]],i+1);s.setAttribute('aria-label','Remove '+byId[box[i]].name);
-        if(i!==newIdx)s.firstChild.style.animation='none';
-        (function(k){s.addEventListener('click',function(){remove(k)})})(i);
-      }else{s.className='slot empty';s.disabled=true;s.setAttribute('aria-label','Empty spot')}
-      slotsEl.appendChild(s);
-    }
-    var sm=summary();
-    trayEl.querySelectorAll('.flavor').forEach(function(b){
-      var n=sm.c[b.dataset.id]||0,t=b.querySelector('.n');t.textContent=n;t.hidden=!n;
-    });
-    var pct=Math.round(box.length/size*100);
-    $('fill').style.width=pct+'%';$('count').textContent=box.length+' / '+size;
-    $('cartN').textContent=box.length;
-    $('close').disabled=box.length<size;
-    boxEl.classList.toggle('closed',closed);
-    $('order').hidden=!closed;
-    if(closed)updateOrder();
-    $('close').textContent=closed?'Open the box':'Close the box';
-    $('close').disabled=closed?false:box.length<size;
-    if(closed){say('<b>'+sm.text+'</b>')}
-    else if(!box.length){say('Your box is empty. Tap a flavour to start.')}
-    else if(box.length<size){say('<b>'+(size-box.length)+' more to go.</b> '+sm.text)}
-    else{say('<b>Box full!</b> '+sm.text)}
-  }
-
-  $('close').addEventListener('click',function(e){
-    closed=!closed;render();
-    if(closed){var r=boxEl.getBoundingClientRect();hearts(r.left+r.width/2,r.top+r.height/2,12)}
-  });
-  $('clear').addEventListener('click',function(){box=[];closed=false;render()});
-
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=b.dataset.copy,old=b.textContent;
-      function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
-      function fallback(){var c=b.parentNode.querySelector('code');var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(function(){b.textContent=old},1600)}
-      try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
-    });
-  });
-  $('copyBig').addEventListener('click',function(e){e.preventDefault();var b=document.querySelector('#custom [data-copy]');b.click()});
-
-  /* delivery and pickup */
-  /* Example prices in Kc. Change these to your real prices. */
-  var PRICE={4:260,6:380,9:540},DELIVERY_FEE=60,mode='deliver';
-  var PICK_FROM=10,PICK_TO=18; /* pickup hours, change to match yours */
-  function dayLabel(n){var d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
-  $('eta').textContent=dayLabel(1);
-  [1,2,3].forEach(function(n){var o=document.createElement('option');o.value=dayLabel(n);o.textContent=(n===1?'Tomorrow, ':'')+dayLabel(n);$('oDay').appendChild(o)});
-  for(var h=PICK_FROM;h<=PICK_TO;h++){[0,30].forEach(function(m){if(h===PICK_TO&&m)return;var t=(h<10?'0':'')+h+':'+(m?'30':'00');var o=document.createElement('option');o.value=o.textContent=t;$('oTime').appendChild(o)})}
-  function setMode(m){
-    mode=m;
-    $('mDeliver').setAttribute('aria-pressed',String(m==='deliver'));$('mPickup').setAttribute('aria-pressed',String(m==='pickup'));
-    $('deliverBox').hidden=m!=='deliver';$('pickupBox').hidden=m!=='pickup';
-    updateOrder();
-  }
-  $('mDeliver').addEventListener('click',function(){setMode('deliver')});
-  $('mPickup').addEventListener('click',function(){setMode('pickup')});
-  function orderText(){
-    var fee=mode==='deliver'?DELIVERY_FEE:0,total=PRICE[size]+fee;
-    var v=function(id,ph){return $(id).value.trim()||ph};
-    var t='Hi Moochi! I would like to order a '+size+'-cookie box:\n'+summary().text+'\n\n';
-    t+=mode==='deliver'?'Next-day delivery in Brno, estimated '+dayLabel(1)+'\nAddress: '+v('oAddr','[address]'):'Pickup in Brno: '+$('oDay').value+' at '+$('oTime').value;
-    t+='\n\nName: '+v('oName','[name]')+'\nPhone: '+v('oPhone','[phone]');
-    if($('oNote').value.trim())t+='\nNote: '+$('oNote').value.trim();
-    t+='\n\nTotal: '+PRICE[size]+' Kc'+(fee?' + '+fee+' Kc delivery':'')+' = '+total+' Kc';
-    return t;
-  }
-  function updateOrder(){
-    var fee=mode==='deliver'?DELIVERY_FEE:0;
-    $('oLines').textContent=size+'-cookie box'+(fee?' + delivery':', pickup is free');
-    $('oTotal').textContent=(PRICE[size]+fee)+' Kč';
-    $('oOut').textContent=orderText();
-    $('oMail').href='mailto:hello@moochi.cz?subject='+encodeURIComponent('Moochi order, '+size+'-cookie box')+'&body='+encodeURIComponent(orderText());
-  }
-  function valid(){
-    var miss=[];
-    if(!$('oName').value.trim())miss.push('your name');
-    if(!$('oPhone').value.trim())miss.push('your phone');
-    if(mode==='deliver'&&!$('oAddr').value.trim())miss.push('the delivery address');
-    var e=$('oErr');
-    if(miss.length){e.textContent='Please add '+miss.join(', ')+'.';e.hidden=false;return false}
-    e.hidden=true;return true;
-  }
-  ['oAddr','oDay','oTime','oName','oPhone','oNote'].forEach(function(id){$(id).addEventListener('input',updateOrder)});
-  $('oMail').addEventListener('click',function(e){if(!valid())e.preventDefault()});
-  $('oCopy').addEventListener('click',function(){
-    if(!valid())return;
-    var b=$('oCopy'),old=b.textContent;updateOrder();
-    function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
-    function fb(){var r=document.createRange();r.selectNodeContents($('oOut'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy';setTimeout(function(){b.textContent=old},2200)}
-    try{navigator.clipboard.writeText($('oOut').textContent).then(ok,fb)}catch(e){fb()}
-  });
-
-  /* contact message */
-  var cName=$('cName'),cTopic=$('cTopic'),cMsg=$('cMsg'),cOut=$('cOut');
-  function compose(){
-    var name=cName.value.trim()||'[your name]',msg=cMsg.value.trim()||'[tell us what you have in mind]';
-    var body='Hi Moochi!\n\n'+msg+'\n\nTopic: '+cTopic.value+'\nThank you,\n'+name;
-    if(box.length){body='Hi Moochi!\n\n'+msg+'\n\nMy cookie box ('+size+'): '+summary().text+'\n\nTopic: '+cTopic.value+'\nThank you,\n'+name}
-    cOut.textContent=body;
-    $('cMail').href='mailto:hello@moochi.cz?subject='+encodeURIComponent(cTopic.value)+'&body='+encodeURIComponent(body);
-  }
-  [cName,cTopic,cMsg].forEach(function(el){el.addEventListener('input',compose)});
-  $('cCopy').addEventListener('click',function(){
-    var b=$('cCopy'),old=b.textContent;compose();
-    function ok(){b.textContent='Copied ♡';setTimeout(function(){b.textContent=old},1600)}
-    function fb(){var r=document.createRange();r.selectNodeContents(cOut);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy';setTimeout(function(){b.textContent=old},2200)}
-    try{navigator.clipboard.writeText(cOut.textContent).then(ok,fb)}catch(e){fb()}
-  });
-
-  /* theme toggle */
-  var root=document.documentElement,tb=$('theme');
-  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
-  function paint(){tb.textContent=isDark()?'☀':'☾'}
-  tb.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');paint()});
-  paint();
-
-  /* a sample box so the first view shows what it does */
-  box=['classic','strawberry','matcha'];
-  render();compose();
+const cakeBase=()=>Number($('cakeSize').value)==4?390:890;
+const addonLabels={sprinkles:'Sprinkles',candle:'Candle',packaging:'Individual packaging',ribbon:'Gift ribbon',extraDedication:'Extra dedication'};
+function cakeEstimate(){let total=cakeBase()+Number(($('icing').value.match(/\+(\d+)/)||[])[1]||0);document.querySelectorAll('[data-addon]:checked').forEach(x=>total+=Number(x.value));if(document.querySelector('[data-addon="extraDedication"]').checked){const n=$('extraMessage').value.trim().length;total+=Math.max(0,n-10)*5}$('cakeTotal').textContent=money(total);return total}
+['cakeSize','icing','extraMessage'].forEach(id=>$(id).addEventListener(id==='extraMessage'?'input':'change',cakeEstimate));document.querySelectorAll('[data-addon]').forEach(x=>x.addEventListener('change',cakeEstimate));
+$('addCake').addEventListener('click',()=>{const msg=$('cakeMessage').value.trim();if(msg&&!/^[A-Za-z0-9 ]{1,8}$/.test(msg)){toast('Please keep the short message to 8 letters or numbers.');return}const extra=$('extraMessage').value.trim();const selected=Array.from(document.querySelectorAll('[data-addon]:checked')).map(x=>addonLabels[x.dataset.addon]+' (+'+x.value+' Kč)');const details=['Size: '+$('cakeSize').value+' inch','Flavour: '+$('cakeFlavour').value,'Icing: '+$('icing').value,'Icing design: '+($('icingColor').value.trim()||'Not specified'),'Short message: '+(msg||'None'),'Additional dedication: '+(extra||'None'),'Sprinkles style: '+$('sprinkleStyle').value,'Add-ons: '+(selected.join(', ')||'None'),'Notes: '+($('cakeNotes').value.trim()||'None')].join(' | ');const total=cakeEstimate();cart.push({key:'cake-'+Date.now(),id:'personalised-cake',name:$('cakeSize').value+'″ Personalised Cookie Cake',detail:details,price:total,qty:1});renderCart();renderIndividualPicks();toast('Your personalised cake was added ♡');openCart()});
+renderProducts();renderFlavours();renderBox();renderCart();renderIndividualPicks();cakeEstimate();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
