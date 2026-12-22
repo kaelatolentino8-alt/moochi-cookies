@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOOCHI | Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f8f5ef;
+      color: #3e3029;
+      font-family: Arial, sans-serif;
+    }
+    main { max-width: 1050px; margin: auto; }
+    h1 { margin-bottom: 5px; }
+    .muted { color: #81756d; }
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 2px 12px #0000000a;
+    }
+    input, button, select {
+      padding: 11px;
+      border: 1px solid #ddd2c8;
+      border-radius: 7px;
+      font: inherit;
+    }
+    input { width: 100%; margin: 8px 0 14px; }
+    button {
+      background: #604638;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    button.secondary { background: #8d7b70; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .hidden { display: none; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: #f8f5ef;
+      padding: 16px;
+      border-radius: 9px;
+    }
+    .stat strong { display: block; font-size: 25px; margin-top: 7px; }
+    .order {
+      border-top: 1px solid #eee5de;
+      padding: 17px 0;
+    }
+    .order:first-child { border-top: 0; }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .order-items { color: #65584f; margin: 10px 0; }
+    .status-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .status-row select { flex: 1; min-width: 150px; }
+    #message { margin-top: 12px; color: #8a3c2d; }
+    @media(max-width:600px) {
+      body { padding: 20px 12px; }
+      .panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>MOOCHI Admin</h1>
+  <p class="muted">Private order management dashboard</p>
+
+  <section class="panel" id="loginPanel">
+    <h2>Admin login</h2>
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" value="hello@moochi.cz" required>
+      <label>Password</label>
+      <input id="password" type="password" required>
+      <button type="submit">Log in</button>
+    </form>
+    <p id="loginMessage"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="order-head">
+      <div>
+        <h2>Orders</h2>
+        <p class="muted">Review and update customer orders.</p>
+      </div>
+      <button class="secondary" id="logoutButton">Log out</button>
+    </div>
+
+    <div class="panel stats">
+      <div class="stat">New orders<strong id="newCount">0</strong></div>
+      <div class="stat">In preparation<strong id="prepCount">0</strong></div>
+      <div class="stat">Completed<strong id="completedCount">0</strong></div>
+      <div class="stat">Total orders<strong id="totalCount">0</strong></div>
+    </div>
+
+    <div class="panel">
+      <div class="order-head">
+        <h2>Order list</h2>
+        <button id="refreshButton" class="secondary">Refresh</button>
+      </div>
+      <div id="ordersList">Loading orders...</div>
+    </div>
+  </section>
+  <p id="message"></p>
+</main>
+
+<script>
+  // Add your Supabase project URL and publishable key here.
+  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const loginPanel = document.getElementById("loginPanel");
+  const dashboard = document.getElementById("dashboard");
+  const loginMessage = document.getElementById("loginMessage");
+  const message = document.getElementById("message");
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginMessage.textContent = "Logging in...";
+
+    const { error } = await client.auth.signInWithPassword({
+      email: document.getElementById("email").value,
+      password: document.getElementById("password").value
+    });
+
+    if (error) {
+      loginMessage.textContent = error.message;
+      return;
+    }
+    await showDashboard();
+  });
+
+  async function showDashboard() {
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return;
+
+    loginPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    await loadOrders();
+  }
+
+  async function loadOrders() {
+    const list = document.getElementById("ordersList");
+    list.textContent = "Loading orders...";
+
+    const { data, error } = await client
+      .from("orders")
+      .select("*, order_items(*)")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      list.textContent = "Could not load orders: " + error.message;
+      return;
+    }
+
+    document.getElementById("newCount").textContent =
+      data.filter(o => o.status === "new").length;
+    document.getElementById("prepCount").textContent =
+      data.filter(o => ["confirmed", "preparing"].includes(o.status)).length;
+    document.getElementById("completedCount").textContent =
+      data.filter(o => o.status === "completed").length;
+    document.getElementById("totalCount").textContent = data.length;
+
+    if (!data.length) {
+      list.textContent = "No orders yet.";
+      return;
+    }
+
+    list.replaceChildren();
+
+    data.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "order";
+
+      const heading = document.createElement("div");
+      heading.className = "order-head";
+
+      const customer = document.createElement("strong");
+      customer.textContent = order.customer_name;
+
+      const total = document.createElement("strong");
+      total.textContent = Number(order.total_amount).toFixed(2) + " CZK";
+
+      heading.append(customer, total);
+
+      const details = document.createElement("p");
+      details.textContent =
+        order.customer_email + " | " +
+        (order.customer_phone || "No phone") + " | " +
+        order.fulfillment_method + " | " +
+        order.fulfillment_date;
+
+      const items = document.createElement("div");
+      items.className = "order-items";
+      items.textContent = (order.order_items || []).map(item =>
+        item.quantity + " × " + item.product_name +
+        " — " + Number(item.subtotal).toFixed(2) + " CZK"
+      ).join(" | ");
+
+      const statusRow = document.createElement("div");
+      statusRow.className = "status-row";
+
+      const select = document.createElement("select");
+      [
+        "new", "confirmed", "preparing",
+        "ready", "completed", "cancelled"
+      ].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+        select.appendChild(option);
+      });
+      select.value = order.status;
+
+      const save = document.createElement("button");
+      save.textContent = "Update status";
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        const { error } = await client
+          .from("orders")
+          .update({ status: select.value })
+          .eq("id", order.id);
+
+        if (error) {
+          message.textContent = "Update failed: " + error.message;
+        } else {
+          message.textContent = "Order status updated.";
+          await loadOrders();
+        }
+        save.disabled = false;
+      });
+
+      statusRow.append(select, save);
+      card.append(heading, details, items);
+
+      if (order.delivery_address) {
+        const address = document.createElement("p");
+        address.textContent = "Address: " + order.delivery_address;
+        card.appendChild(address);
+      }
+
+      if (order.customer_notes) {
+        const notes = document.createElement("p");
+        notes.textContent = "Notes: " + order.customer_notes;
+        card.appendChild(notes);
+      }
+
+      card.appendChild(statusRow);
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("refreshButton").addEventListener("click", loadOrders);
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    await client.auth.signOut();
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+  });
+
+  (async () => {
+    const { data: { session } } = await client.auth.getSession();
+    if (session) await showDashboard();
+  })();
+</script>
+</body>
+</html>
