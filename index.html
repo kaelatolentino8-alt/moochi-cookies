@@ -343,119 +343,13 @@ $('sendOrder').addEventListener('click', async () => {
     button.disabled = cart.length === 0;
   }
 });
-  renderProducts();renderFlavours();renderBox();renderCart();renderIndividualPicks();cakeEstimate();
+  renderProducts();
+  renderFlavours();
+  renderBox();
+  renderCart();
+  renderIndividualPicks();
+  cakeEstimate();
 })();
-  
-<script>
-(() => {
-  const params = new URLSearchParams(window.location.search);
-  const timestamp = params.get("payment_timer");
-
-  if (!timestamp) return;
-
-  const createdAt = Date.parse(timestamp);
-
-  if (!Number.isFinite(createdAt)) return;
-
-  const deadline = createdAt + 30 * 60 * 1000;
-
-  document.head.insertAdjacentHTML("beforeend", `
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: #F8E9E4;
-        font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-        color: #4D302A;
-      }
-      .moochi-timer-page {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        box-sizing: border-box;
-        text-align: center;
-      }
-      .moochi-timer-card {
-        width: 100%;
-        max-width: 420px;
-        padding: 40px 24px;
-        box-sizing: border-box;
-        background: #FFF7F2;
-        border-radius: 22px;
-      }
-      .moochi-timer-card img {
-        width: 190px;
-        max-width: 75%;
-        height: auto;
-        margin-bottom: 28px;
-      }
-      .moochi-timer-number {
-        margin: 22px 0;
-        font-size: 58px;
-        font-weight: bold;
-        letter-spacing: 2px;
-        color: #C4476B;
-      }
-      .moochi-timer-message {
-        font-size: 14px;
-        line-height: 1.7;
-        color: #7A5A53;
-      }
-      .moochi-timer-link {
-        display: inline-block;
-        margin-top: 24px;
-        color: #C4476B;
-        text-decoration: none;
-        font-size: 14px;
-      }
-    </style>
-  `);
-
-  document.body.innerHTML = `
-    <main class="moochi-timer-page">
-      <section class="moochi-timer-card">
-        <img src="https://moochi.cz/moochi-logo.png" alt="MOOCHI">
-        <div class="moochi-timer-message">
-          Your payment reminder
-        </div>
-        <div class="moochi-timer-number" id="moochiCountdown">
-          30:00
-        </div>
-        <div class="moochi-timer-message" id="moochiTimerMessage">
-          Please complete your bank transfer.
-        </div>
-        <a class="moochi-timer-link" href="https://moochi.cz">
-          Return to MOOCHI
-        </a>
-      </section>
-    </main>
-  `;
-
-  const display = document.getElementById("moochiCountdown");
-  const message = document.getElementById("moochiTimerMessage");
-
-  function updateCountdown() {
-    const remaining = Math.max(0, deadline - Date.now());
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    display.textContent =
-      String(minutes).padStart(2, "0") + ":" +
-      String(seconds).padStart(2, "0");
-
-    if (remaining <= 0) {
-      message.textContent =
-        "Your 30-minute payment reminder has ended. Please contact MOOCHI if you need assistance.";
-      clearInterval(timer);
-    }
-  }
-
-  updateCountdown();
-  const timer = setInterval(updateCountdown, 1000);
-})();
-
 </script>
 </body>
 </html>
