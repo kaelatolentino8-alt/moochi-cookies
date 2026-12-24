@@ -1,22 +1,29 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOOCHI | Admin Dashboard</title> 
+  <title>MOOCHI | Admin Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 32px 18px;
+      padding: 30px 20px;
       background: #f8f5ef;
       color: #3e3029;
       font-family: Arial, sans-serif;
     }
-    main { max-width: 1050px; margin: auto; }
+
+    main { max-width: 1500px; margin: auto; }
+
     h1 { margin-bottom: 5px; }
+    h2 { margin-top: 0; }
     .muted { color: #81756d; }
+
     .panel {
       background: white;
       padding: 22px;
@@ -24,112 +31,383 @@
       margin: 20px 0;
       box-shadow: 0 2px 12px #0000000a;
     }
-    input, button, select {
+
+    input, button {
       padding: 11px;
       border: 1px solid #ddd2c8;
       border-radius: 7px;
       font: inherit;
     }
-    input { width: 100%; margin: 8px 0 14px; }
+
+    input {
+      width: 100%;
+      margin: 8px 0 14px;
+    }
+
     button {
       background: #604638;
       color: white;
       border: 0;
       cursor: pointer;
     }
+
     button.secondary { background: #8d7b70; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.cancel { background: #a64b40; }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
     .hidden { display: none; }
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
     }
+
     .stat {
       background: #f8f5ef;
       padding: 16px;
       border-radius: 9px;
     }
-    .stat strong { display: block; font-size: 25px; margin-top: 7px; }
-    .order {
-      border-top: 1px solid #eee5de;
-      padding: 17px 0;
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 7px;
     }
-    .order:first-child { border-top: 0; }
-    .order-head {
+
+    .topbar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .order-items { color: #65584f; margin: 10px 0; }
-    .status-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .status-row select { flex: 1; min-width: 150px; }
-    #message { margin-top: 12px; color: #8a3c2d; }
+
+    /* Horizontal Kanban board */
+    .board {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 5px 2px 18px;
+      align-items: flex-start;
+      scroll-behavior: smooth;
+    }
+
+    .column {
+      flex: 0 0 285px;
+      width: 285px;
+      background: #eee8df;
+      border-radius: 11px;
+      padding: 13px;
+      min-height: 220px;
+    }
+
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+
+    .column-header h3 {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .count {
+      background: white;
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .order-card {
+      background: white;
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 5px #0000000b;
+      overflow-wrap: anywhere;
+    }
+
+    .order-card:last-child { margin-bottom: 0; }
+
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .customer-name {
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .order-total {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .order-info {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #65584f;
+      margin: 11px 0;
+    }
+
+    .order-items {
+      font-size: 13px;
+      line-height: 1.55;
+      border-top: 1px solid #eee5de;
+      border-bottom: 1px solid #eee5de;
+      padding: 9px 0;
+      margin: 10px 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .card-actions button {
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .empty {
+      color: #93877e;
+      font-size: 13px;
+      padding: 10px 2px;
+    }
+
+    #message {
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .cancelled-section {
+      border-top: 1px solid #e8ddd3;
+      margin-top: 25px;
+      padding-top: 20px;
+    }
+
+    .cancelled-section h2 {
+      font-size: 18px;
+    }
+
     @media(max-width:600px) {
       body { padding: 20px 12px; }
       .panel { padding: 16px; }
+      .column { flex-basis: 270px; width: 270px; }
     }
   </style>
 </head>
+
 <body>
 <main>
   <h1>MOOCHI Admin</h1>
   <p class="muted">Private order management dashboard</p>
 
+  <!-- LOGIN -->
   <section class="panel" id="loginPanel">
     <h2>Admin login</h2>
+
     <form id="loginForm">
       <label>Email</label>
       <input id="email" type="email" value="hello@moochi.cz" required>
+
       <label>Password</label>
       <input id="password" type="password" required>
+
       <button type="submit">Log in</button>
     </form>
+
     <p id="loginMessage"></p>
   </section>
 
+  <!-- DASHBOARD -->
   <section id="dashboard" class="hidden">
-    <div class="order-head">
+
+    <div class="topbar">
       <div>
-        <h2>Orders</h2>
-        <p class="muted">Review and update customer orders.</p>
+        <h2>Order Management</h2>
+        <p class="muted">Move orders through each stage of preparation.</p>
       </div>
-      <button class="secondary" id="logoutButton">Log out</button>
-    </div>
 
-    <div class="panel stats">
-      <div class="stat">New orders<strong id="newCount">0</strong></div>
-      <div class="stat">In preparation<strong id="prepCount">0</strong></div>
-      <div class="stat">Completed<strong id="completedCount">0</strong></div>
-      <div class="stat">Total orders<strong id="totalCount">0</strong></div>
-    </div>
-
-    <div class="panel">
-      <div class="order-head">
-        <h2>Order list</h2>
+      <div>
         <button id="refreshButton" class="secondary">Refresh</button>
+        <button id="logoutButton" class="secondary">Log out</button>
       </div>
-      <div id="ordersList">Loading orders...</div>
     </div>
+
+    <!-- STATISTICS -->
+    <div class="panel stats">
+      <div class="stat">
+        New orders
+        <strong id="newCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Confirmed
+        <strong id="confirmedCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Paid
+        <strong id="paidCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Preparing
+        <strong id="prepCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Ready
+        <strong id="readyCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Completed
+        <strong id="completedCount">0</strong>
+      </div>
+
+      <div class="stat">
+        Total orders
+        <strong id="totalCount">0</strong>
+      </div>
+    </div>
+
+    <!-- KANBAN BOARD -->
+    <section class="panel">
+      <div class="topbar">
+        <h2>Order Pipeline</h2>
+        <span class="muted">Scroll horizontally to see all stages →</span>
+      </div>
+
+      <div class="board" id="board">
+
+        <div class="column">
+          <div class="column-header">
+            <h3>New</h3>
+            <span class="count" id="count-new">0</span>
+          </div>
+          <div id="column-new"></div>
+        </div>
+
+        <div class="column">
+          <div class="column-header">
+            <h3>Confirmed</h3>
+            <span class="count" id="count-confirmed">0</span>
+          </div>
+          <div id="column-confirmed"></div>
+        </div>
+
+        <div class="column">
+          <div class="column-header">
+            <h3>Paid</h3>
+            <span class="count" id="count-paid">0</span>
+          </div>
+          <div id="column-paid"></div>
+        </div>
+
+        <div class="column">
+          <div class="column-header">
+            <h3>Preparing</h3>
+            <span class="count" id="count-preparing">0</span>
+          </div>
+          <div id="column-preparing"></div>
+        </div>
+
+        <div class="column">
+          <div class="column-header">
+            <h3>Ready</h3>
+            <span class="count" id="count-ready">0</span>
+          </div>
+          <div id="column-ready"></div>
+        </div>
+
+        <div class="column">
+          <div class="column-header">
+            <h3>Completed</h3>
+            <span class="count" id="count-completed">0</span>
+          </div>
+          <div id="column-completed"></div>
+        </div>
+
+      </div>
+
+      <!-- CANCELLED ORDERS -->
+      <div class="cancelled-section">
+        <h2>Cancelled Orders</h2>
+        <div id="column-cancelled"></div>
+      </div>
+    </section>
   </section>
+
   <p id="message"></p>
 </main>
 
 <script>
-  // Add your Supabase project URL and publishable key here.
   const SUPABASE_URL = "https://cfxbnrmbxoppbhjvfkjb.supabase.co";
   const SUPABASE_KEY = "sb_publishable_2gkRqt8jAc76lPL04yfy6g_2nO7saNI";
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
   const loginPanel = document.getElementById("loginPanel");
   const dashboard = document.getElementById("dashboard");
   const loginMessage = document.getElementById("loginMessage");
   const message = document.getElementById("message");
 
+  const stages = [
+    "new",
+    "confirmed",
+    "paid",
+    "preparing",
+    "ready",
+    "completed"
+  ];
+
+  const nextStage = {
+    new: "confirmed",
+    confirmed: "paid",
+    paid: "preparing",
+    preparing: "ready",
+    ready: "completed"
+  };
+
+  const actionLabels = {
+    new: "Confirm Order",
+    confirmed: "Mark as Paid",
+    paid: "Start Preparing",
+    preparing: "Mark as Ready",
+    ready: "Mark as Completed"
+  };
+
+  const stageLabels = {
+    new: "New",
+    confirmed: "Confirmed",
+    paid: "Paid",
+    preparing: "Preparing",
+    ready: "Ready",
+    completed: "Completed",
+    cancelled: "Cancelled"
+  };
+
+  // LOGIN
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+
     loginMessage.textContent = "Logging in...";
 
     const { error } = await client.auth.signInWithPassword({
@@ -141,141 +419,325 @@
       loginMessage.textContent = error.message;
       return;
     }
+
+    loginMessage.textContent = "";
     await showDashboard();
   });
 
   async function showDashboard() {
     const { data: { session } } = await client.auth.getSession();
+
     if (!session) return;
 
     loginPanel.classList.add("hidden");
     dashboard.classList.remove("hidden");
+
     await loadOrders();
   }
 
-  async function loadOrders() {
-    const list = document.getElementById("ordersList");
-    list.textContent = "Loading orders...";
+  // DISPLAY MESSAGE
+  function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.style.color = isError ? "#a64b40" : "#54704e";
+  }
 
+  // CREATE ELEMENT SAFELY
+  function makeTextElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = text || "";
+    return element;
+  }
+
+  // ORDER CARD
+  function createOrderCard(order) {
+    const card = document.createElement("article");
+    card.className = "order-card";
+
+    const heading = document.createElement("div");
+    heading.className = "card-heading";
+
+    heading.append(
+      makeTextElement("span", "customer-name", order.customer_name || "Customer"),
+      makeTextElement(
+        "span",
+        "order-total",
+        Number(order.total_amount || 0).toFixed(2) + " CZK"
+      )
+    );
+
+    card.appendChild(heading);
+
+    const info = document.createElement("div");
+    info.className = "order-info";
+
+    const fulfillment = [
+      "Email: " + (order.customer_email || "Not provided"),
+      "Phone: " + (order.customer_phone || "Not provided"),
+      "Method: " + (order.fulfillment_method || "Not specified"),
+      "Date: " + (order.fulfillment_date || "Not specified")
+    ];
+
+    if (order.preferred_time) {
+      fulfillment.push("Preferred time: " + order.preferred_time);
+    }
+
+    if (order.delivery_address) {
+      fulfillment.push("Address: " + order.delivery_address);
+    }
+
+    if (order.customer_notes) {
+      fulfillment.push("Customer notes: " + order.customer_notes);
+    }
+
+    info.textContent = fulfillment.join("\n");
+    info.style.whiteSpace = "pre-line";
+    card.appendChild(info);
+
+    const items = document.createElement("div");
+    items.className = "order-items";
+
+    const orderItems = order.order_items || [];
+
+    if (orderItems.length) {
+      items.textContent = orderItems.map(item => {
+        let line =
+          item.quantity + " × " +
+          item.product_name +
+          " — " + Number(item.subtotal || 0).toFixed(2) + " CZK";
+
+        if (item.details) {
+          line += " (" + item.details + ")";
+        }
+
+        return line;
+      }).join("\n");
+    } else {
+      items.textContent = "No item details available.";
+    }
+
+    items.style.whiteSpace = "pre-line";
+    card.appendChild(items);
+
+    const status = makeTextElement(
+      "p",
+      "muted",
+      "Status: " + (stageLabels[order.status] || order.status)
+    );
+
+    status.style.fontSize = "12px";
+    card.appendChild(status);
+
+    // ACTION BUTTONS
+    if (nextStage[order.status]) {
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const nextButton = document.createElement("button");
+      nextButton.textContent = actionLabels[order.status];
+
+      nextButton.addEventListener("click", async () => {
+        const target = nextStage[order.status];
+
+        let confirmation = "Move this order to " +
+          stageLabels[target] + " and send the customer email?";
+
+        if (order.status === "confirmed") {
+          confirmation =
+            "Have you checked your bank account and confirmed that this order has been paid? " +
+            "Only click OK if payment has arrived. The customer will receive a payment confirmation email.";
+        }
+
+        if (!confirm(confirmation)) return;
+
+        await updateOrderStatus(order, target, nextButton);
+      });
+
+      actions.appendChild(nextButton);
+
+      const cancelButton = document.createElement("button");
+      cancelButton.className = "cancel";
+      cancelButton.textContent = "Cancel Order";
+
+      cancelButton.addEventListener("click", async () => {
+        if (!confirm(
+          "Are you sure you want to cancel this order and send the customer a cancellation email?"
+        )) return;
+
+        await updateOrderStatus(order, "cancelled", cancelButton);
+      });
+
+      actions.appendChild(cancelButton);
+      card.appendChild(actions);
+    }
+
+    return card;
+  }
+
+  // UPDATE STATUS THROUGH THE EDGE FUNCTION
+  async function updateOrderStatus(order, newStatus, button) {
+    button.disabled = true;
+    button.textContent = "Processing...";
+
+    showMessage("Updating order and sending customer email...");
+
+    try {
+      const { data, error } = await client.functions.invoke(
+        "swift-action",
+        {
+          body: {
+            order_id: order.id,
+            status: newStatus
+          }
+        }
+      );
+
+      if (error) {
+        let details = error.message || "Unknown error";
+
+        if (error.context && typeof error.context.json === "function") {
+          try {
+            const responseBody = await error.context.json();
+            if (responseBody.error) details = responseBody.error;
+          } catch (_) {}
+        }
+
+        if (data && data.status_updated) {
+          showMessage(
+            "Order status changed, but the email failed to send. " +
+            "Refresh the dashboard and try the same status again to retry the email. " +
+            details,
+            true
+          );
+          await loadOrders();
+          return;
+        }
+
+        throw new Error(details);
+      }
+
+      if (data && data.status_updated === true) {
+        if (data.email_sent === true || data.email_status === "sent") {
+          showMessage(
+            "Order moved to " + stageLabels[newStatus] +
+            ". Customer email sent successfully."
+          );
+        } else if (data.already_sent) {
+          showMessage("This status email has already been sent.");
+        } else {
+          showMessage("Order updated successfully.");
+        }
+
+        await loadOrders();
+      } else {
+        throw new Error(
+          (data && data.error) || "The order status was not updated."
+        );
+      }
+
+    } catch (error) {
+      showMessage("Update failed: " + error.message, true);
+      button.disabled = false;
+      button.textContent =
+        newStatus === "cancelled"
+          ? "Cancel Order"
+          : actionLabels[order.status];
+    }
+  }
+
+  // LOAD ORDERS
+  async function loadOrders() {
     const { data, error } = await client
       .from("orders")
       .select("*, order_items(*)")
       .order("created_at", { ascending: false });
 
     if (error) {
-      list.textContent = "Could not load orders: " + error.message;
+      showMessage("Could not load orders: " + error.message, true);
       return;
     }
 
-    document.getElementById("newCount").textContent =
-      data.filter(o => o.status === "new").length;
-    document.getElementById("prepCount").textContent =
-      data.filter(o => ["confirmed", "preparing"].includes(o.status)).length;
-    document.getElementById("completedCount").textContent =
-      data.filter(o => o.status === "completed").length;
-    document.getElementById("totalCount").textContent = data.length;
+    const orders = data || [];
 
-    if (!data.length) {
-      list.textContent = "No orders yet.";
-      return;
-    }
+    // UPDATE STATISTICS
+    const countStatus = status =>
+      orders.filter(order => order.status === status).length;
 
-    list.replaceChildren();
+    document.getElementById("newCount").textContent = countStatus("new");
+    document.getElementById("confirmedCount").textContent = countStatus("confirmed");
+    document.getElementById("paidCount").textContent = countStatus("paid");
+    document.getElementById("prepCount").textContent = countStatus("preparing");
+    document.getElementById("readyCount").textContent = countStatus("ready");
+    document.getElementById("completedCount").textContent = countStatus("completed");
+    document.getElementById("totalCount").textContent = orders.length;
 
-    data.forEach(order => {
-      const card = document.createElement("div");
-      card.className = "order";
+    // CLEAR BOARD
+    stages.forEach(status => {
+      document.getElementById("column-" + status).replaceChildren();
 
-      const heading = document.createElement("div");
-      heading.className = "order-head";
-
-      const customer = document.createElement("strong");
-      customer.textContent = order.customer_name;
-
-      const total = document.createElement("strong");
-      total.textContent = Number(order.total_amount).toFixed(2) + " CZK";
-
-      heading.append(customer, total);
-
-      const details = document.createElement("p");
-      details.textContent =
-        order.customer_email + " | " +
-        (order.customer_phone || "No phone") + " | " +
-        order.fulfillment_method + " | " +
-        order.fulfillment_date;
-
-      const items = document.createElement("div");
-      items.className = "order-items";
-      items.textContent = (order.order_items || []).map(item =>
-        item.quantity + " × " + item.product_name +
-        " — " + Number(item.subtotal).toFixed(2) + " CZK"
-      ).join(" | ");
-
-      const statusRow = document.createElement("div");
-      statusRow.className = "status-row";
-
-      const select = document.createElement("select");
-      [
-        "new", "confirmed", "preparing",
-        "ready", "completed", "cancelled"
-      ].forEach(status => {
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status.charAt(0).toUpperCase() + status.slice(1);
-        select.appendChild(option);
-      });
-      select.value = order.status;
-
-      const save = document.createElement("button");
-      save.textContent = "Update status";
-      save.addEventListener("click", async () => {
-        save.disabled = true;
-        const { error } = await client
-          .from("orders")
-          .update({ status: select.value })
-          .eq("id", order.id);
-
-        if (error) {
-          message.textContent = "Update failed: " + error.message;
-        } else {
-          message.textContent = "Order status updated.";
-          await loadOrders();
-        }
-        save.disabled = false;
-      });
-
-      statusRow.append(select, save);
-      card.append(heading, details, items);
-
-      if (order.delivery_address) {
-        const address = document.createElement("p");
-        address.textContent = "Address: " + order.delivery_address;
-        card.appendChild(address);
-      }
-
-      if (order.customer_notes) {
-        const notes = document.createElement("p");
-        notes.textContent = "Notes: " + order.customer_notes;
-        card.appendChild(notes);
-      }
-
-      card.appendChild(statusRow);
-      list.appendChild(card);
+      const count = document.getElementById("count-" + status);
+      count.textContent = countStatus(status);
     });
+
+    const cancelledColumn = document.getElementById("column-cancelled");
+    cancelledColumn.replaceChildren();
+
+    // DISPLAY ORDERS IN THEIR COLUMNS
+    orders.forEach(order => {
+      const card = createOrderCard(order);
+
+      if (stages.includes(order.status)) {
+        document.getElementById("column-" + order.status).appendChild(card);
+      } else if (order.status === "cancelled") {
+        cancelledColumn.appendChild(card);
+      }
+    });
+
+    // SHOW EMPTY COLUMN LABELS
+    stages.forEach(status => {
+      const column = document.getElementById("column-" + status);
+
+      if (!column.children.length) {
+        column.appendChild(
+          makeTextElement("p", "empty", "No orders")
+        );
+      }
+    });
+
+    if (!cancelledColumn.children.length) {
+      cancelledColumn.appendChild(
+        makeTextElement("p", "empty", "No cancelled orders")
+      );
+    }
   }
 
-  document.getElementById("refreshButton").addEventListener("click", loadOrders);
-
-  document.getElementById("logoutButton").addEventListener("click", async () => {
-    await client.auth.signOut();
-    dashboard.classList.add("hidden");
-    loginPanel.classList.remove("hidden");
+  // REFRESH
+  document.getElementById("refreshButton").addEventListener("click", async () => {
+    showMessage("Refreshing orders...");
+    await loadOrders();
+    showMessage("Orders refreshed.");
   });
 
+  // LOGOUT
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    await client.auth.signOut();
+
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+
+    showMessage("");
+    loginMessage.textContent = "";
+  });
+
+  // RESTORE EXISTING SESSION
   (async () => {
     const { data: { session } } = await client.auth.getSession();
-    if (session) await showDashboard();
+
+    if (session) {
+      await showDashboard();
+    }
   })();
 </script>
 </body>
 </html>
+```
