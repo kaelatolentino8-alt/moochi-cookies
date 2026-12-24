@@ -409,7 +409,7 @@ $('sendOrder').addEventListener('click', async () => {
   (sum, item) => sum + item.price * item.qty, 0
 );
 const confirmationData = {
-  orderId: result.order_id || result.orderId || '—',
+  orderId: result.order_id,
  total: result.total_amount ?? result.total ?? confirmationOrderTotal,
   createdAt: result.created_at || new Date().toISOString()
 };
