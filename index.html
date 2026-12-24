@@ -405,26 +405,39 @@ $('sendOrder').addEventListener('click', async () => {
       throw new Error(result.error || result.message || 'Unable to submit your order.');
     }
 
-    cart = [];
-    renderCart();
-    renderIndividualPicks();
+    const orderTotal = cart.reduce(
+  (sum, item) => sum + item.price * item.qty, 0
+);
 
-    $('customerName').value = '';
-    $('customerEmail').value = '';
-    $('customerPhone').value = '';
-    $('address').value = '';
-    $('orderDate').value = '';
-    $('orderTime').value = '';
-    $('orderNotes').value = '';
+const orderTotal = cart.reduce(
+  (sum, item) => sum + item.price * item.qty, 0
+);
 
-    toast('Thank you! Your order has been received ♡');
-    button.textContent = 'Order received ♡';
+const confirmationData = {
+  orderId: result.order_id || result.orderId || '—',
+  total: result.total_amount ?? result.total ?? orderTotal,
+  createdAt: result.created_at || new Date().toISOString()
+};
+sessionStorage.setItem(
+  'moochiConfirmation',
+  JSON.stringify(confirmationData)
+);
 
-    setTimeout(() => {
-      closeCart();
-      button.textContent = 'Send My Order';
-      renderCart();
-    }, 2500);
+cart = [];
+renderCart();
+renderIndividualPicks();
+
+$('customerName').value = '';
+$('customerEmail').value = '';
+$('customerPhone').value = '';
+$('address').value = '';
+$('orderDate').value = '';
+$('orderTime').value = '';
+$('orderNotes').value = '';
+
+showConfirmation(confirmationData);
+
+button.textContent = 'Order received ♡';
 
   } catch (error) {
     console.error('Order submission error:', error);
@@ -432,6 +445,59 @@ $('sendOrder').addEventListener('click', async () => {
     button.textContent = 'Send My Order';
     button.disabled = cart.length === 0;
   }
+});
+  function showConfirmation(data) {
+  const page = $('confirmationPage');
+  if (!page) return;
+
+  closeCart();
+
+  $('confirmationOrderId').textContent = data.orderId || '—';
+  $('confirmationTotal').textContent =
+    data.total != null ? `${Number(data.total).toFixed(2)} CZK` : '—';
+
+  document.querySelector('.nav').style.display = 'none';
+  $('home').style.display = 'none';
+  document.querySelector('footer').style.display = 'none';
+
+  page.classList.add('visible');
+
+  const createdAt = Date.parse(data.createdAt);
+  const deadline = createdAt + 30 * 60 * 1000;
+  const countdown = $('confirmationCountdown');
+  const message = $('confirmationTimerMessage');
+
+  if (window.moochiCountdown) clearInterval(window.moochiCountdown);
+
+  function updateCountdown() {
+    const remaining = Math.max(0, deadline - Date.now());
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    countdown.textContent =
+      `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    if (remaining <= 0) {
+      message.textContent =
+        'Your 30-minute payment reminder has ended. Please contact MOOCHI if you need assistance.';
+      clearInterval(window.moochiCountdown);
+    }
+  }
+
+  updateCountdown();
+  window.moochiCountdown = setInterval(updateCountdown, 1000);
+}
+
+$('confirmationBack').addEventListener('click', () => {
+  sessionStorage.removeItem('moochiConfirmation');
+  if (window.moochiCountdown) clearInterval(window.moochiCountdown);
+
+  $('confirmationPage').classList.remove('visible');
+  document.querySelector('.nav').style.display = '';
+  $('home').style.display = '';
+  document.querySelector('footer').style.display = '';
+
+  history.replaceState({}, '', window.location.pathname);
 });
   renderProducts();
   renderFlavours();
