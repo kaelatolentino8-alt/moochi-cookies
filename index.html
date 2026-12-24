@@ -84,6 +84,28 @@
 
 .confirmation-back {
   margin-top: 20px;
+}.payment-warm-note {
+  background: #ffe8ed;
+  border: 1px solid #f5ccd7;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.payment-warm-note strong {
+  display: block;
+  color: #b34f70;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.payment-warm-note p {
+  color: #80645e;
+  font-size: .9rem;
+  margin: 9px 0;
+  line-height: 1.6;
 }
 </style>
 </head>
@@ -206,8 +228,22 @@
 
     <p>Payment reminder</p>
     <div class="confirmation-timer" id="confirmationCountdown">30:00</div>
-    <p id="confirmationTimerMessage">Please complete your bank transfer.</p>
+<p id="confirmationTimerMessage">Please complete your bank transfer.</p>
 
+<div class="payment-warm-note">
+  <strong>A little note about your payment ♡</strong>
+  <p>
+    Already sent your bank transfer? Thank you! Please give us a few hours
+    to check and confirm that your payment has arrived.
+  </p>
+  <p>
+    Once everything is confirmed, we'll send you a little update and get
+    started on preparing your goodies.
+  </p>
+  <p>
+    In the meantime, sit back, relax, and let us take care of the sweet things. ♡
+  </p>
+</div>
     <button class="btn confirmation-back" id="confirmationBack" type="button">
       Return to MOOCHI
     </button>
