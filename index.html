@@ -220,8 +220,8 @@
     <p>We've received your order. We'll be in touch to confirm the details.</p>
 
     <div class="confirmation-details">
-      <p>Order ID</p>
-      <strong id="confirmationOrderId">—</strong>
+    <p>Order Reference</p>
+<strong id="confirmationOrderId">—</strong>
       <p>Order total</p>
       <strong id="confirmationTotal">—</strong>
     </div>
@@ -232,21 +232,6 @@
     <p>Payment reminder</p>
     <div class="confirmation-timer" id="confirmationCountdown">30:00</div>
 <p id="confirmationTimerMessage">Please complete your bank transfer.</p>
-
-<div class="payment-warm-note">
-  <strong>A little note about your payment ♡</strong>
-  <p>
-    Already sent your bank transfer? Thank you! Please give us a few hours
-    to check and confirm that your payment has arrived.
-  </p>
-  <p>
-    Once everything is confirmed, we'll send you a little update and get
-    started on preparing your goodies.
-  </p>
-  <p>
-    In the meantime, sit back, relax, and let us take care of the sweet things. ♡
-  </p>
-</div>
 
 <div class="payment-warm-note">
   <strong>A little note about your payment ♡</strong>
@@ -465,8 +450,8 @@ $('sendOrder').addEventListener('click', async () => {
   (sum, item) => sum + item.price * item.qty, 0
 );
 const confirmationData = {
-  orderId: result.order_id,
- total: result.total_amount ?? result.total ?? confirmationOrderTotal,
+  orderReference: result.order_reference,
+  total: result.total_amount ?? result.total ?? confirmationOrderTotal,
   createdAt: result.created_at || new Date().toISOString()
 };
 sessionStorage.setItem(
@@ -503,11 +488,8 @@ button.textContent = 'Order received ♡';
 
   closeCart();
 
-const rawOrderId = data.orderId || data.order_id || '';
-
-$('confirmationOrderId').textContent = rawOrderId
-  ? `MOO-${rawOrderId.slice(-6).toUpperCase()}`
-  : '—';
+$('confirmationOrderId').textContent =
+  data.orderReference || '—';
 
   document.querySelector('.nav').style.display = 'none';
   $('home').style.display = 'none';
