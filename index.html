@@ -408,11 +408,6 @@ $('sendOrder').addEventListener('click', async () => {
     const confirmationOrderTotal = cart.reduce(
   (sum, item) => sum + item.price * item.qty, 0
 );
-
-const orderTotal = cart.reduce(
-  (sum, item) => sum + item.price * item.qty, 0
-);
-
 const confirmationData = {
   orderId: result.order_id || result.orderId || '—',
  total: result.total_amount ?? result.total ?? confirmationOrderTotal,
