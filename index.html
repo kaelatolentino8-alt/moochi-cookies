@@ -220,7 +220,7 @@
     <p>We've received your order. We'll be in touch to confirm the details.</p>
 
     <div class="confirmation-details">
-      <p>Order reference</p>
+      <p>Order ID</p>
       <strong id="confirmationOrderId">—</strong>
       <p>Order total</p>
       <strong id="confirmationTotal">—</strong>
@@ -501,9 +501,11 @@ button.textContent = 'Order received ♡';
 
   closeCart();
 
-  $('confirmationOrderId').textContent = data.orderId || '—';
-  $('confirmationTotal').textContent =
-    data.total != null ? `${Number(data.total).toFixed(2)} CZK` : '—';
+const rawOrderId = data.orderId || data.order_id || '';
+
+$('confirmationOrderId').textContent = rawOrderId
+  ? `MOO-${rawOrderId.slice(-6).toUpperCase()}`
+  : '—';
 
   document.querySelector('.nav').style.display = 'none';
   $('home').style.display = 'none';
