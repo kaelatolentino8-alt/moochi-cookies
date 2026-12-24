@@ -199,13 +199,13 @@ $('sendOrder').addEventListener('click', async () => {
     delivery_address: method === 'delivery' ? address : null,
     customer_notes: $('orderNotes').value.trim() || null,
     items: cart.map(item => ({
-      name: item.id === 'personalised-cake'
-        ? (item.name.startsWith('4') ? '4″ Cookie Cake' : '8″ Cookie Cake')
-        : item.name,
-      quantity: item.qty,
-      detail: item.detail || null
-    }))
-  };
+  name: item.id === 'personalised-cake'
+    ? (item.name.startsWith('4') ? '4″ Cookie Cake' : '8″ Cookie Cake')
+    : item.name,
+  quantity: item.qty,
+  detail: item.detail || null,
+  cake_options: item.cakeOptions || null
+}))
 
   const button = $('sendOrder');
   button.disabled = true;
