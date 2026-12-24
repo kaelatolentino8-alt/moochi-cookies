@@ -34,8 +34,17 @@
 <section id="story"><div class="wrap about"><div class="aboutshape"></div><div><span class="eyebrow">A warm hello from MOOCHI</span><h2>Big treats, made with care.</h2><p>MOOCHI is a small Brno-based cookie and dessert project built around generous bakes, thoughtful details and sweet moments worth sharing. From a simple chocolate chip cookie to a personalized celebration cake, every treat is made in small batches.</p><div class="chips"><span>♡ Baked in Brno</span><span>♡ Small batches</span><span>♡ Made with care</span></div></div></div></section>
 </main>
 <footer><a class="logo" href="#home">moochi<span>♡</span></a><p>Cookies, brownies, blondies & little celebrations.</p><p style="font-size:.85rem;margin-top:8px">© 2026 MOOCHI · Brno, Czechia</p></footer>
-<div class="cartdrawer" id="cartDrawer" aria-hidden="true"><div class="scrim" id="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="drawerhead"><div><span class="eyebrow">Your treats</span><h2 style="font-size:2rem">Shopping cart</h2></div><button class="closex" id="closeCart" aria-label="Close cart">×</button></div><div id="cartItems" class="cartitems"></div><div class="carttotal"><span>Estimated total</span><strong id="cartTotal">0 Kč</strong></div><div class="checkout"><h3>Delivery or pickup details</h3><div class="field"><label for="customerName">Full name *</label><input id="customerName" autocomplete="name" placeholder="Your name"></div><div class="checkoutgrid"><div class="field"><label for="customerEmail">Email *</label><input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="customerPhone">Phone *</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …"></div></div><div class="field"><label for="fulfilment">How would you like your order? *</label><select id="fulfilment"><option value="pickup">Pickup in Brno</option><option value="delivery">Delivery in Brno</option></select></div><div class="field" id="addressField" hidden><label for="address">Delivery address *</label><input id="address" autocomplete="street-address" placeholder="Street, number, postcode"></div><div class="checkoutgrid"><div class="field"><label for="orderDate">Preferred date *</label><input id="orderDate" type="date"></div><div class="field"><label for="orderTime">Preferred time</label><select id="orderTime"><option value="">We will confirm</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:00</option></select></div></div><div class="field"><label for="orderNotes">Order notes (optional)</label><textarea id="orderNotes" placeholder="Allergies, gift note or anything we should know"></textarea></div><div class="statusnote"><p class="notice">Thank you for ordering from MOOCHI! ♡ We'll be in touch shortly to confirm your order and share the payment details. We can't wait to bake something special for you!</p></div><button class="btn" style="width:100%;margin-top:15px" id="sendOrder" disabled>Send My Order</button><p class="notice">Storefront preview: Thank you for ordering from MOOCHI! ♡ We'll be in touch shortly to confirm your order and share the payment details. We can't wait to bake something special for you!</p></div></aside></div>
-<div class="toast" id="toast" role="status"></div>
+<div class="statusnote">
+  Your estimated total will be shown before you submit your order. No payment is taken at checkout.
+</div>
+
+<button class="btn" style="width:100%;margin-top:15px" id="sendOrder" disabled>
+  Send My Order
+</button>
+
+<p class="notice">
+  Thank you for ordering from MOOCHI! ♡ We'll be in touch shortly to confirm your order and share the payment details. We can't wait to bake something special for you!
+</p><div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
 const products=[
