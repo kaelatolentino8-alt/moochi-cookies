@@ -405,7 +405,7 @@ $('sendOrder').addEventListener('click', async () => {
       throw new Error(result.error || result.message || 'Unable to submit your order.');
     }
 
-    const orderTotal = cart.reduce(
+    const confirmationOrderTotal = cart.reduce(
   (sum, item) => sum + item.price * item.qty, 0
 );
 
@@ -415,7 +415,7 @@ const orderTotal = cart.reduce(
 
 const confirmationData = {
   orderId: result.order_id || result.orderId || '—',
-  total: result.total_amount ?? result.total ?? orderTotal,
+ total: result.total_amount ?? result.total ?? confirmationOrderTotal,
   createdAt: result.created_at || new Date().toISOString()
 };
 sessionStorage.setItem(
