@@ -103,8 +103,62 @@ const cakeBase=()=>Number($('cakeSize').value)==4?390:890;
 const addonLabels={sprinkles:'Sprinkles',candle:'Candle',packaging:'Individual packaging',ribbon:'Gift ribbon',extraDedication:'Extra dedication'};
 function cakeEstimate(){let total=cakeBase()+Number(($('icing').value.match(/\+(\d+)/)||[])[1]||0);document.querySelectorAll('[data-addon]:checked').forEach(x=>total+=Number(x.value));if(document.querySelector('[data-addon="extraDedication"]').checked){const n=$('extraMessage').value.trim().length;total+=Math.max(0,n-10)*5}$('cakeTotal').textContent=money(total);return total}
 ['cakeSize','icing','extraMessage'].forEach(id=>$(id).addEventListener(id==='extraMessage'?'input':'change',cakeEstimate));document.querySelectorAll('[data-addon]').forEach(x=>x.addEventListener('change',cakeEstimate));
-$('addCake').addEventListener('click',()=>{const msg=$('cakeMessage').value.trim();if(msg&&!/^[A-Za-z0-9 ]{1,8}$/.test(msg)){toast('Please keep the short message to 8 letters or numbers.');return}const extra=$('extraMessage').value.trim();const selected=Array.from(document.querySelectorAll('[data-addon]:checked')).map(x=>addonLabels[x.dataset.addon]+' (+'+x.value+' Kč)');const details=['Size: '+$('cakeSize').value+' inch','Flavour: '+$('cakeFlavour').value,'Icing: '+$('icing').value,'Icing design: '+($('icingColor').value.trim()||'Not specified'),'Short message: '+(msg||'None'),'Additional dedication: '+(extra||'None'),'Sprinkles style: '+$('sprinkleStyle').value,'Add-ons: '+(selected.join(', ')||'None'),'Notes: '+($('cakeNotes').value.trim()||'None')].join(' | ');const total=cakeEstimate();cart.push({key:'cake-'+Date.now(),id:'personalised-cake',name:$('cakeSize').value+'″ Personalised Cookie Cake',detail:details,price:total,qty:1});renderCart();renderIndividualPicks();toast('Your personalised cake was added ♡');openCart()});
-// Submit customer order to Supabase
+
+$('addCake').addEventListener('click',()=>{
+  const msg=$('cakeMessage').value.trim();
+
+  if(msg&&!/^[A-Za-z0-9 ]{1,8}$/.test(msg)){
+    toast('Please keep the short message to 8 letters or numbers.');
+    return;
+  }
+
+  const extra=$('extraMessage').value.trim();
+
+  const selected=Array.from(
+    document.querySelectorAll('[data-addon]:checked')
+  ).map(x=>addonLabels[x.dataset.addon]+' (+'+x.value+' Kč)');
+
+  const details=[
+    'Size: '+$('cakeSize').value+' inch',
+    'Flavour: '+$('cakeFlavour').value,
+    'Icing: '+$('icing').value,
+    'Icing design: '+($('icingColor').value.trim()||'Not specified'),
+    'Short message: '+(msg||'None'),
+    'Additional dedication: '+(extra||'None'),
+    'Sprinkles style: '+$('sprinkleStyle').value,
+    'Add-ons: '+(selected.join(', ')||'None'),
+    'Notes: '+($('cakeNotes').value.trim()||'None')
+  ].join(' | ');
+
+  const icingValue=$('icing').value;
+  const cakeOptions={
+    size:Number($('cakeSize').value),
+    icing:icingValue.startsWith('Basic icing')?'basic':
+      icingValue.startsWith('Custom icing')?'custom':'none',
+    addOns:Array.from(
+      document.querySelectorAll('[data-addon]:checked')
+    ).map(x=>x.dataset.addon),
+    extraDedicationText:extra
+  };
+
+  const total=cakeEstimate();
+
+  cart.push({
+    key:'cake-'+Date.now(),
+    id:'personalised-cake',
+    name:$('cakeSize').value+'″ Personalised Cookie Cake',
+    detail:details,
+    cakeOptions:cakeOptions,
+    price:total,
+    qty:1
+  });
+
+  renderCart();
+  renderIndividualPicks();
+  toast('Your personalised cake was added ♡');
+  openCart();
+});
+  // Submit customer order to Supabase
 $('sendOrder').addEventListener('click', async () => {
   if (!cart.length) {
     toast('Your cart is empty.');
