@@ -525,45 +525,7 @@ function showConfirmation(data) {
   updateCountdown();
   window.moochiCountdown = setInterval(updateCountdown, 1000);
 }
-  const page = $('confirmationPage');
-  if (!page) return;
 
-  closeCart();
-
-$('confirmationOrderId').textContent =
-  data.orderReference || '—';
-
-  document.querySelector('.nav').style.display = 'none';
-  $('home').style.display = 'none';
-  document.querySelector('footer').style.display = 'none';
-
-  page.classList.add('visible');
-
-  const createdAt = Date.parse(data.createdAt);
-  const deadline = createdAt + 30 * 60 * 1000;
-  const countdown = $('confirmationCountdown');
-  const message = $('confirmationTimerMessage');
-
-  if (window.moochiCountdown) clearInterval(window.moochiCountdown);
-
-  function updateCountdown() {
-    const remaining = Math.max(0, deadline - Date.now());
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    countdown.textContent =
-      `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-    if (remaining <= 0) {
-      message.textContent =
-        'Your 30-minute payment reminder has ended. Please contact MOOCHI if you need assistance.';
-      clearInterval(window.moochiCountdown);
-    }
-  }
-
-  updateCountdown();
-  window.moochiCountdown = setInterval(updateCountdown, 1000);
-}
 
 $('confirmationBack').addEventListener('click', () => {
   sessionStorage.removeItem('moochiConfirmation');
