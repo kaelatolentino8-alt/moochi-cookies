@@ -451,7 +451,7 @@ $('sendOrder').addEventListener('click', async () => {
 );
 const confirmationData = {
   orderReference: result.order_reference,
-  total: result.total_amount ?? result.total ?? confirmationOrderTotal,
+  total: confirmationOrderTotal,
   createdAt: result.created_at || new Date().toISOString()
 };
 sessionStorage.setItem(
