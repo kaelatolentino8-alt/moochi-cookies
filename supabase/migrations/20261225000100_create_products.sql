@@ -35,28 +35,22 @@ where product_key is null
 -- Match existing catalogue rows to the same stable keys used by the storefront.
 -- Unknown legacy rows receive a unique fallback key and are preserved.
 update public.products
-set product_key = case lower(trim(name))
-  when 'classic chocolate chip' then 'classic'
-  when 'almond croissant' then 'almond'
-  when 'brown butter toffee nuts' then 'toffee'
-  when 'dark double chocolate' then 'darkdouble'
-  when 'blueberry muffin' then 'blueberry'
-  when 'peanut butter & jam' then 'pbj'
-  when 'peanut butter and jam' then 'pbj'
-  when 'banana brûlée' then 'banana'
-  when 'biscoff brownie batter' then 'biscoffbrownie'
-  when 'classic fudgy brownie' then 'fudgybrownie'
-  when 'classic blondie' then 'blondie'
-  when '4″ cookie cake' then 'bentocake'
-  when '4-inch cookie cake' then 'bentocake'
-  when '8″ cookie cake' then 'bigcake'
-  when '8-inch cookie cake' then 'bigcake'
-  when 'build your own 4-cookie box' then 'buildyourown4'
-  when 'build your own four-cookie box' then 'buildyourown4'
-  when 'build your own 6-cookie box' then 'buildyourown6'
-  when 'build your own six-cookie box' then 'buildyourown6'
-  when 'build your own 9-cookie box' then 'buildyourown9'
-  when 'build your own nine-cookie box' then 'buildyourown9'
+set product_key = case
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'classicchocolatechip' then 'classic'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'almondcroissant' then 'almond'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'brownbuttertoffeenuts' then 'toffee'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'darkdoublechocolate' then 'darkdouble'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'blueberrymuffin' then 'blueberry'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('peanutbutterjam','peanutbutterandjam') then 'pbj'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'bananabrulee' then 'banana'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'biscoffbrowniebatter' then 'biscoffbrownie'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'classicfudgybrownie' then 'fudgybrownie'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'classicblondie' then 'blondie'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('4cookiecake','4inchcookiecake') then 'bentocake'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('8cookiecake','8inchcookiecake') then 'bigcake'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('buildyourown4cookiebox','buildyourownfourcookiebox') then 'buildyourown4'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('buildyourown6cookiebox','buildyourownsixcookiebox') then 'buildyourown6'
+  when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') in ('buildyourown9cookiebox','buildyourownninecookiebox') then 'buildyourown9'
   else coalesce(nullif(trim(both '-' from regexp_replace(lower(name), '[^a-z0-9]+', '-', 'g')), ''), 'product') || '-' || left(id::text, 8)
 end
 where product_key is null;
