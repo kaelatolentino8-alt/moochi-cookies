@@ -573,32 +573,7 @@ $('confirmationBack').addEventListener('click', () => {
 
   history.replaceState({}, '', window.location.pathname);
 });
-  const fulfilment = document.getElementById('fulfilment');
-const addressField = document.getElementById('addressField');
-const addressInput = document.getElementById('address');
-const pickupTimeField = document.getElementById('pickupTimeField');
-const orderTime = document.getElementById('orderTime');
-const orderDateLabel = document.getElementById('orderDateLabel');
 
-function updateFulfilmentFields() {
-  const isPickup = fulfilment.value === 'pickup';
-
-  addressField.hidden = isPickup;
-  addressInput.required = !isPickup;
-
-  pickupTimeField.hidden = !isPickup;
-  orderTime.required = isPickup;
-
-  if (!isPickup) {
-    orderTime.value = '';
-    orderDateLabel.textContent = 'Preferred delivery date *';
-  } else {
-    orderDateLabel.textContent = 'Preferred pickup date *';
-  }
-}
-
-fulfilment.addEventListener('change', updateFulfilmentFields);
-updateFulfilmentFields();
 
 renderProducts();
 renderFlavours();
