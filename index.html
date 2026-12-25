@@ -872,6 +872,12 @@ if (!address || deliveryFee === null || deliveryArea !== 'Brno') {
     customer_notes: $('orderNotes').value.trim() || null,
 
     items: cart.map(item => ({
+      product_key: item.id === 'personalised-cake'
+        ? (item.name.startsWith('4') ? 'bentocake' : 'bigcake')
+        : String(item.id).startsWith('box')
+          ? 'buildyourown' + String(item.id).slice(3)
+          : item.id,
+
       name: item.id === 'personalised-cake'
         ? (item.name.startsWith('4')
             ? '4″ Cookie Cake'
