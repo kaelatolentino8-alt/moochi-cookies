@@ -32,14 +32,44 @@ where product_key is null
    or online_price = 0
    or offline_price = 0;
 
--- Give existing rows a stable URL/code slug. UUID suffixes prevent collisions.
+-- Match existing catalogue rows to the same stable keys used by the storefront.
+-- Unknown legacy rows receive a unique fallback key and are preserved.
 update public.products
-set product_key =
-  coalesce(
-    nullif(trim(both '-' from regexp_replace(lower(name), '[^a-z0-9]+', '-', 'g')), ''),
-    'product'
-  ) || '-' || left(id::text, 8)
+set product_key = case lower(trim(name))
+  when 'classic chocolate chip' then 'classic'
+  when 'almond croissant' then 'almond'
+  when 'brown butter toffee nuts' then 'toffee'
+  when 'dark double chocolate' then 'darkdouble'
+  when 'blueberry muffin' then 'blueberry'
+  when 'peanut butter & jam' then 'pbj'
+  when 'peanut butter and jam' then 'pbj'
+  when 'banana brûlée' then 'banana'
+  when 'biscoff brownie batter' then 'biscoffbrownie'
+  when 'classic fudgy brownie' then 'fudgybrownie'
+  when 'classic blondie' then 'blondie'
+  when '4″ cookie cake' then 'bentocake'
+  when '4-inch cookie cake' then 'bentocake'
+  when '8″ cookie cake' then 'bigcake'
+  when '8-inch cookie cake' then 'bigcake'
+  when 'build your own 4-cookie box' then 'buildyourown4'
+  when 'build your own four-cookie box' then 'buildyourown4'
+  when 'build your own 6-cookie box' then 'buildyourown6'
+  when 'build your own six-cookie box' then 'buildyourown6'
+  when 'build your own 9-cookie box' then 'buildyourown9'
+  when 'build your own nine-cookie box' then 'buildyourown9'
+  else coalesce(nullif(trim(both '-' from regexp_replace(lower(name), '[^a-z0-9]+', '-', 'g')), ''), 'product') || '-' || left(id::text, 8)
+end
 where product_key is null;
+
+-- Correct the category for existing catalogue items without changing their IDs or prices.
+update public.products
+set category = case
+  when product_key in ('biscoffbrownie','fudgybrownie','blondie') then 'brownies'
+  when product_key in ('bentocake','bigcake') then 'cakes'
+  when product_key in ('buildyourown4','buildyourown6','buildyourown9') then 'boxes'
+  else 'cookies'
+end
+where product_key in ('classic','almond','toffee','darkdouble','blueberry','pbj','banana','biscoffbrownie','fudgybrownie','blondie','bentocake','bigcake','buildyourown4','buildyourown6','buildyourown9');
 
 alter table public.products alter column product_key set not null;
 create unique index if not exists products_product_key_uidx on public.products(product_key);
@@ -61,17 +91,20 @@ insert into public.products
 (id, product_key, name, price, is_active, category, kind, description, online_price, offline_price, visual, tone, availability, is_box_flavour, box_note, box_color, sort_order)
 values
 (gen_random_uuid(),'classic','Classic Chocolate Chip',75,true,'cookies','Signature cookie','Golden edges, a soft centre and generous chocolate chips.',75,75,'cookie','cream','available',true,'Golden, gooey & chocolatey','#dca66c',1),
-(gen_random_uuid(),'darkdouble','Dark Double Chocolate',85,false,'cookies','Signature cookie','A deeply chocolatey cookie for serious cocoa cravings.',85,85,'cookie','pink','hidden',false,'','#dca66c',2),
-(gen_random_uuid(),'blueberry','Blueberry Muffin',85,false,'cookies','Signature cookie','A soft, bakery-inspired cookie with blueberry sweetness.',85,85,'cookie','mint','hidden',false,'','#dca66c',3),
-(gen_random_uuid(),'pbj','Peanut Butter & Jam',85,false,'cookies','Signature cookie','A sweet-and-salty favourite with a fruity centre.',85,85,'cookie','butter','hidden',false,'','#dca66c',4),
-(gen_random_uuid(),'toffee','Brown Butter Toffee Nuts',90,true,'cookies','Signature cookie','Nutty brown-butter notes with sweet toffee crunch.',90,90,'toffee','mint','available',true,'Nutty, buttery & crunchy','#bd8351',5),
-(gen_random_uuid(),'almond','Almond Croissant',85,true,'cookies','Signature cookie','Buttery almond flavour with a croissant-inspired finish.',85,85,'almond','pink','available',true,'Buttery almond goodness','#dfb478',6),
+(gen_random_uuid(),'almond','Almond Croissant',85,true,'cookies','Signature cookie','Buttery almond flavour with a croissant-inspired finish.',85,85,'almond','pink','available',true,'Buttery almond goodness','#dfb478',2),
+(gen_random_uuid(),'toffee','Brown Butter Toffee Nuts',90,true,'cookies','Signature cookie','Nutty brown-butter notes with sweet toffee crunch.',90,90,'toffee','mint','available',true,'Nutty, buttery & crunchy','#bd8351',3),
+(gen_random_uuid(),'darkdouble','Dark Double Chocolate',85,false,'cookies','Signature cookie','A deeply chocolatey cookie for serious cocoa cravings.',85,85,'cookie','pink','hidden',false,'','#dca66c',4),
+(gen_random_uuid(),'blueberry','Blueberry Muffin',85,false,'cookies','Signature cookie','A soft, bakery-inspired cookie with blueberry sweetness.',85,85,'cookie','mint','hidden',false,'','#dca66c',5),
+(gen_random_uuid(),'pbj','Peanut Butter & Jam',85,false,'cookies','Signature cookie','A sweet-and-salty favourite with a fruity centre.',85,85,'cookie','butter','hidden',false,'','#dca66c',6),
 (gen_random_uuid(),'banana','Banana Brûlée',85,false,'cookies','Signature cookie','Banana sweetness with a brûléed, caramelised finish.',85,85,'cookie','butter','hidden',false,'','#dca66c',7),
 (gen_random_uuid(),'biscoffbrownie','Biscoff Brownie Batter',85,true,'brownies','Brownie','Rich chocolate brownie with a Biscoff-inspired swirl.',85,85,'brownie','pink','available',false,'','#dca66c',8),
 (gen_random_uuid(),'fudgybrownie','Classic Fudgy Brownie',80,true,'brownies','Brownie','Deep chocolate flavour with a dense, fudgy middle.',80,80,'brownie','cream','available',false,'','#dca66c',9),
 (gen_random_uuid(),'blondie','Classic Blondie',80,true,'brownies','Blondie','A buttery, golden bake with a soft chewy centre.',80,80,'blondie','butter','available',false,'','#dca66c',10),
 (gen_random_uuid(),'bentocake','4″ Cookie Cake',390,true,'cakes','Cookie cake','A mini celebration cake. Personalisation and add-ons available below.',390,390,'cake','pink','available',false,'','#dca66c',11),
-(gen_random_uuid(),'bigcake','8″ Cookie Cake',890,true,'cakes','Cookie cake','A bigger cookie cake for sharing and celebrating.',890,890,'cake','mint','available',false,'','#dca66c',12)
+(gen_random_uuid(),'bigcake','8″ Cookie Cake',890,true,'cakes','Cookie cake','A bigger cookie cake for sharing and celebrating.',890,890,'cake','mint','available',false,'','#dca66c',12),
+(gen_random_uuid(),'buildyourown4','Build Your Own 4-Cookie Box',260,true,'boxes','Cookie box','Build your own box with four cookies.',260,260,'box','cream','available',false,'','#dca66c',13),
+(gen_random_uuid(),'buildyourown6','Build Your Own 6-Cookie Box',380,true,'boxes','Cookie box','Build your own box with six cookies.',380,380,'box','cream','available',false,'','#dca66c',14),
+(gen_random_uuid(),'buildyourown9','Build Your Own 9-Cookie Box',540,true,'boxes','Cookie box','Build your own box with nine cookies.',540,540,'box','cream','available',false,'','#dca66c',15)
 on conflict (product_key) do nothing;
 
 -- Public storefront images; only the authenticated MOOCHI admin may upload/change files.
