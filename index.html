@@ -111,58 +111,68 @@
 
 }
 
-/* MOOCHI pastel refresh — retain the existing logo, type and layout */
+/* MOOCHI refreshed palette — richer colour, original dark wordmark */
 :root{
- --bg:#fff8f4;--paper:#fffdf9;--ink:#6b4c55;--muted:#92757c;
- --pink:#cf6f91;--pink2:#f7dce6;--butter:#f7e8c8;--mint:#e2e8cf;
- --line:#eed9df;--brown:#d9b6a1;--shadow:0 12px 35px #8a536b14;
+ --bg:#fff3e8;--paper:#fffaf2;--ink:#543a34;--muted:#765d56;
+ --pink:#dc527d;--pink2:#f6c3d3;--butter:#f4d887;--mint:#cbd9a7;
+ --line:#e9c7bd;--brown:#c58b61;--shadow:0 12px 35px #6843341c;
 }
 body{background:var(--bg);color:var(--ink)}
-.nav{background:#fff4f0ed;border-bottom-color:#eed9dfb8}
-.navlinks a:hover{color:#bd5d81}
-.btn{background:#cf6f91;box-shadow:0 4px 0 #ad5274}
-.btn:hover{box-shadow:0 6px 0 #ad5274}
-.btn.secondary{background:#f7dce6;color:#754d5c;border-color:#eccbd7;box-shadow:0 4px 0 #e8c1d0}
-.cartbtn{background:#f1cbd9;color:#754d5c}
+.nav{background:#fff3e8f2;border-bottom-color:#e9c7bd}
+.logo{font-size:clamp(3rem,4.4vw,3.45rem);color:#543a34!important;letter-spacing:-.06em}
+.logo span{color:#543a34!important;display:inline-block;font-size:.48em;line-height:1;position:relative;top:-.58em;margin-left:.035em;letter-spacing:0}
+.navlinks a:hover{color:#c83e6b}
+.btn{background:#dc527d;box-shadow:0 4px 0 #b93661}
+.btn:hover{box-shadow:0 6px 0 #b93661}
+.btn.secondary{background:#f6c3d3;color:#543a34;border-color:#e9a9be;box-shadow:0 4px 0 #df9bb2}
+.cartbtn{background:#f4d887;color:#543a34}
 .hero{position:relative}
-.hero-tagline{font:600 clamp(1.25rem,2.4vw,1.65rem)/1.25 var(--display);color:#bd5d81;margin:13px 0 0!important}
-.heroBlob{background:#f7dce6}
-.sticker{background:#fff2d9;color:#79566a}
-.ribbon{background:#cf6f91}
-section#shop{background:#fff8ef}
-section#boxes{background:#e8edda}
-section#custom{background:#fff4e2}
-section#story{background:#f9e4eb}
-.product{background:#fffdf9;border-color:#eed9df}
-.productvisual{background:#f8e9c9}
-.productvisual.pink{background:#f7dce6}
-.productvisual.mint{background:#e2e8cf}
-.productvisual.cream{background:#f2dfd0}
-.tab{background:#fffaf7;border-color:#eed9df}
-.tab.active{background:#bd6b86;color:#fff;border-color:#bd6b86}
-.panel{background:#fffaf7}
-.customband{background:#f7e8c8}
-.about{background:#f7dce6}
-.aboutshape{border-color:#d6a06c}
-.chips span{background:#fff7ef}
-.flavour{background:#fffaf5}
-.flavour button{background:#f3d2df;color:#754d5c}
-.sizebtn.active{background:#cf6f91;border-color:#cf6f91}
-.progress i{background:#cf6f91}
-.boxpreview{background:#d9b6a1;box-shadow:0 8px 0 #c59c85}
-.boxslots{background:#a77c78}
-footer{background:#e8d2c2;color:#745b58}
-footer .logo{color:#745b58}
-footer .btn{background:#bd6b86;box-shadow:0 4px 0 #99506a}
-.confirmation-page{background:#f7dce6}
-.confirmation-card{background:#fffaf5}
-.payment-warm-note{background:#fce8ee;border-color:#f0cbd8}
-@media(max-width:850px){.navlinks{display:none}}
+.hero-tagline{font:600 clamp(1.25rem,2.4vw,1.65rem)/1.25 var(--display);color:#c83e6b;margin:13px 0 0!important}
+.heroBlob{background:#f6c3d3}
+.sticker{background:#f4d887;color:#543a34}
+.ribbon{background:#cf3f70}
+section#shop{background:#fff2e4}
+section#boxes{background:#dce6c2}
+section#custom{background:#f8e3b2}
+section#story{background:#f5d4df}
+.product{background:#fffaf2;border-color:#e9c7bd}
+.productvisual{background:#f4d887}
+.productvisual.pink{background:#f6c3d3}
+.productvisual.mint{background:#cbd9a7}
+.productvisual.cream{background:#efc9a7}
+.tab{background:#fff8ed;border-color:#e9c7bd}
+.tab.active{background:#c83e6b;color:#fff;border-color:#c83e6b}
+.panel{background:#fff8ed}
+.customband{background:#f4d887}
+.customband p{color:#654a3e}
+.about{background:#f6c3d3}
+.aboutshape{border-color:#c58b61}
+.chips span{background:#fff3e8}
+.flavour{background:#fff8ed}
+.flavour button{background:#f6c3d3;color:#543a34}
+.sizebtn.active{background:#dc527d;border-color:#dc527d}
+.progress i{background:#dc527d}
+.boxpreview{background:#c58b61;box-shadow:0 8px 0 #a96f4d}
+.boxslots{background:#795044}
+footer{background:#d9b18f;color:#543a34}
+footer .logo{color:#543a34!important}
+footer .btn{background:#c83e6b;box-shadow:0 4px 0 #a52e56}
+.confirmation-page{background:#f6c3d3}
+.confirmation-card{background:#fff8ed}
+.payment-warm-note{background:#f8dce5;border-color:#e9a9be}
+.mobile-contact{display:none}
+@media(max-width:850px){
+ .navlinks{display:none}
+ .navin{gap:12px}
+ .logo{font-size:2.7rem}
+ .mobile-contact{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#dc527d;color:#fff;border-radius:999px;padding:8px 13px;font:600 .9rem var(--display);box-shadow:0 3px 0 #b93661}
+}
+@media(max-width:560px){.logo{font-size:2.35rem}.mobile-contact{font-size:.82rem;padding:7px 10px}}
 
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin"><a class="logo" href="#home">moochi<span>♡</span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#boxes">Cookie boxes</a><a href="#story">Our story</a><a href="#custom">Custom cakes</a><a href="#contact">Contact us</a></nav><button class="cartbtn" id="openCart">🛍 Cart <span id="cartCount">0</span></button></div></header>
+<header class="nav"><div class="wrap navin"><a class="logo" href="#home">moochi<span>♡</span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#boxes">Cookie boxes</a><a href="#story">Our story</a><a href="#custom">Custom cakes</a><a href="mailto:hello@moochi.cz">Contact us</a></nav><a class="mobile-contact" href="mailto:hello@moochi.cz">Contact us</a><button class="cartbtn" id="openCart">🛍 Cart <span id="cartCount">0</span></button></div></header>
 <main id="home">
 <div class="wrap hero"><div><span class="eyebrow">Freshly baked in Brno</span><h1>Big cookies.<br><em>Bigger cravings.</em></h1><p class="hero-tagline">Good days start with good cookies.</p><p>From the first bite to the last crumb, MOOCHI is all about cookies that make you pause, smile, and reach for another. Discover much-loved classics and playful flavour combinations, freshly baked in Brno.</p><a class="btn" href="#shop">Explore the treats ↓</a></div><div class="heroart" aria-label="Illustration of a chocolate chip cookie"><div class="heroBlob"></div><div class="cookieArt"></div><div class="sticker">baked with love ♡</div></div></div>
 <div class="wrap"><div class="ribbon"><div class="ribbontrack">♡ Fresh from our oven　·　Baking days: Wednesday, Friday, Saturday & Sunday　·　Order online anytime　·　Made with love in Brno　·　MOOCHI ♡　·　Fresh from our oven　·　Baking days: Wednesday, Friday, Saturday & Sunday　·　Order online anytime　·　</div></div></div>
