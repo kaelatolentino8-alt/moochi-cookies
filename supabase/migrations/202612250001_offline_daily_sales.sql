@@ -5,9 +5,12 @@ create table if not exists public.offline_daily_sales (
   sales_date date not null,
   product_id text not null,
   product_name text not null,
-  quantity_produced integer not null default 0 check (quantity_produced >= 0),
-  quantity_sold integer not null default 0 check (quantity_sold >= 0),
-  unit_price numeric(10,2) not null default 0 check (unit_price >= 0),
+  quantity_produced integer not null default 0
+    check (quantity_produced >= 0),
+  quantity_sold integer not null default 0
+    check (quantity_sold >= 0),
+  unit_price numeric(10,2) not null default 0
+    check (unit_price >= 0),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint offline_daily_sales_sold_not_over_produced
@@ -28,10 +31,12 @@ grant usage, select
 
 drop policy if exists "Authenticated admins can manage offline daily sales"
   on public.offline_daily_sales;
+drop policy if exists "MOOCHI admin manages offline sales"
+  on public.offline_daily_sales;
 
-create policy "Authenticated admins can manage offline daily sales"
+create policy "MOOCHI admin manages offline sales"
   on public.offline_daily_sales
   for all
   to authenticated
-  using (auth.role() = 'authenticated')
-  with check (auth.role() = 'authenticated');
+  using ((auth.jwt() ->> 'email') = 'hello@moochi.cz')
+  with check ((auth.jwt() ->> 'email') = 'hello@moochi.cz');
