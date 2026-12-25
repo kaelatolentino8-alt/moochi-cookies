@@ -410,7 +410,7 @@
           <label>Online price (CZK)<input id="productOnlinePrice" type="number" min="0" step="0.01" required></label>
           <label>Offline price (CZK)<input id="productOfflinePrice" type="number" min="0" step="0.01" required></label>
           <label>Availability<select id="productAvailability"><option value="available">Available</option><option value="sold_out">Sold out</option><option value="hidden">Hidden</option></select></label>
-          <label>Photo URL<input id="productImage" type="url" placeholder="https://..."></label>
+          <label>Product photo<input id="productImageFile" type="file" accept="image/*"><small class="muted">Upload a JPG, PNG or WebP photo. You can also paste a public image URL below.</small><input id="productImage" type="url" placeholder="https://..."></label>
           <label>Visual style<select id="productVisual"><option>cookie</option><option>almond</option><option>toffee</option><option>brownie</option><option>blondie</option><option>cake</option></select></label>
           <label>Card tone<select id="productTone"><option>cream</option><option>pink</option><option>mint</option><option>butter</option></select></label>
           <label>Display order<input id="productSort" type="number" step="1" value="0"></label>
@@ -821,7 +821,7 @@
     const {data,error}=await client.from("products").select("*").order("sort_order").order("name");
     if(error){showMessage("Could not load products. Run the products SQL migration first. "+error.message,true);return;}
     managedProducts=(data||[]).map(productDefaults);
-    offlineProducts=managedProducts.filter(p=>p.availability!=="hidden").map(p=>({id:p.id,name:p.name,price:Number(p.offline_price),availability:p.availability}));
+    offlineProducts=managedProducts.filter(p=>p.availability==="available").map(p=>({id:p.id,name:p.name,price:Number(p.offline_price),availability:p.availability}));
     renderManagedProducts();
     if(document.getElementById("offlineRows").children.length) await loadOfflineSales();
   }
@@ -839,7 +839,7 @@
     document.getElementById("productName").value=p.name;document.getElementById("productCategory").value=p.category;
     document.getElementById("productKind").value=p.kind;document.getElementById("productOnlinePrice").value=p.online_price;
     document.getElementById("productOfflinePrice").value=p.offline_price;document.getElementById("productAvailability").value=p.availability;
-    document.getElementById("productImage").value=p.image_url;document.getElementById("productVisual").value=p.visual;
+    document.getElementById("productImage").value=p.image_url;document.getElementById("productImageFile").value="";document.getElementById("productVisual").value=p.visual;
     document.getElementById("productTone").value=p.tone;document.getElementById("productSort").value=p.sort_order;
     document.getElementById("productBoxFlavour").checked=p.is_box_flavour;document.getElementById("productBoxNote").value=p.box_note;
     document.getElementById("productBoxColor").value=p.box_color;document.getElementById("productDescription").value=p.description;
@@ -856,6 +856,15 @@
     const existing=managedProducts.find(p=>p.id===id);
     const payload={id,name:document.getElementById("productName").value.trim(),category:document.getElementById("productCategory").value,kind:document.getElementById("productKind").value.trim(),description:document.getElementById("productDescription").value.trim(),online_price:Number(document.getElementById("productOnlinePrice").value),offline_price:Number(document.getElementById("productOfflinePrice").value),availability:document.getElementById("productAvailability").value,image_url:document.getElementById("productImage").value.trim()||null,visual:document.getElementById("productVisual").value,tone:document.getElementById("productTone").value,sort_order:Number(document.getElementById("productSort").value||0),is_box_flavour:document.getElementById("productBoxFlavour").checked,box_note:document.getElementById("productBoxNote").value.trim(),box_color:document.getElementById("productBoxColor").value};
     const button=document.getElementById("saveProductButton");button.disabled=true;button.textContent="Saving...";
+    const photoFile=document.getElementById("productImageFile").files[0];
+    if(photoFile){
+      if(!photoFile.type.startsWith("image/")||photoFile.size>5*1024*1024){button.disabled=false;button.textContent="Save product";showMessage("Choose an image under 5 MB.",true);return;}
+      const extension=(photoFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+      const filePath=id+"/"+Date.now()+"."+extension;
+      const upload=await client.storage.from("product-images").upload(filePath,photoFile,{upsert:true,contentType:photoFile.type});
+      if(upload.error){button.disabled=false;button.textContent="Save product";showMessage("Photo upload failed: "+upload.error.message,true);return;}
+      payload.image_url=client.storage.from("product-images").getPublicUrl(filePath).data.publicUrl;
+    }
     const result=existing?await client.from("products").update(payload).eq("id",id):await client.from("products").insert(payload);
     button.disabled=false;button.textContent="Save product";
     if(result.error){showMessage("Could not save product: "+result.error.message,true);return;}
