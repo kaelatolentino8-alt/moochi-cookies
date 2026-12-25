@@ -945,7 +945,7 @@
     const startDate = todayISO.call(null) && new Date(since.getTime() - since.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 
     const [ordersResult, offlineResult] = await Promise.all([
-      client.from("orders").select("total_amount,status,payment_status,created_at"),
+      client.from("orders").select("total_amount,status,payment_status,created_at").gte("created_at", since.toISOString()),
       client.from("offline_daily_sales").select("product_id,product_name,quantity_produced,quantity_sold,unit_price,sales_date").gte("sales_date", startDate)
     ]);
 
