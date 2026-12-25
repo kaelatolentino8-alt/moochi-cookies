@@ -377,6 +377,31 @@ $('addCake').addEventListener('click',()=>{
   toast('Your personalised cake was added ♡');
   openCart();
 });
+  // Show the correct fields for pickup or delivery
+function updateFulfilmentFields() {
+  const method = $('fulfilment').value;
+  const isPickup = method === 'pickup';
+
+  $('addressField').hidden = isPickup;
+  $('pickupTimeField').hidden = !isPickup;
+
+  $('address').required = !isPickup;
+  $('orderTime').required = isPickup;
+
+  $('orderDateLabel').textContent = isPickup
+    ? 'Preferred pickup date *'
+    : 'Preferred delivery date *';
+
+  if (!isPickup) {
+    $('orderTime').value = '';
+  }
+}
+
+$('fulfilment').addEventListener('change', updateFulfilmentFields);
+
+// Set the correct fields when checkout first opens
+updateFulfilmentFields();
+  
   // Submit customer order to Supabase
 $('sendOrder').addEventListener('click', async () => {
   if (!cart.length) {
@@ -396,10 +421,17 @@ $('sendOrder').addEventListener('click', async () => {
     return;
   }
 
-  if (!$('customerEmail').checkValidity()) {
-    toast('Please enter a valid email address.');
-    return;
-  }
+if (
+  !name ||
+  !email ||
+  !phone ||
+  !date ||
+  (method === 'delivery' && !address) ||
+  (method === 'pickup' && !$('orderTime').value)
+) {
+  toast('Please complete all required fields.');
+  return;
+}
 
   const chosenDate = new Date(date + 'T12:00:00');
 
@@ -408,24 +440,26 @@ $('sendOrder').addEventListener('click', async () => {
     return;
   }
 
-  const payload = {
-    action: 'checkout',
-    customer_name: name,
-    customer_email: email,
-    customer_phone: phone,
-    fulfillment_method: method,
-    fulfillment_date: date,
-    preferred_time: $('orderTime').value || null,
-    delivery_address: method === 'delivery' ? address : null,
-    customer_notes: $('orderNotes').value.trim() || null,
-    items: cart.map(item => ({
-  name: item.id === 'personalised-cake'
-    ? (item.name.startsWith('4') ? '4″ Cookie Cake' : '8″ Cookie Cake')
-    : item.name,
-  quantity: item.qty,
-  detail: item.detail || null,
-  cake_options: item.cakeOptions || null
-}))
+ const payload = {
+  action: 'checkout',
+  customer_name: name,
+  customer_email: email,
+  customer_phone: phone,
+  fulfillment_method: method,
+  fulfillment_date: date,
+  preferred_time: method === 'pickup'
+    ? ($('orderTime').value || null)
+    : null,
+  delivery_address: method === 'delivery' ? address : null,
+  customer_notes: $('orderNotes').value.trim() || null,
+  items: cart.map(item => ({
+    name: item.id === 'personalised-cake'
+      ? (item.name.startsWith('4') ? '4″ Cookie Cake' : '8″ Cookie Cake')
+      : item.name,
+    quantity: item.qty,
+    detail: item.detail || null,
+    cake_options: item.cakeOptions || null
+  }))
 };
   const button = $('sendOrder');
   button.disabled = true;
