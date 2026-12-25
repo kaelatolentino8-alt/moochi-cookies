@@ -414,8 +414,8 @@ function renderCart(){
   }
 
   $('cartTotal').textContent=money(cart.reduce((n,x)=>n+x.price*x.qty,0));
-  $('sendOrder').disabled=cart.length===0;
-
+  $('continueFulfilment').disabled = cart.length === 0;
+  
   document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
   document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
   document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
@@ -427,11 +427,45 @@ function renderCart(){
 function changeQty(key,d){const x=cart.find(x=>x.key===key);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y!==x);renderCart()}
 function openCart(){$('cartDrawer').classList.add('open');$('cartDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeCart(){$('cartDrawer').classList.remove('open');$('cartDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}$('openCart').onclick=openCart;$('closeCart').onclick=closeCart;$('scrim').onclick=closeCart;
 
-// Only the stated collection days are selectable. Dates are local calendar dates, not UTC timestamps.
-function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const dateInput=$('orderDate');const today=new Date();let min=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);dateInput.min=localISO(min);function allowedDate(d){return [,3,5,0].includes(d.getDay())}dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(!allowedDate(d)){toast('Please choose Wednesday, Friday or Sunday.');dateInput.value=''}}); 
+// Checkout configuration
 const EDGE_FUNCTION_URL = 'https://cfxbnrmbxoppbhjvfkjb.supabase.co/functions/v1/swift-action';
 const SUPABASE_PUBLIC_KEY = 'sb_publishable_2gkRqt8jAc76lPL04yfy6g_2nO7saNI';
+
+// Available collection and delivery days: Wednesday, Friday and Sunday.
+function localISO(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+function allowedDate(d) {
+  return [0, 3, 5].includes(d.getDay());
+}
+
+function setupDateInput(input) {
+  const today = new Date();
+  const tomorrow = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() + 1
+  );
+
+  input.min = localISO(tomorrow);
+
+  input.addEventListener('change', () => {
+    if (!input.value) return;
+
+    const selected = new Date(input.value + 'T12:00:00');
+
+    if (!allowedDate(selected)) {
+      toast('Please choose Wednesday, Friday or Sunday.');
+      input.value = '';
+    }
+  });
+}
+
+setupDateInput($('orderDate'));
+setupDateInput($('orderDateDelivery'));
 
 const cakeBase=()=>Number($('cakeSize').value)==4?390:890;
 const addonLabels={sprinkles:'Sprinkles',candle:'Candle',packaging:'Individual packaging',ribbon:'Gift ribbon',extraDedication:'Extra dedication'};
@@ -492,32 +526,281 @@ $('addCake').addEventListener('click',()=>{
   toast('Your personalised cake was added ♡');
   openCart();
 });
-  // Show the correct fields for pickup or delivery
-function updateFulfilmentFields() {
-  const method = $('fulfilment').value;
+ // =====================================
+// MOOCHI FOUR-PAGE CHECKOUT
+// =====================================
+
+let fulfilmentMethod = null;
+let deliveryFee = null;
+let deliveryArea = null;
+
+const checkoutPages = [
+  'cartPage',
+  'fulfilmentPage',
+  'detailsPage',
+  'reviewPage'
+];
+
+function showCheckoutPage(pageId) {
+  checkoutPages.forEach(id => {
+    $(id).hidden = id !== pageId;
+  });
+}
+
+function cartSubtotal() {
+  return cart.reduce((sum, item) => {
+    return sum + item.price * item.qty;
+  }, 0);
+}
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+// PAGE 1: CART → FULFILMENT
+$('continueFulfilment').addEventListener('click', () => {
+  if (!cart.length) {
+    toast('Your cart is empty.');
+    return;
+  }
+
+  showCheckoutPage('fulfilmentPage');
+});
+
+$('backToCart').addEventListener('click', () => {
+  showCheckoutPage('cartPage');
+});
+
+// PAGE 2: CHOOSE PICKUP OR DELIVERY
+function selectFulfilment(method) {
+  fulfilmentMethod = method;
+
   const isPickup = method === 'pickup';
 
-  $('addressField').hidden = isPickup;
-  $('pickupTimeField').hidden = !isPickup;
+  $('pickupDetails').hidden = !isPickup;
+  $('deliveryDetails').hidden = isPickup;
+
+  $('selectedFulfilmentLabel').textContent = isPickup
+    ? 'Pickup selected · Česká, Brno · Free'
+    : 'Delivery selected · Your delivery fee will be calculated from your postcode.';
 
   $('address').required = !isPickup;
+  $('orderDate').required = isPickup;
   $('orderTime').required = isPickup;
 
-  $('orderDateLabel').textContent = isPickup
-    ? 'Preferred pickup date *'
-    : 'Preferred delivery date *';
+  $('orderDateDelivery').required = !isPickup;
+  $('deliveryTime').required = !isPickup;
 
-  if (!isPickup) {
-    $('orderTime').value = '';
+  if (isPickup) {
+    deliveryFee = 0;
+    deliveryArea = null;
+  } else {
+    updateDeliveryFee();
+  }
+
+  showCheckoutPage('detailsPage');
+}
+
+$('choosePickup').addEventListener('click', () => {
+  selectFulfilment('pickup');
+});
+
+$('chooseDelivery').addEventListener('click', () => {
+  selectFulfilment('delivery');
+});
+
+$('backToFulfilment').addEventListener('click', () => {
+  showCheckoutPage('fulfilmentPage');
+});
+
+// DELIVERY FEE CALCULATION
+// This uses Czech postal codes, not live map geocoding.
+
+const BRNO_POSTCODES = new Set([
+  '60100', '60200', '60300',
+  '61200', '61300', '61400', '61500',
+  '61600', '61700', '61800', '61900',
+  '62000', '62100', '62200', '62300',
+  '62400', '62500', '62700', '62800',
+  '62900', '63000', '63400', '63500',
+  '63600', '63700', '63800', '63900',
+  '64100', '64200', '64300', '64400',
+  '64500', '64700'
+]);
+
+function updateDeliveryFee() {
+  const address = $('address').value.trim();
+
+  if (!address) {
+    deliveryFee = null;
+    deliveryArea = null;
+
+    $('deliveryFeeDisplay').textContent =
+      'Enter your complete delivery address, including its Czech postcode, to calculate the fee.';
+
+    return;
+  }
+
+  const postcodeMatch = address.match(/\b(\d{3})\s?(\d{2})\b/);
+
+  if (!postcodeMatch) {
+    deliveryFee = null;
+    deliveryArea = null;
+
+    $('deliveryFeeDisplay').textContent =
+      'Please include a valid 5-digit Czech postcode, for example 602 00.';
+
+    return;
+  }
+
+  const postcode = postcodeMatch[1] + postcodeMatch[2];
+
+  if (BRNO_POSTCODES.has(postcode)) {
+    deliveryFee = 69;
+    deliveryArea = 'Brno';
+
+    $('deliveryFeeDisplay').textContent =
+      'Delivery within Brno · 69 Kč ♡';
+  } else {
+    deliveryFee = 119;
+    deliveryArea = 'Outside Brno';
+
+    $('deliveryFeeDisplay').textContent =
+      'Delivery outside Brno · 119 Kč';
   }
 }
 
-$('fulfilment').addEventListener('change', updateFulfilmentFields);
+$('address').addEventListener('input', updateDeliveryFee);
 
-// Set the correct fields when checkout first opens
-updateFulfilmentFields();
-  
-  // Submit customer order to Supabase
+// PAGE 3: REVIEW ORDER
+function renderReview() {
+  const subtotal = cartSubtotal();
+  const fee = fulfilmentMethod === 'delivery'
+    ? deliveryFee
+    : 0;
+
+  $('reviewItems').innerHTML = cart.map(item => `
+    <div class="cartline">
+      <div>
+        <strong>${safeText(item.name)}</strong>
+        ${item.detail
+          ? `<small>${safeText(item.detail)}</small>`
+          : ''}
+        <small>Quantity: ${item.qty}</small>
+      </div>
+      <div class="lineprice">
+        ${money(item.price * item.qty)}
+      </div>
+    </div>
+  `).join('');
+
+  $('reviewFulfilment').textContent =
+    fulfilmentMethod === 'pickup'
+      ? 'Fulfilment: Pickup'
+      : 'Fulfilment: Delivery';
+
+  $('reviewAddress').textContent =
+    fulfilmentMethod === 'pickup'
+      ? 'Pickup location: Česká, Brno'
+      : 'Delivery address: ' + $('address').value.trim();
+
+  const date = fulfilmentMethod === 'pickup'
+    ? $('orderDate').value
+    : $('orderDateDelivery').value;
+
+  const time = fulfilmentMethod === 'pickup'
+    ? $('orderTime').value
+    : $('deliveryTime').value;
+
+  $('reviewDate').textContent = 'Preferred date: ' + date;
+  $('reviewTime').textContent = 'Preferred time: ' + time;
+
+  $('reviewSubtotal').textContent = money(subtotal);
+  $('reviewDeliveryFee').textContent = money(fee);
+  $('reviewGrandTotal').textContent = money(subtotal + fee);
+}
+
+$('continueReview').addEventListener('click', () => {
+  const name = $('customerName').value.trim();
+  const email = $('customerEmail').value.trim();
+  const phone = $('customerPhone').value.trim();
+
+  if (!name || !email || !phone) {
+    toast('Please complete your name, email and phone number.');
+    return;
+  }
+
+  if (!$('customerEmail').checkValidity()) {
+    toast('Please enter a valid email address.');
+    return;
+  }
+
+  if (!fulfilmentMethod) {
+    toast('Please choose pickup or delivery.');
+    return;
+  }
+
+  const isPickup = fulfilmentMethod === 'pickup';
+
+  const date = isPickup
+    ? $('orderDate').value
+    : $('orderDateDelivery').value;
+
+  const time = isPickup
+    ? $('orderTime').value
+    : $('deliveryTime').value;
+
+  if (!date || !time) {
+    toast('Please select your preferred date and time.');
+    return;
+  }
+
+  if (isPickup && !$('orderTime').value) {
+    toast('Please select your pickup time.');
+    return;
+  }
+
+  if (!isPickup) {
+    if (!$('address').value.trim()) {
+      toast('Please enter your delivery address.');
+      return;
+    }
+
+    updateDeliveryFee();
+
+    if (deliveryFee === null) {
+      toast('Please enter your complete address and postcode.');
+      return;
+    }
+  }
+
+  const selectedDate = new Date(date + 'T12:00:00');
+
+  if (!allowedDate(selectedDate)) {
+    toast('Please choose Wednesday, Friday or Sunday.');
+    return;
+  }
+
+  renderReview();
+  showCheckoutPage('reviewPage');
+});
+
+$('backToDetails').addEventListener('click', () => {
+  showCheckoutPage('detailsPage');
+});
+
+// CLOSE BUTTONS
+$('closeCart2').addEventListener('click', closeCart);
+$('closeCart3').addEventListener('click', closeCart);
+$('closeCart4').addEventListener('click', closeCart);
+
+// PAGE 4: SUBMIT ORDER
 $('sendOrder').addEventListener('click', async () => {
   if (!cart.length) {
     toast('Your cart is empty.');
@@ -527,55 +810,68 @@ $('sendOrder').addEventListener('click', async () => {
   const name = $('customerName').value.trim();
   const email = $('customerEmail').value.trim();
   const phone = $('customerPhone').value.trim();
-  const method = $('fulfilment').value;
-  const date = $('orderDate').value;
+
+  const isPickup = fulfilmentMethod === 'pickup';
+
+  const date = isPickup
+    ? $('orderDate').value
+    : $('orderDateDelivery').value;
+
+  const preferredTime = isPickup
+    ? $('orderTime').value
+    : $('deliveryTime').value;
+
   const address = $('address').value.trim();
 
-  if (!name || !email || !phone || !date || (method === 'delivery' && !address)) {
-    toast('Please complete all required fields.');
+  if (!name || !email || !phone || !date || !preferredTime) {
+    toast('Please complete all required details.');
+    showCheckoutPage('detailsPage');
     return;
   }
 
-if (
-  !name ||
-  !email ||
-  !phone ||
-  !date ||
-  (method === 'delivery' && !address) ||
-  (method === 'pickup' && !$('orderTime').value)
-) {
-  toast('Please complete all required fields.');
-  return;
-}
+  if (!isPickup) {
+    updateDeliveryFee();
 
-  const chosenDate = new Date(date + 'T12:00:00');
-
-  if (!allowedDate(chosenDate)) {
-    toast('Please choose Monday, Wednesday, Friday or Sunday.');
-    return;
+    if (!address || deliveryFee === null) {
+      toast('Please enter a complete delivery address and postcode.');
+      showCheckoutPage('detailsPage');
+      return;
+    }
   }
 
- const payload = {
-  action: 'checkout',
-  customer_name: name,
-  customer_email: email,
-  customer_phone: phone,
-  fulfillment_method: method,
-  fulfillment_date: date,
-  preferred_time: method === 'pickup'
-    ? ($('orderTime').value || null)
-    : null,
-  delivery_address: method === 'delivery' ? address : null,
-  customer_notes: $('orderNotes').value.trim() || null,
-  items: cart.map(item => ({
-    name: item.id === 'personalised-cake'
-      ? (item.name.startsWith('4') ? '4″ Cookie Cake' : '8″ Cookie Cake')
-      : item.name,
-    quantity: item.qty,
-    detail: item.detail || null,
-    cake_options: item.cakeOptions || null
-  }))
-};
+  const subtotal = cartSubtotal();
+  const finalEstimatedTotal = subtotal +
+    (isPickup ? 0 : deliveryFee);
+
+  const payload = {
+    action: 'checkout',
+    customer_name: name,
+    customer_email: email,
+    customer_phone: phone,
+
+    fulfillment_method: fulfilmentMethod,
+    fulfillment_date: date,
+    preferred_time: preferredTime,
+
+    delivery_address: isPickup ? null : address,
+    delivery_fee: isPickup ? 0 : deliveryFee,
+    delivery_area: isPickup ? null : deliveryArea,
+
+    customer_notes: $('orderNotes').value.trim() || null,
+
+    items: cart.map(item => ({
+      name: item.id === 'personalised-cake'
+        ? (item.name.startsWith('4')
+            ? '4″ Cookie Cake'
+            : '8″ Cookie Cake')
+        : item.name,
+
+      quantity: item.qty,
+      detail: item.detail || null,
+      cake_options: item.cakeOptions || null
+    }))
+  };
+
   const button = $('sendOrder');
   button.disabled = true;
   button.textContent = 'Sending…';
@@ -593,43 +889,52 @@ if (
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || result.message || 'Unable to submit your order.');
+      throw new Error(
+        result.error ||
+        result.message ||
+        'Unable to submit your order.'
+      );
     }
 
-    const confirmationOrderTotal = cart.reduce(
-  (sum, item) => sum + item.price * item.qty, 0
-);
-const confirmationData = {
-  orderReference: result.order_reference,
-  total: confirmationOrderTotal,
-  createdAt: result.created_at || new Date().toISOString()
-};
-sessionStorage.setItem(
-  'moochiConfirmation',
-  JSON.stringify(confirmationData)
-);
+    const confirmationData = {
+      orderReference: result.order_reference,
+      total: Number(result.total_amount ?? finalEstimatedTotal),
+      createdAt: result.created_at || new Date().toISOString()
+    };
 
-cart = [];
-renderCart();
-renderIndividualPicks();
+    sessionStorage.setItem(
+      'moochiConfirmation',
+      JSON.stringify(confirmationData)
+    );
 
-$('customerName').value = '';
-$('customerEmail').value = '';
-$('customerPhone').value = '';
-$('address').value = '';
-$('orderDate').value = '';
-$('orderTime').value = '';
-$('orderNotes').value = '';
+    cart = [];
 
-showConfirmation(confirmationData);
+    renderCart();
+    renderIndividualPicks();
 
-button.textContent = 'Order received ♡';
+    $('customerName').value = '';
+    $('customerEmail').value = '';
+    $('customerPhone').value = '';
+    $('address').value = '';
+    $('orderDate').value = '';
+    $('orderDateDelivery').value = '';
+    $('orderTime').value = '';
+    $('deliveryTime').value = '';
+    $('orderNotes').value = '';
+
+    fulfilmentMethod = null;
+    deliveryFee = null;
+    deliveryArea = null;
+
+    showConfirmation(confirmationData);
 
   } catch (error) {
     console.error('Order submission error:', error);
+
     toast(error.message || 'Something went wrong. Please try again.');
-    button.textContent = 'Send My Order';
-    button.disabled = cart.length === 0;
+
+    button.disabled = false;
+    button.textContent = 'Send My Order ♡';
   }
 });
 function showConfirmation(data) {
