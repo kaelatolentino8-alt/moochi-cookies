@@ -124,112 +124,141 @@
 </main>
 <footer><a class="logo" href="#home">moochi<span>♡</span></a><p>Cookies, brownies, blondies & little celebrations.</p><p style="font-size:.85rem;margin-top:8px">© 2026 MOOCHI · Brno, Czechia</p></footer>
 
+
 <div class="cartdrawer" id="cartDrawer" aria-hidden="true">
   <div class="scrim" id="scrim"></div>
-  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
 
-    <div class="drawerhead">
-      <div>
-        <span class="eyebrow">Your treats</span>
-        <h2 style="font-size:2rem">Shopping cart</h2>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="MOOCHI checkout">
+
+    <!-- PAGE 1: CART -->
+    <div id="cartPage">
+      <div class="drawerhead">
+        <div>
+          <span class="eyebrow">Your treats</span>
+          <h2 style="font-size:2rem">Shopping cart</h2>
+        </div>
+        <button class="closex" id="closeCart" aria-label="Close cart">×</button>
       </div>
-      <button class="closex" id="closeCart" aria-label="Close cart">×</button>
+
+      <div id="cartItems" class="cartitems"></div>
+
+      <div class="carttotal">
+        <span>Subtotal</span>
+        <strong id="cartTotal">0 Kč</strong>
+      </div>
+
+      <button class="btn" id="continueFulfilment" style="width:100%;margin-top:22px" disabled>
+        Continue
+      </button>
     </div>
 
-    <div id="cartItems" class="cartitems"></div>
+    <!-- PAGE 2: FULFILMENT SELECTION -->
+    <div id="fulfilmentPage" hidden>
+      <div class="drawerhead">
+        <div>
+          <span class="eyebrow">Step 2</span>
+          <h2 style="font-size:2rem">How would you like to receive your order?</h2>
+        </div>
+        <button class="closex" id="closeCart2" aria-label="Close cart">×</button>
+      </div>
 
-    <div class="carttotal">
-      <span>Estimated total</span>
-      <strong id="cartTotal">0 Kč</strong>
+      <button type="button" class="btn secondary" id="choosePickup"
+        style="width:100%;padding:22px;margin-top:20px">
+        ♡ Pickup – Free
+        <small style="display:block">Česká, Brno</small>
+      </button>
+
+      <button type="button" class="btn secondary" id="chooseDelivery"
+        style="width:100%;padding:22px;margin-top:15px">
+        ♡ Delivery
+        <small style="display:block">Delivery fee calculated from your address</small>
+      </button>
+
+      <button type="button" class="btn secondary" id="backToCart"
+        style="width:100%;margin-top:25px">
+        ← Back to cart
+      </button>
     </div>
 
-    <div class="checkout">
-<h3>Delivery or pickup details</h3>
+    <!-- PAGE 3: CUSTOMER AND FULFILMENT DETAILS -->
+    <div id="detailsPage" hidden>
+      <div class="drawerhead">
+        <div>
+          <span class="eyebrow">Step 3</span>
+          <h2 style="font-size:2rem">Your details</h2>
+        </div>
+        <button class="closex" id="closeCart3" aria-label="Close cart">×</button>
+      </div>
 
-<div class="field">
-  <label for="customerName">Full name *</label>
-  <input id="customerName" autocomplete="name" placeholder="Your name">
-</div>
+      <p id="selectedFulfilmentLabel" class="notice"></p>
 
-<div class="checkoutgrid">
-  <div class="field">
-    <label for="customerEmail">Email *</label>
-    <input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com">
-  </div>
-  <div class="field">
-    <label for="customerPhone">Phone *</label>
-    <input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …">
-  </div>
-</div>
+      <div class="field">
+        <label for="customerName">Full name *</label>
+        <input id="customerName" autocomplete="name" placeholder="Your name">
+      </div>
 
-<div class="field">
-  <label for="fulfilment">How would you like your order? *</label>
- ```html
-<div class="field">
-  <label for="fulfilment">Choose fulfilment method *</label>
-  <select id="fulfilment">
-    <option value="pickup">Pickup in Brno</option>
-    <option value="delivery">Delivery</option>
-  </select>
-</div>
+      <div class="checkoutgrid">
+        <div class="field">
+          <label for="customerEmail">Email *</label>
+          <input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="customerPhone">Phone *</label>
+          <input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …">
+        </div>
+      </div>
 
-<!-- Pickup location -->
-<div class="field" id="pickupLocationField">
-  <label>Pickup location</label>
-  <input type="text" value="Česká, Brno" readonly>
-  <small>Free pickup</small>
-</div>
+      <!-- PICKUP DETAILS -->
+      <div id="pickupDetails" hidden>
+        <div class="field">
+          <label>Pickup location</label>
+          <input type="text" value="Česká, Brno" readonly>
+          <small>Free pickup ♡</small>
+        </div>
 
-<!-- Delivery address -->
-<div class="field" id="addressField" hidden>
-  <label for="address">Delivery address *</label>
-  <input id="address" autocomplete="street-address"
-    placeholder="Street, number, postcode">
-</div>
+        <div class="field">
+          <label for="orderDate">Preferred pickup date *</label>
+          <input id="orderDate" type="date">
+        </div>
 
-<div class="checkoutgrid">
-  <div class="field">
-    <label for="orderDate" id="orderDateLabel">
-      Preferred pickup date *
-    </label>
-    <input id="orderDate" type="date" required>
-  </div>
-
-  <!-- Pickup time -->
-  <div class="field" id="pickupTimeField">
-    <label for="orderTime">Preferred pickup time *</label>
-    <select id="orderTime" required>
-      <option value="">Choose a time</option>
-      <option value="14:00-15:00">14:00–15:00</option>
-      <option value="15:00-16:00">15:00–16:00</option>
-      <option value="16:00-17:00">16:00–17:00</option>
-      <option value="17:00-18:00">17:00–18:00</option>
-    </select>
-  </div>
-
-  <!-- Delivery time -->
-  <div class="field" id="deliveryTimeField" hidden>
-    <label for="deliveryTime">Preferred delivery time *</label>
-    <select id="deliveryTime">
-      <option value="">Choose a time</option>
-      <option value="14:00-15:00">14:00–15:00</option>
-      <option value="15:00-16:00">15:00–16:00</option>
-      <option value="16:00-17:00">16:00–17:00</option>
-      <option value="17:00-18:00">17:00–18:00</option>
-    </select>
-  </div>
-</div>
-```
-
-  <div class="field" id="pickupTimeField">
-    <label for="orderTime">Preferred pickup time *</label>
-    <select id="orderTime">
-      <option value="">Choose a pickup time</option>
-    <option>14:00–15:00</option>
-    <option>15:00–16:00</option>
-    <option>16:00–17:00</option>
-    <option>17:00–18:00</option>
+        <div class="field">
+          <label for="orderTime">Preferred pickup time *</label>
+          <select id="orderTime">
+            <option value="">Choose a time</option>
+            <option value="14:00-15:00">14:00–15:00</option>
+            <option value="15:00-16:00">15:00–16:00</option>
+            <option value="16:00-17:00">16:00–17:00</option>
+            <option value="17:00-18:00">17:00–18:00</option>
           </select>
+        </div>
+      </div>
+
+      <!-- DELIVERY DETAILS -->
+      <div id="deliveryDetails" hidden>
+        <div class="field">
+          <label for="address">Delivery address *</label>
+          <input id="address" autocomplete="street-address"
+            placeholder="Street, building number, postcode and city">
+        </div>
+
+        <div class="field">
+          <label for="orderDateDelivery">Preferred delivery date *</label>
+          <input id="orderDateDelivery" type="date">
+        </div>
+
+        <div class="field">
+          <label for="deliveryTime">Preferred delivery time *</label>
+          <select id="deliveryTime">
+            <option value="">Choose a time</option>
+            <option value="14:00-15:00">14:00–15:00</option>
+            <option value="15:00-16:00">15:00–16:00</option>
+            <option value="16:00-17:00">16:00–17:00</option>
+            <option value="17:00-18:00">17:00–18:00</option>
+          </select>
+        </div>
+
+        <div class="statusnote" id="deliveryFeeDisplay">
+          Enter your delivery address to calculate the delivery fee.
         </div>
       </div>
 
@@ -238,18 +267,64 @@
         <textarea id="orderNotes" placeholder="Allergies, gift note or anything we should know"></textarea>
       </div>
 
-      <div class="statusnote">
-        Your estimated total will be shown before you submit your order. No payment is taken at checkout.
-      </div>
-
-      <button class="btn" style="width:100%;margin-top:15px" id="sendOrder" disabled>
-        Send My Order
+      <button class="btn" id="continueReview" style="width:100%;margin-top:15px">
+        Review my order
       </button>
 
-      <p class="notice">
-        Thank you for ordering from MOOCHI! ♡ We'll be in touch shortly to confirm your order and share the payment details. We can't wait to bake something special for you!
-      </p>
+      <button class="btn secondary" id="backToFulfilment"
+        style="width:100%;margin-top:12px">
+        ← Back
+      </button>
     </div>
+
+    <!-- PAGE 4: REVIEW -->
+    <div id="reviewPage" hidden>
+      <div class="drawerhead">
+        <div>
+          <span class="eyebrow">Final step</span>
+          <h2 style="font-size:2rem">Review your order</h2>
+        </div>
+        <button class="closex" id="closeCart4" aria-label="Close cart">×</button>
+      </div>
+
+      <div id="reviewItems" class="cartitems"></div>
+
+      <div class="statusnote">
+        <p id="reviewFulfilment"></p>
+        <p id="reviewAddress"></p>
+        <p id="reviewDate"></p>
+        <p id="reviewTime"></p>
+      </div>
+
+      <div class="carttotal">
+        <span>Products subtotal</span>
+        <strong id="reviewSubtotal">0 Kč</strong>
+      </div>
+
+      <div class="carttotal">
+        <span>Delivery fee</span>
+        <strong id="reviewDeliveryFee">0 Kč</strong>
+      </div>
+
+      <div class="carttotal">
+        <span>Estimated total</span>
+        <strong id="reviewGrandTotal">0 Kč</strong>
+      </div>
+
+      <div class="statusnote">
+        Your order will be reviewed by MOOCHI. We'll confirm availability and the final amount before sending payment instructions.
+      </div>
+
+      <button class="btn" id="sendOrder" style="width:100%;margin-top:18px">
+        Send My Order ♡
+      </button>
+
+      <button class="btn secondary" id="backToDetails"
+        style="width:100%;margin-top:12px">
+        ← Edit details
+      </button>
+    </div>
+
   </aside>
 </div>
 <section class="confirmation-page" id="confirmationPage">
