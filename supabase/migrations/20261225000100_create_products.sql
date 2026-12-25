@@ -36,6 +36,7 @@ where product_key is null
 -- Unknown legacy rows receive a unique fallback key and are preserved.
 update public.products
 set product_key = case
+  when lower(trim(name)) = 'banana brûlée' then 'banana'
   when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'classicchocolatechip' then 'classic'
   when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'almondcroissant' then 'almond'
   when regexp_replace(lower(trim(name)), '[^a-z0-9]+', '', 'g') = 'brownbuttertoffeenuts' then 'toffee'
