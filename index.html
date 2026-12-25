@@ -661,23 +661,21 @@ function updateDeliveryFee() {
 
   const postcode = postcodeMatch[1] + postcodeMatch[2];
 
-  if (BRNO_POSTCODES.has(postcode)) {
-    deliveryFee = 69;
-    deliveryArea = 'Brno';
+ if (BRNO_POSTCODES.has(postcode)) {
+  deliveryFee = 69;
+  deliveryArea = 'Brno';
 
-    $('deliveryFeeDisplay').textContent =
-      'Delivery within Brno · 69 Kč ♡';
-  } else {
-    deliveryFee = 119;
-    deliveryArea = 'Outside Brno';
+  $('deliveryFeeDisplay').textContent =
+    'Delivery within Brno · 69 Kč ♡';
+} else {
+  deliveryFee = 0;
+  deliveryArea = null;
 
-    $('deliveryFeeDisplay').textContent =
-      'Delivery outside Brno · 119 Kč';
-  }
+  $('deliveryFeeDisplay').textContent =
+    'Outside Brno · Please contact us to confirm delivery availability and fees.';
 }
 
 $('address').addEventListener('input', updateDeliveryFee);
-
 // PAGE 3: REVIEW ORDER
 function renderReview() {
   const subtotal = cartSubtotal();
