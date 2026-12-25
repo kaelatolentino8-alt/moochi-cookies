@@ -46,3 +46,29 @@ values
 on conflict (id) do nothing;
 
 create index if not exists products_sort_order_idx on public.products(sort_order);
+
+-- Public storefront images; only the authenticated MOOCHI admin may upload or change files.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('product-images', 'product-images', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = true, file_size_limit = 5242880, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Public can view MOOCHI product photos" on storage.objects;
+create policy "Public can view MOOCHI product photos"
+on storage.objects for select to anon, authenticated
+using (bucket_id = 'product-images');
+
+drop policy if exists "MOOCHI admin uploads product photos" on storage.objects;
+create policy "MOOCHI admin uploads product photos"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'hello@moochi.cz');
+
+drop policy if exists "MOOCHI admin updates product photos" on storage.objects;
+create policy "MOOCHI admin updates product photos"
+on storage.objects for update to authenticated
+using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'hello@moochi.cz')
+with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'hello@moochi.cz');
+
+drop policy if exists "MOOCHI admin deletes product photos" on storage.objects;
+create policy "MOOCHI admin deletes product photos"
+on storage.objects for delete to authenticated
+using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'hello@moochi.cz');
