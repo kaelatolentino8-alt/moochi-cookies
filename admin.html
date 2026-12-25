@@ -202,6 +202,19 @@
       font-size: 18px;
     }
 
+
+    .admin-nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+    .admin-nav button{background:#eadfd5;color:#604638}
+    .admin-nav button.active{background:#604638;color:#fff}
+    .data-table{width:100%;border-collapse:collapse;min-width:650px}
+    .data-table th,.data-table td{padding:10px 8px;border-bottom:1px solid #eee5de;text-align:left;font-size:13px}
+    .data-table input{margin:0;min-width:75px;width:90px;padding:8px}
+    .table-wrap{overflow-x:auto}
+    .report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .report-note{font-size:12px;color:#81756d;margin-top:8px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#f8e9e9;color:#8b5260;font-size:11px;font-weight:bold}
+    .panel h2 small{font-size:12px;font-weight:normal;color:#81756d}
+
     @media(max-width:600px) {
       body { padding: 20px 12px; }
       .panel { padding: 16px; }
@@ -246,6 +259,14 @@
         <button id="logoutButton" class="secondary">Log out</button>
       </div>
     </div>
+
+
+    <div class="admin-nav">
+      <button type="button" class="active" data-admin-view="ordersView">Online Orders</button>
+      <button type="button" data-admin-view="offlineView">Offline Daily Sales</button>
+      <button type="button" data-admin-view="reportsView">Sales Reports</button>
+    </div>
+    <div id="ordersView">
 
     <!-- STATISTICS -->
     <div class="panel stats">
@@ -350,6 +371,57 @@
         <div id="column-cancelled"></div>
       </div>
     </section>
+    </div>
+
+    <section class="panel hidden" id="offlineView">
+      <div class="topbar">
+        <div>
+          <h2>Offline Daily Sales</h2>
+          <p class="muted">Record how many items you baked, sold, and had left at the end of the day.</p>
+        </div>
+        <div><button type="button" id="loadOfflineButton" class="secondary">Load day</button></div>
+      </div>
+      <label for="offlineDate">Production / sales date</label>
+      <input id="offlineDate" type="date" style="max-width:240px">
+      <p class="report-note">Enter quantities for each product. Leftover quantities and offline revenue are calculated automatically. This is a daily total, not individual customer orders.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Made</th><th>Sold</th><th>Left</th><th>Unit price (CZK)</th><th>Sales (CZK)</th></tr></thead>
+          <tbody id="offlineRows"></tbody>
+        </table>
+      </div>
+      <div class="topbar" style="margin-top:16px">
+        <strong id="offlineTotals">0 made · 0 sold · 0 left · 0 CZK sales</strong>
+        <button type="button" id="saveOfflineButton">Save daily figures</button>
+      </div>
+      <p class="report-note">Offline records are stored separately from online customer orders. They are included in the combined sales report.</p>
+    </section>
+
+    <section class="panel hidden" id="reportsView">
+      <div class="topbar">
+        <div>
+          <h2>Sales Reports</h2>
+          <p class="muted">Online and offline performance together.</p>
+        </div>
+        <button type="button" id="refreshReportsButton" class="secondary">Refresh reports</button>
+      </div>
+      <div class="report-grid">
+        <div class="stat">Paid online sales<strong id="reportOnline">0 CZK</strong></div>
+        <div class="stat">Offline sales<strong id="reportOffline">0 CZK</strong></div>
+        <div class="stat">Combined sales<strong id="reportTotal">0 CZK</strong></div>
+        <div class="stat">Pending online payments<strong id="reportPending">0 CZK</strong></div>
+        <div class="stat">Offline items sold<strong id="reportUnits">0</strong></div>
+        <div class="stat">Offline items left<strong id="reportLeft">0</strong></div>
+      </div>
+      <p class="report-note">Report covers the last 30 days. Online sales count only orders marked as paid; cancelled orders are excluded. Offline sales use the quantities and unit prices you record.</p>
+      <h3 style="margin-top:22px">Offline sales by product</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Made</th><th>Sold</th><th>Left</th><th>Sales (CZK)</th></tr></thead>
+          <tbody id="reportProductRows"></tbody>
+        </table>
+      </div>
+    </section>
   </section>
 
   <p id="message"></p>
@@ -433,6 +505,7 @@
     dashboard.classList.remove("hidden");
 
     await loadOrders();
+    document.getElementById("offlineDate").value = todayISO();
   }
 
   // DISPLAY MESSAGE
@@ -710,6 +783,233 @@
       );
     }
   }
+
+
+  // OFFLINE DAILY PRODUCTION AND SALES
+  const offlineProducts = [
+    {id:"classic",name:"Classic Chocolate Chip",price:75},
+    {id:"darkdouble",name:"Dark Double Chocolate",price:85},
+    {id:"blueberry",name:"Blueberry Muffin",price:85},
+    {id:"pbj",name:"Peanut Butter & Jam",price:85},
+    {id:"toffee",name:"Brown Butter Toffee Nuts",price:90},
+    {id:"almond",name:"Almond Croissant",price:85},
+    {id:"banana",name:"Banana Brûlée",price:85},
+    {id:"biscoffbrownie",name:"Biscoff Brownie Batter",price:85},
+    {id:"fudgybrownie",name:"Classic Fudgy Brownie",price:80},
+    {id:"blondie",name:"Classic Blondie",price:80}
+  ];
+
+  const todayISO = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  };
+
+  function renderOfflineRows(saved = []) {
+    const savedById = Object.fromEntries(saved.map(x => [x.product_id, x]));
+    const tbody = document.getElementById("offlineRows");
+    tbody.replaceChildren();
+
+    offlineProducts.forEach(product => {
+      const record = savedById[product.id] || {};
+      const tr = document.createElement("tr");
+      tr.dataset.productId = product.id;
+      const name = makeTextElement("td", "", product.name);
+      tr.appendChild(name);
+
+      ["quantity_produced","quantity_sold"].forEach((field, index) => {
+        const td = document.createElement("td");
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.step = "1";
+        input.value = record[field] ?? 0;
+        input.dataset.field = field;
+        input.setAttribute("aria-label", index === 0 ? product.name + " made" : product.name + " sold");
+        input.addEventListener("input", updateOfflineTotals);
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+
+      const left = makeTextElement("td", "left-value", String(Math.max(0, Number(record.quantity_produced || 0) - Number(record.quantity_sold || 0))));
+      tr.appendChild(left);
+
+      const priceTd = document.createElement("td");
+      const priceInput = document.createElement("input");
+      priceInput.type = "number";
+      priceInput.min = "0";
+      priceInput.step = "0.01";
+      priceInput.value = record.unit_price ?? product.price;
+      priceInput.dataset.field = "unit_price";
+      priceInput.setAttribute("aria-label", product.name + " unit price");
+      priceInput.addEventListener("input", updateOfflineTotals);
+      priceTd.appendChild(priceInput);
+      tr.appendChild(priceTd);
+
+      tr.appendChild(makeTextElement("td", "sales-value", "0"));
+      tbody.appendChild(tr);
+    });
+    updateOfflineTotals();
+  }
+
+  function updateOfflineTotals() {
+    let made = 0, sold = 0, left = 0, sales = 0;
+    document.querySelectorAll("#offlineRows tr").forEach(tr => {
+      const produced = Number(tr.querySelector('[data-field="quantity_produced"]').value || 0);
+      const quantitySold = Number(tr.querySelector('[data-field="quantity_sold"]').value || 0);
+      const price = Number(tr.querySelector('[data-field="unit_price"]').value || 0);
+      const remaining = Math.max(0, produced - quantitySold);
+      const rowSales = quantitySold * price;
+      tr.querySelector(".left-value").textContent = remaining;
+      tr.querySelector(".sales-value").textContent = rowSales.toFixed(2);
+      made += produced; sold += quantitySold; left += remaining; sales += rowSales;
+      const soldInput = tr.querySelector('[data-field="quantity_sold"]');
+      soldInput.setCustomValidity(quantitySold > produced ? "Sold quantity cannot exceed quantity made." : "");
+    });
+    document.getElementById("offlineTotals").textContent =
+      made + " made · " + sold + " sold · " + left + " left · " + sales.toFixed(2) + " CZK sales";
+  }
+
+  async function loadOfflineSales() {
+    const date = document.getElementById("offlineDate").value || todayISO();
+    document.getElementById("offlineDate").value = date;
+    const { data, error } = await client
+      .from("offline_daily_sales")
+      .select("*")
+      .eq("sales_date", date);
+
+    if (error) {
+      showMessage("Offline sales table is not ready yet. Run the SQL setup file in Supabase first. " + error.message, true);
+      renderOfflineRows([]);
+      return;
+    }
+    renderOfflineRows(data || []);
+  }
+
+  async function saveOfflineSales() {
+    const date = document.getElementById("offlineDate").value;
+    if (!date) {
+      showMessage("Choose a sales date first.", true);
+      return;
+    }
+
+    const rows = [];
+    let invalid = false;
+    document.querySelectorAll("#offlineRows tr").forEach(tr => {
+      const product = offlineProducts.find(p => p.id === tr.dataset.productId);
+      const produced = Number(tr.querySelector('[data-field="quantity_produced"]').value || 0);
+      const sold = Number(tr.querySelector('[data-field="quantity_sold"]').value || 0);
+      const price = Number(tr.querySelector('[data-field="unit_price"]').value || 0);
+      if (![produced,sold,price].every(Number.isFinite) || produced < 0 || sold < 0 || price < 0 || sold > produced) {
+        invalid = true;
+      }
+      rows.push({
+        sales_date: date,
+        product_id: product.id,
+        product_name: product.name,
+        quantity_produced: produced,
+        quantity_sold: sold,
+        unit_price: price
+      });
+    });
+
+    if (invalid) {
+      showMessage("Check the quantities and prices. Sold cannot be greater than made.", true);
+      return;
+    }
+
+    const button = document.getElementById("saveOfflineButton");
+    button.disabled = true;
+    button.textContent = "Saving...";
+    const { error } = await client
+      .from("offline_daily_sales")
+      .upsert(rows, { onConflict: "sales_date,product_id" });
+
+    button.disabled = false;
+    button.textContent = "Save daily figures";
+
+    if (error) {
+      showMessage("Could not save offline sales: " + error.message, true);
+      return;
+    }
+    showMessage("Daily offline figures saved.");
+    await loadReports();
+  }
+
+  function moneyCZK(value) {
+    return new Intl.NumberFormat("cs-CZ", { style:"currency", currency:"CZK", maximumFractionDigits:0 }).format(Number(value || 0));
+  }
+
+  async function loadReports() {
+    const since = new Date();
+    since.setDate(since.getDate() - 29);
+    const startDate = todayISO.call(null) && new Date(since.getTime() - since.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+
+    const [ordersResult, offlineResult] = await Promise.all([
+      client.from("orders").select("total_amount,status,payment_status,created_at").gte("created_at", since.toISOString()),
+      client.from("offline_daily_sales").select("product_id,product_name,quantity_produced,quantity_sold,unit_price,sales_date").gte("sales_date", startDate)
+    ]);
+
+    if (ordersResult.error) {
+      showMessage("Could not load online sales report: " + ordersResult.error.message, true);
+      return;
+    }
+    if (offlineResult.error) {
+      showMessage("Offline sales report is not ready. Run the SQL setup file in Supabase first. " + offlineResult.error.message, true);
+      return;
+    }
+
+    const onlineOrders = (ordersResult.data || []).filter(o => o.status !== "cancelled");
+    const isPaid = o => String(o.payment_status || "").toLowerCase() === "paid" || o.status === "paid" || o.status === "preparing" || o.status === "ready" || o.status === "completed";
+    const onlinePaid = onlineOrders.filter(isPaid).reduce((sum,o) => sum + Number(o.total_amount || 0), 0);
+    const onlinePending = onlineOrders.filter(o => !isPaid(o)).reduce((sum,o) => sum + Number(o.total_amount || 0), 0);
+    const offline = offlineResult.data || [];
+    const offlineRevenue = offline.reduce((sum,o) => sum + Number(o.quantity_sold || 0) * Number(o.unit_price || 0), 0);
+    const unitsSold = offline.reduce((sum,o) => sum + Number(o.quantity_sold || 0), 0);
+    const unitsLeft = offline.reduce((sum,o) => sum + Math.max(0, Number(o.quantity_produced || 0) - Number(o.quantity_sold || 0)), 0);
+
+    document.getElementById("reportOnline").textContent = moneyCZK(onlinePaid);
+    document.getElementById("reportOffline").textContent = moneyCZK(offlineRevenue);
+    document.getElementById("reportTotal").textContent = moneyCZK(onlinePaid + offlineRevenue);
+    document.getElementById("reportPending").textContent = moneyCZK(onlinePending);
+    document.getElementById("reportUnits").textContent = unitsSold;
+    document.getElementById("reportLeft").textContent = unitsLeft;
+
+    const byProduct = {};
+    offline.forEach(row => {
+      const item = byProduct[row.product_id] || {name:row.product_name,made:0,sold:0,left:0,revenue:0};
+      item.made += Number(row.quantity_produced || 0);
+      item.sold += Number(row.quantity_sold || 0);
+      item.left += Math.max(0, Number(row.quantity_produced || 0) - Number(row.quantity_sold || 0));
+      item.revenue += Number(row.quantity_sold || 0) * Number(row.unit_price || 0);
+      byProduct[row.product_id] = item;
+    });
+    const tbody = document.getElementById("reportProductRows");
+    tbody.replaceChildren();
+    Object.values(byProduct).sort((a,b) => b.revenue-a.revenue).forEach(item => {
+      const tr = document.createElement("tr");
+      [item.name,item.made,item.sold,item.left,item.revenue.toFixed(2)].forEach(value => tr.appendChild(makeTextElement("td","",String(value))));
+      tbody.appendChild(tr);
+    });
+    if (!tbody.children.length) { const tr = document.createElement("tr"); tr.appendChild(makeTextElement("td","","No offline sales recorded in this period.")); tbody.appendChild(tr); }
+  }
+
+  // NAVIGATION BETWEEN ADMIN SECTIONS
+  document.querySelectorAll("[data-admin-view]").forEach(button => {
+    button.addEventListener("click", async () => {
+      document.querySelectorAll("[data-admin-view]").forEach(b => b.classList.toggle("active", b === button));
+      ["ordersView","offlineView","reportsView"].forEach(id => {
+        const panel = document.getElementById(id);
+        panel.classList.toggle("hidden", id !== button.dataset.adminView);
+      });
+      if (button.dataset.adminView === "offlineView") await loadOfflineSales();
+      if (button.dataset.adminView === "reportsView") await loadReports();
+    });
+  });
+
+  document.getElementById("loadOfflineButton").addEventListener("click", loadOfflineSales);
+  document.getElementById("offlineDate").addEventListener("change", loadOfflineSales);
+  document.getElementById("saveOfflineButton").addEventListener("click", saveOfflineSales);
+  document.getElementById("refreshReportsButton").addEventListener("click", loadReports);
 
   // REFRESH
   document.getElementById("refreshButton").addEventListener("click", async () => {
