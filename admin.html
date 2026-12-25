@@ -816,7 +816,7 @@
   // OFFLINE DAILY PRODUCTION AND SALES
   let offlineProducts = [];
   let managedProducts = [];
-  function productDefaults(p) { return {id:p.id,name:p.name,category:p.category,kind:p.kind||"",description:p.description||"",online_price:Number(p.online_price||0),offline_price:Number(p.offline_price??p.online_price??0),image_url:p.image_url||"",visual:p.visual||"cookie",tone:p.tone||"cream",availability:p.availability||"available",is_box_flavour:!!p.is_box_flavour,box_note:p.box_note||"",box_color:p.box_color||"#dca66c",sort_order:Number(p.sort_order||0)}; }
+  function productDefaults(p) { return {id:p.product_key,name:p.name,category:p.category,kind:p.kind||"",description:p.description||"",online_price:Number(p.online_price||0),offline_price:Number(p.offline_price??p.online_price??0),image_url:p.image_url||"",visual:p.visual||"cookie",tone:p.tone||"cream",availability:p.availability||"available",is_box_flavour:!!p.is_box_flavour,box_note:p.box_note||"",box_color:p.box_color||"#dca66c",sort_order:Number(p.sort_order||0)}; }
   async function loadManagedProducts() {
     const {data,error}=await client.from("products").select("*").order("sort_order").order("name");
     if(error){showMessage("Could not load products. Run the products SQL migration first. "+error.message,true);return;}
@@ -854,7 +854,7 @@
     e.preventDefault();
     const id=document.getElementById("productId").value.trim();
     const existing=managedProducts.find(p=>p.id===id);
-    const payload={id,name:document.getElementById("productName").value.trim(),category:document.getElementById("productCategory").value,kind:document.getElementById("productKind").value.trim(),description:document.getElementById("productDescription").value.trim(),online_price:Number(document.getElementById("productOnlinePrice").value),offline_price:Number(document.getElementById("productOfflinePrice").value),availability:document.getElementById("productAvailability").value,image_url:document.getElementById("productImage").value.trim()||null,visual:document.getElementById("productVisual").value,tone:document.getElementById("productTone").value,sort_order:Number(document.getElementById("productSort").value||0),is_box_flavour:document.getElementById("productBoxFlavour").checked,box_note:document.getElementById("productBoxNote").value.trim(),box_color:document.getElementById("productBoxColor").value};
+    const payload={id:existing?.uuid || crypto.randomUUID(),product_key:id,name:document.getElementById("productName").value.trim(),category:document.getElementById("productCategory").value,kind:document.getElementById("productKind").value.trim(),description:document.getElementById("productDescription").value.trim(),online_price:Number(document.getElementById("productOnlinePrice").value),offline_price:Number(document.getElementById("productOfflinePrice").value),availability:document.getElementById("productAvailability").value,image_url:document.getElementById("productImage").value.trim()||null,visual:document.getElementById("productVisual").value,tone:document.getElementById("productTone").value,sort_order:Number(document.getElementById("productSort").value||0),is_box_flavour:document.getElementById("productBoxFlavour").checked,box_note:document.getElementById("productBoxNote").value.trim(),box_color:document.getElementById("productBoxColor").value};
     const button=document.getElementById("saveProductButton");button.disabled=true;button.textContent="Saving...";
     const photoFile=document.getElementById("productImageFile").files[0];
     if(photoFile){
@@ -865,7 +865,7 @@
       if(upload.error){button.disabled=false;button.textContent="Save product";showMessage("Photo upload failed: "+upload.error.message,true);return;}
       payload.image_url=client.storage.from("product-images").getPublicUrl(filePath).data.publicUrl;
     }
-    const result=existing?await client.from("products").update(payload).eq("id",id):await client.from("products").insert(payload);
+    const result=existing?await client.from("products").update(payload).eq("product_key",id):await client.from("products").insert(payload);
     button.disabled=false;button.textContent="Save product";
     if(result.error){showMessage("Could not save product: "+result.error.message,true);return;}
     showMessage("Product saved. Website and offline sales will use the updated details.");
