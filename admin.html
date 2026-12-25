@@ -821,7 +821,7 @@
     const {data,error}=await client.from("products").select("*").order("sort_order").order("name");
     if(error){showMessage("Could not load products. Run the products SQL migration first. "+error.message,true);return;}
     managedProducts=(data||[]).map(productDefaults);
-    offlineProducts=managedProducts.filter(p=>p.availability==="available").map(p=>({id:p.id,name:p.name,price:Number(p.offline_price),availability:p.availability}));
+    offlineProducts=managedProducts.filter(p=>p.availability!=="hidden").map(p=>({id:p.id,name:p.name,price:Number(p.offline_price),availability:p.availability}));
     renderManagedProducts();
     if(document.getElementById("offlineRows").children.length) await loadOfflineSales();
   }
