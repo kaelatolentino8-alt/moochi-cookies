@@ -634,6 +634,7 @@ const BRNO_POSTCODES = new Set([
   '64500', '64700'
 ]);
 
+
 function updateDeliveryFee() {
   const address = $('address').value.trim();
 
@@ -642,7 +643,7 @@ function updateDeliveryFee() {
     deliveryArea = null;
 
     $('deliveryFeeDisplay').textContent =
-      'Enter your complete delivery address, including its Czech postcode, to calculate the fee.';
+      'Enter your complete delivery address, including its Czech postcode.';
 
     return;
   }
@@ -661,21 +662,23 @@ function updateDeliveryFee() {
 
   const postcode = postcodeMatch[1] + postcodeMatch[2];
 
- if (BRNO_POSTCODES.has(postcode)) {
-  deliveryFee = 69;
-  deliveryArea = 'Brno';
+  if (BRNO_POSTCODES.has(postcode)) {
+    deliveryFee = 69;
+    deliveryArea = 'Brno';
 
-  $('deliveryFeeDisplay').textContent =
-    'Delivery within Brno · 69 Kč ♡';
-} else {
-  deliveryFee = 0;
-  deliveryArea = null;
+    $('deliveryFeeDisplay').textContent =
+      'Delivery within Brno · 69 Kč ♡';
+  } else {
+    deliveryFee = null;
+    deliveryArea = null;
 
-  $('deliveryFeeDisplay').textContent =
-    'Outside Brno · Please contact us to confirm delivery availability and fees.';
+    $('deliveryFeeDisplay').textContent =
+      'Outside Brno · Please contact us to confirm delivery availability and fees.';
+  }
 }
 
 $('address').addEventListener('input', updateDeliveryFee);
+
 // PAGE 3: REVIEW ORDER
 function renderReview() {
   const subtotal = cartSubtotal();
@@ -770,12 +773,17 @@ $('continueReview').addEventListener('click', () => {
       return;
     }
 
-    updateDeliveryFee();
+   updateDeliveryFee();
 
-    if (deliveryFee === null) {
-      toast('Please enter your complete address and postcode.');
-      return;
-    }
+if (deliveryArea === 'Outside Brno') {
+  toast('Sorry, delivery outside Brno requires confirmation. Please contact MOOCHI first.');
+  return;
+}
+
+if (deliveryFee === null || deliveryArea !== 'Brno') {
+  toast('Please enter your complete address and a valid Czech postcode.');
+  return;
+}
   }
 
   const selectedDate = new Date(date + 'T12:00:00');
@@ -830,11 +838,17 @@ $('sendOrder').addEventListener('click', async () => {
   if (!isPickup) {
     updateDeliveryFee();
 
-    if (!address || deliveryFee === null) {
-      toast('Please enter a complete delivery address and postcode.');
-      showCheckoutPage('detailsPage');
-      return;
-    }
+if (deliveryArea === 'Outside Brno') {
+  toast('Sorry, delivery outside Brno requires confirmation. Please contact MOOCHI first.');
+  showCheckoutPage('detailsPage');
+  return;
+}
+
+if (!address || deliveryFee === null || deliveryArea !== 'Brno') {
+  toast('Please enter a complete delivery address and postcode.');
+  showCheckoutPage('detailsPage');
+  return;
+}
   }
 
   const subtotal = cartSubtotal();
@@ -920,9 +934,9 @@ $('sendOrder').addEventListener('click', async () => {
     $('deliveryTime').value = '';
     $('orderNotes').value = '';
 
-    fulfilmentMethod = null;
-    deliveryFee = null;
-    deliveryArea = null;
+fulfilmentMethod = null;
+deliveryFee = null;
+deliveryArea = null;
 
     showConfirmation(confirmationData);
 
