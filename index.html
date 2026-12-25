@@ -164,22 +164,62 @@
 
 <div class="field">
   <label for="fulfilment">How would you like your order? *</label>
+ ```html
+<div class="field">
+  <label for="fulfilment">Choose fulfilment method *</label>
   <select id="fulfilment">
     <option value="pickup">Pickup in Brno</option>
     <option value="delivery">Delivery</option>
   </select>
 </div>
 
+<!-- Pickup location -->
+<div class="field" id="pickupLocationField">
+  <label>Pickup location</label>
+  <input type="text" value="Česká, Brno" readonly>
+  <small>Free pickup</small>
+</div>
+
+<!-- Delivery address -->
 <div class="field" id="addressField" hidden>
   <label for="address">Delivery address *</label>
-  <input id="address" autocomplete="street-address" placeholder="Street, number, postcode">
+  <input id="address" autocomplete="street-address"
+    placeholder="Street, number, postcode">
 </div>
 
 <div class="checkoutgrid">
   <div class="field">
-    <label for="orderDate" id="orderDateLabel">Preferred pickup date *</label>
+    <label for="orderDate" id="orderDateLabel">
+      Preferred pickup date *
+    </label>
     <input id="orderDate" type="date" required>
   </div>
+
+  <!-- Pickup time -->
+  <div class="field" id="pickupTimeField">
+    <label for="orderTime">Preferred pickup time *</label>
+    <select id="orderTime" required>
+      <option value="">Choose a time</option>
+      <option value="14:00-15:00">14:00–15:00</option>
+      <option value="15:00-16:00">15:00–16:00</option>
+      <option value="16:00-17:00">16:00–17:00</option>
+      <option value="17:00-18:00">17:00–18:00</option>
+    </select>
+  </div>
+
+  <!-- Delivery time -->
+  <div class="field" id="deliveryTimeField" hidden>
+    <label for="deliveryTime">Preferred delivery time *</label>
+    <select id="deliveryTime">
+      <option value="">Choose a time</option>
+      <option value="14:00-15:00">14:00–15:00</option>
+      <option value="15:00-16:00">15:00–16:00</option>
+      <option value="16:00-17:00">16:00–17:00</option>
+      <option value="17:00-18:00">17:00–18:00</option>
+    </select>
+  </div>
+</div>
+```
 
   <div class="field" id="pickupTimeField">
     <label for="orderTime">Preferred pickup time *</label>
