@@ -1091,63 +1091,43 @@
   async function loadReports() {
     const since = new Date();
     since.setDate(since.getDate() - 29);
-    const startDate = todayISO.call(null) && new Date(since.getTime() - since.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-
-    const [ordersResult, offlineResult] = await Promise.all([
+    const startDate = new Date(since.getTime() - since.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    const [ordersResult, dailyResult, salesResult] = await Promise.all([
       client.from("orders").select("total_amount,status,payment_status,created_at").gte("created_at", since.toISOString()),
-      client.from("offline_daily_sales").select("product_id,product_name,quantity_produced,quantity_sold,unit_price,sales_date").gte("sales_date", startDate)
+      client.from("offline_daily_sales").select("product_id,product_name,quantity_produced,quantity_sold,sales_date").gte("sales_date", startDate),
+      client.from("offline_sales").select("sales_date,total_amount,offline_sale_items(product_key,product_name,quantity,unit_price,subtotal)").gte("sales_date", startDate)
     ]);
-
-    if (ordersResult.error) {
-      showMessage("Could not load online sales report: " + ordersResult.error.message, true);
-      return;
-    }
-    if (offlineResult.error) {
-      showMessage("Offline sales report is not ready. Run the SQL setup file in Supabase first. " + offlineResult.error.message, true);
-      return;
-    }
-
-    const onlineOrders = (ordersResult.data || []).filter(o => o.status !== "cancelled");
-    const isPaid = o => String(o.payment_status || "").toLowerCase() === "paid" || o.status === "paid" || o.status === "preparing" || o.status === "ready" || o.status === "completed";
-    const onlinePaid = onlineOrders.filter(isPaid).reduce((sum,o) => sum + Number(o.total_amount || 0), 0);
-    const onlinePending = onlineOrders.filter(o => !isPaid(o)).reduce((sum,o) => sum + Number(o.total_amount || 0), 0);
-    const offline = offlineResult.data || [];
-    const offlineRevenue = offline.reduce((sum,o) => sum + Number(o.quantity_sold || 0) * Number(o.unit_price || 0), 0);
-    const unitsSold = offline.reduce((sum,o) => sum + Number(o.quantity_sold || 0), 0);
-    const unitsLeft = offline.reduce((sum,o) => sum + Math.max(0, Number(o.quantity_produced || 0) - Number(o.quantity_sold || 0)), 0);
-
-    document.getElementById("reportOnline").textContent = moneyCZK(onlinePaid);
-    document.getElementById("reportOffline").textContent = moneyCZK(offlineRevenue);
-    document.getElementById("reportTotal").textContent = moneyCZK(onlinePaid + offlineRevenue);
-    document.getElementById("reportPending").textContent = moneyCZK(onlinePending);
-    document.getElementById("reportUnits").textContent = unitsSold;
-    document.getElementById("reportLeft").textContent = unitsLeft;
-
-     const daily={};
-     onlineOrders.filter(isPaid).forEach(o=>{const day=String(o.created_at||"").slice(0,10);if(day)daily[day]=(daily[day]||0)+Number(o.total_amount||0);});
-     offline.forEach(o=>{const day=o.sales_date;if(day)daily[day]=(daily[day]||0)+Number(o.quantity_sold||0)*Number(o.unit_price||0);});
-     const chart=document.getElementById("salesChart");chart.replaceChildren();
-     const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(29-i));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);});
-     const max=Math.max(1,...days.map(d=>daily[d]||0));
-     days.forEach(day=>{const value=daily[day]||0;const wrap=document.createElement("div");wrap.style.cssText="min-width:18px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px";const bar=document.createElement("div");bar.title=day+": "+moneyCZK(value);bar.style.cssText="width:100%;min-height:"+(value? "3px":"0")+";height:"+(value/max*100)+"%;background:#b97886;border-radius:4px 4px 0 0";wrap.appendChild(bar);const label=document.createElement("small");label.textContent=day.slice(8);label.style.cssText="font-size:9px;color:#81756d";wrap.appendChild(label);chart.appendChild(wrap);});
-
-    const byProduct = {};
-    offline.forEach(row => {
-      const item = byProduct[row.product_id] || {name:row.product_name,made:0,sold:0,left:0,revenue:0};
-      item.made += Number(row.quantity_produced || 0);
-      item.sold += Number(row.quantity_sold || 0);
-      item.left += Math.max(0, Number(row.quantity_produced || 0) - Number(row.quantity_sold || 0));
-      item.revenue += Number(row.quantity_sold || 0) * Number(row.unit_price || 0);
-      byProduct[row.product_id] = item;
-    });
-    const tbody = document.getElementById("reportProductRows");
-    tbody.replaceChildren();
-    Object.values(byProduct).sort((a,b) => b.revenue-a.revenue).forEach(item => {
-      const tr = document.createElement("tr");
-      [item.name,item.made,item.sold,item.left,item.revenue.toFixed(2)].forEach(value => tr.appendChild(makeTextElement("td","",String(value))));
-      tbody.appendChild(tr);
-    });
-    if (!tbody.children.length) { const tr = document.createElement("tr"); tr.appendChild(makeTextElement("td","","No offline sales recorded in this period.")); tbody.appendChild(tr); }
+    if (ordersResult.error) { showMessage("Could not load online sales report: "+ordersResult.error.message,true); return; }
+    if (dailyResult.error) { showMessage("Could not load daily production report: "+dailyResult.error.message,true); return; }
+    if (salesResult.error) { showMessage("Could not load offline transaction report: "+salesResult.error.message,true); return; }
+    const onlineOrders=(ordersResult.data||[]).filter(o=>o.status!=="cancelled");
+    const isPaid=o=>String(o.payment_status||"").toLowerCase()==="paid"||["paid","preparing","ready","completed"].includes(o.status);
+    const onlinePaid=onlineOrders.filter(isPaid).reduce((s,o)=>s+Number(o.total_amount||0),0);
+    const onlinePending=onlineOrders.filter(o=>!isPaid(o)).reduce((s,o)=>s+Number(o.total_amount||0),0);
+    const daily=dailyResult.data||[], sales=salesResult.data||[];
+    const offlineRevenue=sales.reduce((s,o)=>s+Number(o.total_amount||0),0);
+    const transactionItems=sales.flatMap(s=>s.offline_sale_items||[]);
+    const unitsSold=transactionItems.reduce((s,x)=>s+Number(x.quantity||0),0);
+    const unitsLeft=daily.reduce((s,o)=>s+Math.max(0,Number(o.quantity_produced||0)-Number(o.quantity_sold||0)),0);
+    document.getElementById("reportOnline").textContent=moneyCZK(onlinePaid);
+    document.getElementById("reportOffline").textContent=moneyCZK(offlineRevenue);
+    document.getElementById("reportTotal").textContent=moneyCZK(onlinePaid+offlineRevenue);
+    document.getElementById("reportPending").textContent=moneyCZK(onlinePending);
+    document.getElementById("reportUnits").textContent=unitsSold;
+    document.getElementById("reportLeft").textContent=unitsLeft;
+    const dailyRevenue={};
+    onlineOrders.filter(isPaid).forEach(o=>{const day=String(o.created_at||"").slice(0,10);if(day)dailyRevenue[day]=(dailyRevenue[day]||0)+Number(o.total_amount||0);});
+    sales.forEach(o=>{if(o.sales_date)dailyRevenue[o.sales_date]=(dailyRevenue[o.sales_date]||0)+Number(o.total_amount||0);});
+    const chart=document.getElementById("salesChart");chart.replaceChildren();
+    const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(29-i));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);});
+    const max=Math.max(1,...days.map(d=>dailyRevenue[d]||0));
+    days.forEach(day=>{const value=dailyRevenue[day]||0;const wrap=document.createElement("div");wrap.style.cssText="min-width:18px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px";const bar=document.createElement("div");bar.title=day+": "+moneyCZK(value);bar.style.cssText="width:100%;min-height:"+(value?"3px":"0")+";height:"+(value/max*100)+"%;background:#b97886;border-radius:4px 4px 0 0";wrap.appendChild(bar);const label=document.createElement("small");label.textContent=day.slice(8);label.style.cssText="font-size:9px;color:#81756d";wrap.appendChild(label);chart.appendChild(wrap);});
+    const byProduct={};
+    daily.forEach(row=>{const key=row.product_id;const item=byProduct[key]||(byProduct[key]={name:row.product_name,made:0,sold:0,left:0,revenue:0});item.made+=Number(row.quantity_produced||0);item.left+=Math.max(0,Number(row.quantity_produced||0)-Number(row.quantity_sold||0));});
+    transactionItems.forEach(row=>{const key=row.product_key||row.product_name;const item=byProduct[key]||(byProduct[key]={name:row.product_name,made:0,sold:0,left:0,revenue:0});item.name=row.product_name;item.sold+=Number(row.quantity||0);item.revenue+=Number(row.subtotal||0);});
+    const tbody=document.getElementById("reportProductRows");tbody.replaceChildren();
+    Object.values(byProduct).sort((a,b)=>b.revenue-a.revenue).forEach(item=>{const tr=document.createElement("tr");[item.name,item.made,item.sold,item.left,item.revenue.toFixed(2)].forEach(value=>tr.appendChild(makeTextElement("td","",String(value))));tbody.appendChild(tr);});
+    if(!tbody.children.length){const tr=document.createElement("tr");tr.appendChild(makeTextElement("td","","No offline sales recorded in this period."));tbody.appendChild(tr);}
   }
 
   // NAVIGATION BETWEEN ADMIN SECTIONS
