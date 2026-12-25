@@ -265,6 +265,7 @@
       <button type="button" class="active" data-admin-view="ordersView">Online Orders</button>
       <button type="button" data-admin-view="offlineView">Offline Daily Sales</button>
       <button type="button" data-admin-view="reportsView">Sales Reports</button>
+      <button type="button" data-admin-view="productsView">Product Management</button>
     </div>
     <div id="ordersView">
 
@@ -397,6 +398,32 @@
       <p class="report-note">Offline records are stored separately from online customer orders. They are included in the combined sales report.</p>
     </section>
 
+    <section class="panel hidden" id="productsView">
+      <div class="topbar"><div><h2>Product Management</h2><p class="muted">One product list for your website and offline sales.</p></div><button type="button" class="secondary" id="reloadProductsButton">Refresh products</button></div>
+      <form id="productForm" class="panel" style="background:#fbf8f4">
+        <h3 id="productFormTitle">Add a product</h3>
+        <div class="report-grid">
+          <label>Product ID / slug<input id="productId" required pattern="[a-z0-9-]+" placeholder="e.g. pistachio-cookie"></label>
+          <label>Product name / flavour<input id="productName" required></label>
+          <label>Category<select id="productCategory"><option value="cookies">Cookies</option><option value="brownies">Brownies & Blondies</option><option value="cakes">Cakes</option></select></label>
+          <label>Product type<input id="productKind" placeholder="Signature cookie"></label>
+          <label>Online price (CZK)<input id="productOnlinePrice" type="number" min="0" step="0.01" required></label>
+          <label>Offline price (CZK)<input id="productOfflinePrice" type="number" min="0" step="0.01" required></label>
+          <label>Availability<select id="productAvailability"><option value="available">Available</option><option value="sold_out">Sold out</option><option value="hidden">Hidden</option></select></label>
+          <label>Photo URL<input id="productImage" type="url" placeholder="https://..."></label>
+          <label>Visual style<select id="productVisual"><option>cookie</option><option>almond</option><option>toffee</option><option>brownie</option><option>blondie</option><option>cake</option></select></label>
+          <label>Card tone<select id="productTone"><option>cream</option><option>pink</option><option>mint</option><option>butter</option></select></label>
+          <label>Display order<input id="productSort" type="number" step="1" value="0"></label>
+          <label class="muted" style="display:flex;align-items:center;gap:8px"><input id="productBoxFlavour" type="checkbox" style="width:auto;margin:0"> Include in build-your-own box</label>
+          <label>Box flavour note<input id="productBoxNote"></label>
+          <label>Box colour<input id="productBoxColor" type="color" value="#dca66c"></label>
+        </div>
+        <label>Description<textarea id="productDescription" rows="2" style="width:100%;margin:8px 0 14px;padding:10px;border:1px solid #ddd2c8;border-radius:7px"></textarea></label>
+        <div class="topbar"><button type="submit" id="saveProductButton">Save product</button><button type="button" class="secondary" id="newProductButton">Clear / new product</button></div>
+      </form>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Product</th><th>Online</th><th>Offline</th><th>Status</th><th>Box flavour</th><th>Action</th></tr></thead><tbody id="managedProductRows"></tbody></table></div>
+      <p class="report-note">Product names, prices and availability are shared with the website and offline sales selector. Historical sales keep the price recorded when the sale was made.</p>
+    </section>
     <section class="panel hidden" id="reportsView">
       <div class="topbar">
         <div>
@@ -414,7 +441,7 @@
         <div class="stat">Offline items left<strong id="reportLeft">0</strong></div>
       </div>
       <p class="report-note">Report covers the last 30 days. Online sales count only orders marked as paid; cancelled orders are excluded. Offline sales use the quantities and unit prices you record.</p>
-      <h3 style="margin-top:22px">Offline sales by product</h3>
+      <h3 style="margin-top:22px">Daily revenue · last 30 days</h3><div id="salesChart" style="display:flex;align-items:flex-end;gap:5px;height:190px;padding:12px 4px;border-bottom:1px solid #ddd2c8;overflow-x:auto"></div><p class="report-note">Each bar combines paid online sales and recorded offline sales for that date.</p><h3 style="margin-top:22px">Offline sales by product</h3>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Product</th><th>Made</th><th>Sold</th><th>Left</th><th>Sales (CZK)</th></tr></thead>
@@ -506,6 +533,7 @@
 
     await loadOrders();
     document.getElementById("offlineDate").value = todayISO();
+    await loadManagedProducts();
   }
 
   // DISPLAY MESSAGE
@@ -786,18 +814,56 @@
 
 
   // OFFLINE DAILY PRODUCTION AND SALES
-  const offlineProducts = [
-    {id:"classic",name:"Classic Chocolate Chip",price:75},
-    {id:"darkdouble",name:"Dark Double Chocolate",price:85},
-    {id:"blueberry",name:"Blueberry Muffin",price:85},
-    {id:"pbj",name:"Peanut Butter & Jam",price:85},
-    {id:"toffee",name:"Brown Butter Toffee Nuts",price:90},
-    {id:"almond",name:"Almond Croissant",price:85},
-    {id:"banana",name:"Banana Brûlée",price:85},
-    {id:"biscoffbrownie",name:"Biscoff Brownie Batter",price:85},
-    {id:"fudgybrownie",name:"Classic Fudgy Brownie",price:80},
-    {id:"blondie",name:"Classic Blondie",price:80}
-  ];
+  let offlineProducts = [];
+  let managedProducts = [];
+  function productDefaults(p) { return {id:p.id,name:p.name,category:p.category,kind:p.kind||"",description:p.description||"",online_price:Number(p.online_price||0),offline_price:Number(p.offline_price??p.online_price??0),image_url:p.image_url||"",visual:p.visual||"cookie",tone:p.tone||"cream",availability:p.availability||"available",is_box_flavour:!!p.is_box_flavour,box_note:p.box_note||"",box_color:p.box_color||"#dca66c",sort_order:Number(p.sort_order||0)}; }
+  async function loadManagedProducts() {
+    const {data,error}=await client.from("products").select("*").order("sort_order").order("name");
+    if(error){showMessage("Could not load products. Run the products SQL migration first. "+error.message,true);return;}
+    managedProducts=(data||[]).map(productDefaults);
+    offlineProducts=managedProducts.filter(p=>p.availability!=="hidden").map(p=>({id:p.id,name:p.name,price:Number(p.offline_price),availability:p.availability}));
+    renderManagedProducts();
+    if(document.getElementById("offlineRows").children.length) await loadOfflineSales();
+  }
+  function renderManagedProducts(){
+    const body=document.getElementById("managedProductRows"); body.replaceChildren();
+    managedProducts.forEach(p=>{
+      const tr=document.createElement("tr");
+      [p.name,p.online_price.toFixed(2),p.offline_price.toFixed(2),p.availability==="sold_out"?"Sold out":p.availability==="hidden"?"Hidden":"Available",p.is_box_flavour?"Yes":"No"].forEach(v=>tr.appendChild(makeTextElement("td","",String(v))));
+      const td=document.createElement("td");const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>fillProductForm(p));td.appendChild(edit);tr.appendChild(td);body.appendChild(tr);
+    });
+  }
+  function fillProductForm(p){
+    document.getElementById("productFormTitle").textContent="Edit product";
+    document.getElementById("productId").value=p.id;document.getElementById("productId").disabled=true;
+    document.getElementById("productName").value=p.name;document.getElementById("productCategory").value=p.category;
+    document.getElementById("productKind").value=p.kind;document.getElementById("productOnlinePrice").value=p.online_price;
+    document.getElementById("productOfflinePrice").value=p.offline_price;document.getElementById("productAvailability").value=p.availability;
+    document.getElementById("productImage").value=p.image_url;document.getElementById("productVisual").value=p.visual;
+    document.getElementById("productTone").value=p.tone;document.getElementById("productSort").value=p.sort_order;
+    document.getElementById("productBoxFlavour").checked=p.is_box_flavour;document.getElementById("productBoxNote").value=p.box_note;
+    document.getElementById("productBoxColor").value=p.box_color;document.getElementById("productDescription").value=p.description;
+    document.getElementById("productsView").scrollIntoView({behavior:"smooth"});
+  }
+  function resetProductForm(){
+    document.getElementById("productForm").reset();document.getElementById("productId").disabled=false;
+    document.getElementById("productFormTitle").textContent="Add a product";document.getElementById("productSort").value=managedProducts.length+1;
+    document.getElementById("productBoxColor").value="#dca66c";
+  }
+  document.getElementById("productForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=document.getElementById("productId").value.trim();
+    const existing=managedProducts.find(p=>p.id===id);
+    const payload={id,name:document.getElementById("productName").value.trim(),category:document.getElementById("productCategory").value,kind:document.getElementById("productKind").value.trim(),description:document.getElementById("productDescription").value.trim(),online_price:Number(document.getElementById("productOnlinePrice").value),offline_price:Number(document.getElementById("productOfflinePrice").value),availability:document.getElementById("productAvailability").value,image_url:document.getElementById("productImage").value.trim()||null,visual:document.getElementById("productVisual").value,tone:document.getElementById("productTone").value,sort_order:Number(document.getElementById("productSort").value||0),is_box_flavour:document.getElementById("productBoxFlavour").checked,box_note:document.getElementById("productBoxNote").value.trim(),box_color:document.getElementById("productBoxColor").value};
+    const button=document.getElementById("saveProductButton");button.disabled=true;button.textContent="Saving...";
+    const result=existing?await client.from("products").update(payload).eq("id",id):await client.from("products").insert(payload);
+    button.disabled=false;button.textContent="Save product";
+    if(result.error){showMessage("Could not save product: "+result.error.message,true);return;}
+    showMessage("Product saved. Website and offline sales will use the updated details.");
+    resetProductForm();await loadManagedProducts();
+  });
+  document.getElementById("newProductButton").addEventListener("click",resetProductForm);
+  document.getElementById("reloadProductsButton").addEventListener("click",loadManagedProducts);
 
   const todayISO = () => {
     const d = new Date();
@@ -895,7 +961,7 @@
     const rows = [];
     let invalid = false;
     document.querySelectorAll("#offlineRows tr").forEach(tr => {
-      const product = offlineProducts.find(p => p.id === tr.dataset.productId);
+      const product = offlineProducts.find(p => p.id === tr.dataset.productId); if (!product) return;
       const produced = Number(tr.querySelector('[data-field="quantity_produced"]').value || 0);
       const sold = Number(tr.querySelector('[data-field="quantity_sold"]').value || 0);
       const price = Number(tr.querySelector('[data-field="unit_price"]').value || 0);
@@ -974,6 +1040,14 @@
     document.getElementById("reportUnits").textContent = unitsSold;
     document.getElementById("reportLeft").textContent = unitsLeft;
 
+     const daily={};
+     onlineOrders.filter(isPaid).forEach(o=>{const day=String(o.created_at||"").slice(0,10);if(day)daily[day]=(daily[day]||0)+Number(o.total_amount||0);});
+     offline.forEach(o=>{const day=o.sales_date;if(day)daily[day]=(daily[day]||0)+Number(o.quantity_sold||0)*Number(o.unit_price||0);});
+     const chart=document.getElementById("salesChart");chart.replaceChildren();
+     const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(29-i));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);});
+     const max=Math.max(1,...days.map(d=>daily[d]||0));
+     days.forEach(day=>{const value=daily[day]||0;const wrap=document.createElement("div");wrap.style.cssText="min-width:18px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px";const bar=document.createElement("div");bar.title=day+": "+moneyCZK(value);bar.style.cssText="width:100%;min-height:"+(value? "3px":"0")+";height:"+(value/max*100)+"%;background:#b97886;border-radius:4px 4px 0 0";wrap.appendChild(bar);const label=document.createElement("small");label.textContent=day.slice(8);label.style.cssText="font-size:9px;color:#81756d";wrap.appendChild(label);chart.appendChild(wrap);});
+
     const byProduct = {};
     offline.forEach(row => {
       const item = byProduct[row.product_id] || {name:row.product_name,made:0,sold:0,left:0,revenue:0};
@@ -997,12 +1071,13 @@
   document.querySelectorAll("[data-admin-view]").forEach(button => {
     button.addEventListener("click", async () => {
       document.querySelectorAll("[data-admin-view]").forEach(b => b.classList.toggle("active", b === button));
-      ["ordersView","offlineView","reportsView"].forEach(id => {
+      ["ordersView","offlineView","reportsView","productsView"].forEach(id => {
         const panel = document.getElementById(id);
         panel.classList.toggle("hidden", id !== button.dataset.adminView);
       });
       if (button.dataset.adminView === "offlineView") await loadOfflineSales();
       if (button.dataset.adminView === "reportsView") await loadReports();
+      if (button.dataset.adminView === "productsView") await loadManagedProducts();
     });
   });
 
