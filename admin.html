@@ -843,7 +843,24 @@
     const body=document.getElementById("managedProductRows"); body.replaceChildren();
     managedProducts.forEach(p=>{
       const tr=document.createElement("tr");
-      [p.name,p.online_price.toFixed(2),p.offline_price.toFixed(2),p.availability==="sold_out"?"Sold out":p.availability==="hidden"?"Hidden":"Available",p.is_box_flavour?"Yes":"No"].forEach(v=>tr.appendChild(makeTextElement("td","",String(v))));
+      [p.name,p.online_price.toFixed(2),p.offline_price.toFixed(2)].forEach(v=>tr.appendChild(makeTextElement("td","",String(v))));
+      const statusCell=document.createElement("td");
+      const status=document.createElement("select");
+      status.setAttribute("aria-label","Availability for "+p.name);
+      [["available","Available"],["sold_out","Sold out"],["hidden","Hidden"]].forEach(([value,label])=>{
+        const option=document.createElement("option");option.value=value;option.textContent=label;status.appendChild(option);
+      });
+      status.value=p.availability;
+      status.addEventListener("change",async()=>{
+        const next=status.value;status.disabled=true;
+        const result=await client.from("products").update({availability:next,is_active:next!=="hidden"}).eq("product_key",p.id);
+        status.disabled=false;
+        if(result.error){status.value=p.availability;showMessage("Could not update availability: "+result.error.message,true);return;}
+        showMessage(p.name+" is now "+(next==="sold_out"?"sold out":next==="hidden"?"hidden":"available")+".");
+        await loadManagedProducts();
+      });
+      statusCell.appendChild(status);tr.appendChild(statusCell);
+      tr.appendChild(makeTextElement("td","",p.is_box_flavour?"Yes":"No"));
       const td=document.createElement("td");const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>fillProductForm(p));td.appendChild(edit);tr.appendChild(td);body.appendChild(tr);
     });
   }
