@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7f2">
+<title>Contact MOOCHI ♡ Cookies & Sweet Things in Brno</title>
+<meta name="description" content="Get in touch with MOOCHI in Brno. Send us a message, call us or chat with us on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7f2;--paper:#fff;--ink:#543a34;--muted:#80665e;--pink:#dc527d;--pink-dark:#b93661;--pink-soft:#f6c3d3;--line:#ead2c8;--display:'Fredoka',sans-serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+header{background:#fff7f2ed;border-bottom:1px solid #f0ddd5;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}.nav{height:88px;display:flex;align-items:center;gap:22px}.logo{font:700 clamp(2.8rem,5vw,3.8rem) var(--display);letter-spacing:-.06em;line-height:1;margin-right:auto}.logo span{color:#e83e72;font-size:.4em;position:relative;top:-.8em;margin-left:.04em}.back{font-weight:700;color:var(--pink-dark)}
+main{padding:62px 0 78px}.intro{text-align:center;max-width:680px;margin:0 auto 34px}.eyebrow{font:600 .78rem var(--display);letter-spacing:.15em;text-transform:uppercase;color:var(--pink-dark)}h1,h2{font-family:var(--display);line-height:1.1;margin:0}h1{font-size:clamp(2.8rem,6vw,4.5rem);margin:8px 0 12px}.intro p{color:var(--muted);font-size:1.05rem}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 32px #76503a12}.card h2{font-size:1.8rem;margin-bottom:8px}.hint{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.field{display:grid;gap:7px;margin:15px 0}.field label{font-weight:700;font-size:.92rem}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fffaf7;color:var(--ink);font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #dc527d22}.field textarea{min-height:160px;resize:vertical}.required{color:var(--pink-dark)}.submit{border:0;border-radius:999px;background:var(--pink);color:#fff;padding:14px 24px;font:600 1.05rem var(--display);box-shadow:0 4px 0 var(--pink-dark);cursor:pointer;width:100%;margin-top:8px}.submit:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:17px;padding:13px 15px;border-radius:14px;font-size:.94rem}.status.show{display:block}.status.success{background:#e5f1e5;color:#315b39}.status.error{background:#fff0ee;color:#963e35}
+.contact-method{display:flex;gap:14px;align-items:flex-start;padding:17px 0;border-bottom:1px solid #f0e2dc}.contact-method:last-child{border-bottom:0}.symbol{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--pink-soft);font-size:1.2rem}.contact-method strong{display:block;font-family:var(--display);font-size:1.08rem}.contact-method p{font-size:.92rem;color:var(--muted);margin:2px 0 5px}.contact-method a.link{font-weight:700;color:var(--pink-dark);overflow-wrap:anywhere}.whatsapp{display:inline-flex;margin-top:5px;background:#dcf1df;color:#245a31!important;padding:7px 12px;border-radius:99px;font-size:.88rem}
+.note{margin-top:18px;padding:15px 17px;border-radius:16px;background:#ffebba;color:#70513e;font-size:.9rem}
+footer{text-align:center;padding:25px 0 38px;color:var(--muted);font-size:.86rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav{height:76px}main{padding:42px 0 55px}.intro{margin-bottom:25px}}
+@media(max-width:480px){.wrap{width:calc(100% - 26px)}.back{font-size:.9rem}.card{border-radius:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="/">moochi<span>♡</span></a><a class="back" href="/">← Back to shop</a></div></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow">We'd love to hear from you</span><h1>Let's talk, sweet thing.</h1><p>Have a question about an order, a custom cake or something else? Send us a message and we'll get back to you.</p></section>
+<div class="layout">
+<section class="card">
+<h2>Send us a message</h2><p class="hint">Fill in the form below. Your message will go straight to the MOOCHI team.</p>
+<form id="contactForm">
+<div class="field"><label for="name">Your name <span class="required">*</span></label><input id="name" name="name" autocomplete="name" maxlength="120" required placeholder="Your name"></div>
+<div class="field"><label for="email">Email address <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></div>
+<div class="field"><label for="subject">Subject</label><input id="subject" name="subject" maxlength="160" placeholder="What is your message about?"></div>
+<div class="field"><label for="message">Your message <span class="required">*</span></label><textarea id="message" name="message" maxlength="5000" required placeholder="Write your message here..."></textarea></div>
+<div style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="submit" id="submitButton" type="submit">Send message ♡</button>
+<div class="status" id="formStatus" role="status" aria-live="polite"></div>
+</form>
+</section>
+<aside class="card">
+<h2>Reach us directly</h2><p class="hint">Prefer email, a phone call or WhatsApp? We're happy to hear from you.</p>
+<div class="contact-method"><div class="symbol">✉</div><div><strong>Email</strong><p>Write to us anytime.</p><a class="link" href="mailto:hello@moochi.cz">hello@moochi.cz</a></div></div>
+<div class="contact-method"><div class="symbol">☎</div><div><strong>Phone</strong><p>Give us a call.</p><a class="link" href="tel:+420795514644">+420 795 514 644</a></div></div>
+<div class="contact-method"><div class="symbol">♡</div><div><strong>WhatsApp</strong><p>Send us a message directly.</p><a class="whatsapp" href="https://wa.me/420795514644" target="_blank" rel="noopener">Message us on WhatsApp ↗</a></div></div>
+<div class="note">MOOCHI is based in Brno, Czechia. For custom cookie cakes, please contact us 1–2 days ahead.</div>
+</aside>
+</div>
+</main>
+<footer><div class="wrap">© 2026 MOOCHI · Brno, Czechia</div></footer>
+<script>
+const EDGE_FUNCTION_URL='https://cfxbnrmbxoppbhjvfkjb.supabase.co/functions/v1/swift-action';
+const SUPABASE_PUBLIC_KEY='sb_publishable_2gkRqt8jAc76lPL04yfy6g_2nO7saNI';
+const form=document.getElementById('contactForm');
+const button=document.getElementById('submitButton');
+const statusBox=document.getElementById('formStatus');
+function showStatus(message,type){statusBox.textContent=message;statusBox.className='status show '+type;}
+form.addEventListener('submit',async(event)=>{
+ event.preventDefault();
+ if(document.getElementById('website').value)return;
+ button.disabled=true;button.textContent='Sending…';
+ statusBox.className='status';
+ const payload={
+  action:'contact',
+  name:document.getElementById('name').value.trim(),
+  email:document.getElementById('email').value.trim(),
+  subject:document.getElementById('subject').value.trim(),
+  message:document.getElementById('message').value.trim()
+ };
+ try{
+  const response=await fetch(EDGE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.error||'We could not send your message. Please try again or email hello@moochi.cz.');
+  showStatus('Thank you! Your message has been sent to MOOCHI. We’ll get back to you soon. ♡','success');
+  form.reset();
+ }catch(error){showStatus(error.message||'Something went wrong. Please email hello@moochi.cz.','error');}
+ finally{button.disabled=false;button.textContent='Send message ♡';}
+});
+</script>
+</body>
+</html>
