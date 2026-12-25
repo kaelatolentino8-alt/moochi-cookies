@@ -311,10 +311,10 @@ function renderCart(){
 
 function changeQty(key,d){const x=cart.find(x=>x.key===key);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y!==x);renderCart()}
 function openCart(){$('cartDrawer').classList.add('open');$('cartDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeCart(){$('cartDrawer').classList.remove('open');$('cartDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}$('openCart').onclick=openCart;$('closeCart').onclick=closeCart;$('scrim').onclick=closeCart;
-$('fulfilment').addEventListener('change',()=>{$('addressField').hidden=$('fulfilment').value!=='delivery'});
+
 // Only the stated collection days are selectable. Dates are local calendar dates, not UTC timestamps.
 function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const dateInput=$('orderDate');const today=new Date();let min=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);dateInput.min=localISO(min);function allowedDate(d){return [1,3,5,0].includes(d.getDay())}dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(!allowedDate(d)){toast('Please choose Monday, Wednesday, Friday or Sunday.');dateInput.value=''}}); 
+const dateInput=$('orderDate');const today=new Date();let min=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);dateInput.min=localISO(min);function allowedDate(d){return [,3,5,0].includes(d.getDay())}dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(!allowedDate(d)){toast('Please choose Wednesday, Friday or Sunday.');dateInput.value=''}}); 
 const EDGE_FUNCTION_URL = 'https://cfxbnrmbxoppbhjvfkjb.supabase.co/functions/v1/swift-action';
 const SUPABASE_PUBLIC_KEY = 'sb_publishable_2gkRqt8jAc76lPL04yfy6g_2nO7saNI';
 
