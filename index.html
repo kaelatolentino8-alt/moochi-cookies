@@ -1015,8 +1015,8 @@ async function loadStoreProducts(){
     if(!response.ok)throw new Error('Product list unavailable');
     const rows=await response.json();
     if(!Array.isArray(rows)||!rows.length)return;
-    products=rows.map(p=>({id:p.id,name:p.name,category:p.category,kind:p.kind,desc:p.description,price:Number(p.online_price),image_url:p.image_url||'',visual:p.visual||'cookie',tone:p.tone||'cream',availability:p.availability||'available',soon:p.availability==='hidden'}));
-    launchFlavours=rows.filter(p=>p.category==='cookies'&&p.is_box_flavour&&p.availability==='available').map(p=>({id:p.id,name:p.name,note:p.box_note||'',color:p.box_color||'#dca66c'}));
+    products=rows.filter(p=>p.availability!=="hidden").map(p=>({id:p.product_key,name:p.name,category:p.category,kind:p.kind,desc:p.description,price:Number(p.online_price),image_url:p.image_url||'',visual:p.visual||'cookie',tone:p.tone||'cream',availability:p.availability||'available',soon:p.availability==='hidden'}));
+    launchFlavours=rows.filter(p=>p.category==='cookies'&&p.is_box_flavour&&p.availability==='available').map(p=>({id:p.product_key,name:p.name,note:p.box_note||'',color:p.box_color||'#dca66c'}));
     const flavourSelect=$('cakeFlavour');
     if(flavourSelect){flavourSelect.replaceChildren();rows.filter(p=>p.category==='cookies'&&p.availability!=='hidden').forEach(p=>{const option=document.createElement('option');option.value=p.name;option.textContent=p.name+(p.availability==='sold_out'?' — Sold out':'');option.disabled=p.availability==='sold_out';flavourSelect.appendChild(option);});}
     renderProducts();renderFlavours();renderBox();cakeEstimate();
