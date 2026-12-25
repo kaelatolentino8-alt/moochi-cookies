@@ -121,27 +121,7 @@ on public.products for all to authenticated
 using ((auth.jwt() ->> 'email') = 'hello@moochi.cz')
 with check ((auth.jwt() ->> 'email') = 'hello@moochi.cz');
 
--- Seed the current catalogue. UUID IDs remain the table primary keys;
--- product_key is the stable text identifier used by the website/admin.
-insert into public.products
-(id, product_key, name, price, is_active, category, kind, description, online_price, offline_price, visual, tone, availability, is_box_flavour, box_note, box_color, sort_order)
-values
-(gen_random_uuid(),'classic','Classic Chocolate Chip',75,true,'cookies','Signature cookie','Golden edges, a soft centre and generous chocolate chips.',75,75,'cookie','cream','available',true,'Golden, gooey & chocolatey','#dca66c',1),
-(gen_random_uuid(),'almond','Almond Croissant',85,true,'cookies','Signature cookie','Buttery almond flavour with a croissant-inspired finish.',85,85,'almond','pink','available',true,'Buttery almond goodness','#dfb478',2),
-(gen_random_uuid(),'toffee','Brown Butter Toffee Nuts',90,true,'cookies','Signature cookie','Nutty brown-butter notes with sweet toffee crunch.',90,90,'toffee','mint','available',true,'Nutty, buttery & crunchy','#bd8351',3),
-(gen_random_uuid(),'darkdouble','Dark Double Chocolate',85,false,'cookies','Signature cookie','A deeply chocolatey cookie for serious cocoa cravings.',85,85,'cookie','pink','hidden',false,'','#dca66c',4),
-(gen_random_uuid(),'blueberry','Blueberry Muffin',85,false,'cookies','Signature cookie','A soft, bakery-inspired cookie with blueberry sweetness.',85,85,'cookie','mint','hidden',false,'','#dca66c',5),
-(gen_random_uuid(),'pbj','Peanut Butter & Jam',85,false,'cookies','Signature cookie','A sweet-and-salty favourite with a fruity centre.',85,85,'cookie','butter','hidden',false,'','#dca66c',6),
-(gen_random_uuid(),'banana','Banana Brûlée',85,false,'cookies','Signature cookie','Banana sweetness with a brûléed, caramelised finish.',85,85,'cookie','butter','hidden',false,'','#dca66c',7),
-(gen_random_uuid(),'biscoffbrownie','Biscoff Brownie Batter',85,true,'brownies','Brownie','Rich chocolate brownie with a Biscoff-inspired swirl.',85,85,'brownie','pink','available',false,'','#dca66c',8),
-(gen_random_uuid(),'fudgybrownie','Classic Fudgy Brownie',80,true,'brownies','Brownie','Deep chocolate flavour with a dense, fudgy middle.',80,80,'brownie','cream','available',false,'','#dca66c',9),
-(gen_random_uuid(),'blondie','Classic Blondie',80,true,'brownies','Blondie','A buttery, golden bake with a soft chewy centre.',80,80,'blondie','butter','available',false,'','#dca66c',10),
-(gen_random_uuid(),'bentocake','4″ Cookie Cake',390,true,'cakes','Cookie cake','A mini celebration cake. Personalisation and add-ons available below.',390,390,'cake','pink','available',false,'','#dca66c',11),
-(gen_random_uuid(),'bigcake','8″ Cookie Cake',890,true,'cakes','Cookie cake','A bigger cookie cake for sharing and celebrating.',890,890,'cake','mint','available',false,'','#dca66c',12),
-(gen_random_uuid(),'buildyourown4','Build Your Own 4-Cookie Box',260,true,'boxes','Cookie box','Build your own box with four cookies.',260,260,'box','cream','available',false,'','#dca66c',13),
-(gen_random_uuid(),'buildyourown6','Build Your Own 6-Cookie Box',380,true,'boxes','Cookie box','Build your own box with six cookies.',380,380,'box','cream','available',false,'','#dca66c',14),
-(gen_random_uuid(),'buildyourown9','Build Your Own 9-Cookie Box',540,true,'boxes','Cookie box','Build your own box with nine cookies.',540,540,'box','cream','available',false,'','#dca66c',15)
-on conflict (product_key) do nothing;
+-- Existing catalogue rows are upgraded in place; no product rows are inserted.
 
 -- Public storefront images; only the authenticated MOOCHI admin may upload/change files.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
