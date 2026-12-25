@@ -990,7 +990,7 @@
       [item.name,item.made,item.sold,item.left,item.revenue.toFixed(2)].forEach(value => tr.appendChild(makeTextElement("td","",String(value))));
       tbody.appendChild(tr);
     });
-    if (!tbody.children.length) tbody.appendChild(makeTextElement("tr","",""));
+    if (!tbody.children.length) { const tr = document.createElement("tr"); tr.appendChild(makeTextElement("td","","No offline sales recorded in this period.")); tbody.appendChild(tr); }
   }
 
   // NAVIGATION BETWEEN ADMIN SECTIONS
