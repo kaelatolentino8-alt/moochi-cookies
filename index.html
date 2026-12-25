@@ -144,50 +144,51 @@
     </div>
 
     <div class="checkout">
-      <h3>Delivery or pickup details</h3>
+<h3>Delivery or pickup details</h3>
 
-      <div class="field">
-        <label for="customerName">Full name *</label>
-        <input id="customerName" autocomplete="name" placeholder="Your name">
-      </div>
+<div class="field">
+  <label for="customerName">Full name *</label>
+  <input id="customerName" autocomplete="name" placeholder="Your name">
+</div>
 
-      <div class="checkoutgrid">
-        <div class="field">
-          <label for="customerEmail">Email *</label>
-          <input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label for="customerPhone">Phone *</label>
-          <input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …">
-        </div>
-      </div>
+<div class="checkoutgrid">
+  <div class="field">
+    <label for="customerEmail">Email *</label>
+    <input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  </div>
+  <div class="field">
+    <label for="customerPhone">Phone *</label>
+    <input id="customerPhone" type="tel" autocomplete="tel" placeholder="+420 …">
+  </div>
+</div>
 
-      <div class="field">
-        <label for="fulfilment">How would you like your order? *</label>
-        <select id="fulfilment">
-          <option value="pickup">Pickup in Brno</option>
-          <option value="delivery">Delivery in Brno</option>
-        </select>
-      </div>
+<div class="field">
+  <label for="fulfilment">How would you like your order? *</label>
+  <select id="fulfilment">
+    <option value="pickup">Pickup in Brno</option>
+    <option value="delivery">Delivery</option>
+  </select>
+</div>
 
-      <div class="field" id="addressField" hidden>
-        <label for="address">Delivery address *</label>
-        <input id="address" autocomplete="street-address" placeholder="Street, number, postcode">
-      </div>
+<div class="field" id="addressField" hidden>
+  <label for="address">Delivery address *</label>
+  <input id="address" autocomplete="street-address" placeholder="Street, number, postcode">
+</div>
 
-      <div class="checkoutgrid">
-        <div class="field">
-          <label for="orderDate">Preferred date *</label>
-          <input id="orderDate" type="date">
-        </div>
-        <div class="field">
-          <label for="orderTime">Preferred time</label>
-          <select id="orderTime">
-            <option value="">We will confirm</option>
-            <option>10:00–12:00</option>
-            <option>12:00–14:00</option>
-            <option>14:00–16:00</option>
-            <option>16:00–18:00</option>
+<div class="checkoutgrid">
+  <div class="field">
+    <label for="orderDate" id="orderDateLabel">Preferred pickup date *</label>
+    <input id="orderDate" type="date" required>
+  </div>
+
+  <div class="field" id="pickupTimeField">
+    <label for="orderTime">Preferred pickup time *</label>
+    <select id="orderTime">
+      <option value="">Choose a pickup time</option>
+    <option>14:00–15:00</option>
+    <option>15:00–16:00</option>
+    <option>16:00–17:00</option>
+    <option>17:00–18:00</option>
           </select>
         </div>
       </div>
