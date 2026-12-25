@@ -71,6 +71,47 @@ set category = case
 end
 where product_key in ('classic','almond','toffee','darkdouble','blueberry','pbj','banana','biscoffbrownie','fudgybrownie','blondie','bentocake','bigcake','buildyourown4','buildyourown6','buildyourown9');
 
+-- Preserve the existing cookie-box flavour choices after adding the new columns.
+update public.products
+set
+  is_box_flavour = product_key in ('classic','almond','toffee'),
+  box_note = case product_key
+    when 'classic' then 'Golden, gooey & chocolatey'
+    when 'almond' then 'Buttery almond goodness'
+    when 'toffee' then 'Nutty, buttery & crunchy'
+    else box_note
+  end,
+  box_color = case product_key
+    when 'classic' then '#dca66c'
+    when 'almond' then '#dfb478'
+    when 'toffee' then '#bd8351'
+    else box_color
+  end,
+  visual = case product_key
+    when 'toffee' then 'toffee'
+    when 'almond' then 'almond'
+    when 'biscoffbrownie' then 'brownie'
+    when 'fudgybrownie' then 'brownie'
+    when 'blondie' then 'blondie'
+    when 'bentocake' then 'cake'
+    when 'bigcake' then 'cake'
+    else visual
+  end,
+  tone = case product_key
+    when 'almond' then 'pink'
+    when 'toffee' then 'mint'
+    when 'darkdouble' then 'pink'
+    when 'blueberry' then 'mint'
+    when 'pbj' then 'butter'
+    when 'banana' then 'butter'
+    when 'fudgybrownie' then 'cream'
+    when 'blondie' then 'butter'
+    when 'bentocake' then 'pink'
+    when 'bigcake' then 'mint'
+    else tone
+  end
+where product_key in ('classic','almond','toffee','darkdouble','blueberry','pbj','banana','biscoffbrownie','fudgybrownie','blondie','bentocake','bigcake');
+
 alter table public.products alter column product_key set not null;
 create unique index if not exists products_product_key_uidx on public.products(product_key);
 create index if not exists products_sort_order_idx on public.products(sort_order);
